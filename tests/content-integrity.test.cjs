@@ -62,6 +62,7 @@ root.querySelector=selector=>selector==="[data-book]"?entry:selector==="#readAlo
 let blockedWrite=null;
 function runApp(){
  const app=vm.createContext({document:{getElementById:node},localStorage:{getItem:k=>state.get(k)??null,setItem:(k,v)=>{if(k===blockedWrite)throw new Error("quota");state.set(k,String(v))},removeItem:k=>state.delete(k)},console});
+ vm.runInContext(fs.readFileSync("reader.js","utf8"),app);
  vm.runInContext(script,app);
  return app;
 }
@@ -91,6 +92,7 @@ for(const level of levels){
  assert.equal(Number(fields[2]),vm.runInContext("courses["+JSON.stringify(level)+"].length",app));
  assert.equal(Number(fields[4]),catalog.filter(b=>b.level===level).length);
  assert.equal(Number(fields[6]),catalog.filter(b=>b.level===level).reduce((n,b)=>n+b.chapters.length,0));
+ assert.equal(Number(fields[8]),1+vm.runInContext("EEReader.shorts.filter(x=>x.level==="+JSON.stringify(level)+").length",app));
 }
 const nav=html.match(/<button onclick="(show\('books'\))">/);
 assert.ok(nav,"Kitaplık ana menüden açılmalı");
@@ -108,7 +110,7 @@ node("bookNext").events.click();assert.match(root.innerHTML,/On the Train/);
 node("bookBack").events.click();assert.equal(entry.focused,true);
 vm.runInContext('setLevel("A2")',app);showLibrary();
 assert.doesNotMatch(root.innerHTML,/The Blue Bag/);
-vm.runInContext('show("reading")',app);
+vm.runInContext('{ const keep=globalThis.EEReader; globalThis.EEReader=null; try{show("reading")} finally{globalThis.EEReader=keep} }',app);
 assert.match(root.innerHTML,/readAloud/);
 console.log("PASS: 6 seviye, "+totalLessons+" ders, "+catalog.length+" kitap, "+chapterKeys.size+" bölüm; kitaplık, soru, okuma ilerlemesi ve eski okuma çalışıyor.");
 
@@ -143,7 +145,7 @@ for(const lv of levels){
 }
 state.set("ee_score","7");
 app=runApp();
-vm.runInContext('setLevel("A1");show("quiz");nextQuizQuestion()',app);
+vm.runInContext('setLevel("A1");show("quiz");startQuiz();nextQuizQuestion()',app);
 assert.match(root.innerHTML,/A1 · SORU 1\/3/);
 assert.doesNotMatch(root.innerHTML,/amendment|engineer|Yesterday/);
 vm.runInContext('answer(1);answer(0);nextQuizQuestion();answer(1);nextQuizQuestion()',app);
@@ -160,7 +162,7 @@ assert.match(root.innerHTML,/Son sınav<\/span><strong>2\/3/);
 assert.match(root.innerHTML,/seviyesiz\): 7/);
 vm.runInContext('setLevel("C2");show("progress")',app);
 assert.match(root.innerHTML,/Son sınav<\/span><strong>—/);
-vm.runInContext('show("quiz")',app);
+vm.runInContext('show("quiz");startQuiz()',app);
 assert.match(root.innerHTML,/C2 · SORU 1\/3/);
 assert.match(root.innerHTML,/amendment/);
 console.log("PASS: "+bank.length+" benzersiz sözlük maddesi; A1–C2 sınavlar, tek cevap, deneme ve seviyeye göre kalıcı ilerleme.");
