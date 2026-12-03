@@ -59,8 +59,9 @@ const options=[0,1,2].map(i=>element({bookAnswer:String(i)}));
 const root=node("content");
 root.querySelectorAll=selector=>selector==="[data-book]"?[entry]:selector==="[data-book-answer]"||selector===".answer"?options:[];
 root.querySelector=selector=>selector==="[data-book]"?entry:selector==="#readAloud"?node("readAloud"):null;
+let blockedWrite=null;
 function runApp(){
- const app=vm.createContext({document:{getElementById:node},localStorage:{getItem:k=>state.get(k)??null,setItem:(k,v)=>state.set(k,String(v))},console});
+ const app=vm.createContext({document:{getElementById:node},localStorage:{getItem:k=>state.get(k)??null,setItem:(k,v)=>{if(k===blockedWrite)throw new Error("quota");state.set(k,String(v))},removeItem:k=>state.delete(k)},console});
  vm.runInContext(script,app);
  return app;
 }
@@ -150,7 +151,9 @@ assert.match(root.innerHTML,/A1 · SORU 3\/3/);
 assert.equal(state.has("ee_quiz_history"),false);
 vm.runInContext('answer(0);nextQuizQuestion();nextQuizQuestion()',app);
 assert.match(root.innerHTML,/2\/3 doğru/);
-assert.deepEqual(JSON.parse(state.get("ee_quiz_history")),[{level:"A1",correct:2,total:3}]);
+const initialQuiz=JSON.parse(state.get("ee_quiz_history"));
+assert.deepEqual(initialQuiz.map(({level,correct,total})=>({level,correct,total})),[{level:"A1",correct:2,total:3}]);
+assert.ok(initialQuiz[0].id&&Number.isSafeInteger(initialQuiz[0].at));
 app=runApp();
 vm.runInContext('show("progress")',app);
 assert.match(root.innerHTML,/Son sınav<\/span><strong>2\/3/);
@@ -187,3 +190,39 @@ for(const [w,level,pronunciation] of [
  assert.equal(bank.find(row=>row.w===w&&row.level===level)?.p,pronunciation);
 }
 console.log("PASS: tüm sözlükte IPA, seçilen anlamla uyumlu vurgu ve kaynak/lisans notu.");
+
+const snap=JSON.parse(JSON.stringify(vm.runInContext('buildProgressBackup()',app)));
+assert.equal(snap.version,1);assert.equal(snap.format,"emre-english-progress");
+const dataBefore=new Map(state);
+function loadPackage(b,apply=true){
+ const call="parseProgressBackup("+JSON.stringify(JSON.stringify(b))+")";
+ return vm.runInContext(apply?"mergeProgressBackup("+call+")":call,app);
+}
+for(const bad of [
+ {...snap,version:2}, {...snap,words:[{w:"invalid",m:42}]},
+ {...snap,completed:["Z9-1"]},{...snap,chapters:["../not-a-chapter"]},
+ {...snap,quizzes:[{level:"A1",correct:4,total:3}]},{...snap,legacyScore:-1}
+]){
+ assert.throws(()=>loadPackage(bad),/yedeği değil|kayıtları geçerli değil/);
+ assert.deepEqual(state,dataBefore,"Geçersiz yedek yazma yapmamalı");
+}
+assert.throws(()=>vm.runInContext('parseProgressBackup("not JSON")',app),/geçerli JSON/);
+const incoming={...snap,
+ completed:["A1-0","A1-0","B1-1"],words:[{w:"LOOK UP",m:"değiştirilmemeli"},{w:"different",m:"başka"}],
+ chapters:["a1-blue-bag/station","a1-blue-bag/desk"],
+ quizzes:[...snap.quizzes,{level:"A1",correct:3,total:3,id:"backup-test",at:snap.quizzes[0].at+1}],
+ legacyScore:9};
+blockedWrite="ee_read_chapters";
+assert.throws(()=>loadPackage(incoming),/Yedek saklanamadı/);
+assert.deepEqual(state,dataBefore,"Yazma sorunu önceki değerleri geri yüklemeli");
+blockedWrite=null;
+const plain=o=>JSON.parse(JSON.stringify(o));
+assert.deepEqual(plain(loadPackage(incoming)),{completed:2,words:1,chapters:1,quizzes:1});
+assert.deepEqual(plain(loadPackage(incoming)),{completed:0,words:0,chapters:0,quizzes:0});
+assert.deepEqual(JSON.parse(state.get("ee_words")),[{w:"look up",m:"sözlükten veya kaynaktan bakmak"},{w:"different",m:"başka"}]);
+assert.deepEqual(JSON.parse(state.get("ee_read_chapters")),["a1-blue-bag/station","a1-blue-bag/desk"]);
+assert.equal(JSON.parse(state.get("ee_quiz_history")).length,2);
+assert.equal(state.get("ee_score"),"9");
+app=runApp();assert.equal(vm.runInContext('buildProgressBackup().words.length',app),2);
+assert.equal(vm.runInContext('mergeQuizBackups([{level:"A1",correct:1,total:3}],[{level:"A1",correct:1,total:3},{level:"A1",correct:1,total:3}]).length',app),2);
+console.log("PASS: ilerleme yedeği doğrulaması, birleştirme, aynı dosyayı yeniden yükleme ve yazma hatasında geri alma.");

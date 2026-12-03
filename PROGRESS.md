@@ -49,6 +49,11 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 - 200 sözcük [CMUdict](https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690) ses dizileri üzerinden denetlendi. Birleştirmeler ve sözcük türüne bağlı vurgu elle gözden geçirildi. “Undertake” ve “juxtapose” için [Cambridge telaffuzları](https://dictionary.cambridge.org/us/pronunciation/) ek kontrol olarak kullanıldı.
 - Hiçbir ses kaydı eklenmedi; cihazın İngilizce sesi kullanılır ve aksan/çevrim dışı uygunluk değişebilir. Yerel ilerleme cihazlar arasında eşitlenmez. CMUdict lisansı uygulamanın Hakkında bölümünde.
 
+## Cihazlar arasında ilerleme yedeği
+- İlerleme → Yedeği indir. Diğer tarayıcıda veya iPhone Ana Ekran uygulamasında İlerleme → Yedek JSON dosyası seç → dosya incelemesinden sonra Yedeği birleştir.
+- Dosya cihazda okunur. Dersler, kişisel kelimeler, kitap bölümleri ve sınav sonuçları birleşir; mevcut bir kelimenin Türkçe anlamı değiştirilmez.
+- Sınavlarda yeni denemeler kimlikle ayrılır. Eski tarih ve kimlik bilgisi olmayan özdeş sonuçlar iki kez sayılmasın diye her sonuç için görülen daha yüksek tekrar sayısı korunur.
+
 ## iPhone kurulumu (dağıtım sonrası)
 - Uygulamanın HTTPS adresini Safari’de aç. Paylaş → Ana Ekrana Ekle → Ekle. iOS gösterirse “Web Uygulaması Olarak Aç” seçili kalsın.
 - İlk açılışta internet gerekir. Uygulama dosyaları kaydedildikten sonra kitap ve dersler çevrim dışı açılabilir. Seslendirme, cihazdaki İngilizce sese bağlıdır.

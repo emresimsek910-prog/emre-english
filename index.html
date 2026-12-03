@@ -97,8 +97,13 @@ function readArray(key){
 }
 let completed=readArray("ee_completed");
 let saved=readArray("ee_words").filter(x=>x&&typeof x.w==="string"&&typeof x.m==="string"&&x.w.trim()&&x.m.trim());
-const legacyScore=Number(localStorage.getItem("ee_score"))||0;
-const quizHistory=readArray("ee_quiz_history").filter(x=>x&&levels.includes(x.level)&&Number.isInteger(x.correct)&&Number.isInteger(x.total)&&x.total>0&&x.correct>=0&&x.correct<=x.total);
+let legacyScore=Number(localStorage.getItem("ee_score"))||0;
+function validQuizRecord(x){
+ if(!x||!levels.includes(x.level)||!Number.isSafeInteger(x.correct)||!Number.isSafeInteger(x.total)||x.total<1||x.correct<0||x.correct>x.total)return false;
+ if(x.id===undefined&&x.at===undefined)return true;
+ return typeof x.id==="string"&&/^[a-z0-9-]{1,100}$/i.test(x.id)&&Number.isSafeInteger(x.at)&&x.at>0;
+}
+let quizHistory=readArray("ee_quiz_history").filter(validQuizRecord);
 let quizRun=null;
 
 const courses={
@@ -791,7 +796,8 @@ function quizQuestion(shouldFocus){
  const c=document.getElementById("content"),run=quizRun,q=run.questions[run.index],total=run.questions.length;
  if(!q){
   if(!run.finished){
-   quizHistory.push({level:run.level,correct:run.correct,total});
+   const at=Date.now(),id=globalThis.crypto?.randomUUID?.()||at.toString(36)+"-"+Math.random().toString(36).slice(2);
+   quizHistory.push({level:run.level,correct:run.correct,total,id,at});
    localStorage.setItem("ee_quiz_history",JSON.stringify(quizHistory));
    run.finished=true;
   }
@@ -821,7 +827,134 @@ function showProgress(c){
  const last=attempts[attempts.length-1];
  const best=attempts.reduce((current,x)=>!current||x.correct/x.total>current.correct/current.total?x:current,null);
  const count=courses[level].filter((_,i)=>completed.includes(level+"-"+i)).length;
- c.innerHTML=`<div class="panel"><h2>${level} öğrenme ilerlemem</h2><div class="item row"><span>Tamamlanan ders</span><strong>${count}/${courses[level].length}</strong></div><div class="item row"><span>Kaydedilen kelime (tüm seviyeler)</span><strong>${saved.length}</strong></div><div class="item row"><span>Tamamlanan sınav</span><strong>${attempts.length}</strong></div><div class="item row"><span>Son sınav</span><strong>${last?last.correct+"/"+last.total:"—"}</strong></div><div class="item row"><span>En iyi sınav</span><strong>${best?best.correct+"/"+best.total:"—"}</strong></div>${legacyScore>0?`<p class="muted">Önceki sürümde biriken doğru cevaplar (seviyesiz): ${legacyScore}</p>`:""}<p class="muted">İlerlemen bu cihazın tarayıcısında saklanır.</p></div>`;
+ c.innerHTML=`<div class="panel"><h2>${level} öğrenme ilerlemem</h2><div class="item row"><span>Tamamlanan ders</span><strong>${count}/${courses[level].length}</strong></div><div class="item row"><span>Kaydedilen kelime (tüm seviyeler)</span><strong>${saved.length}</strong></div><div class="item row"><span>Tamamlanan sınav</span><strong>${attempts.length}</strong></div><div class="item row"><span>Son sınav</span><strong>${last?last.correct+"/"+last.total:"—"}</strong></div><div class="item row"><span>En iyi sınav</span><strong>${best?best.correct+"/"+best.total:"—"}</strong></div>${legacyScore>0?`<p class="muted">Önceki sürümde biriken doğru cevaplar (seviyesiz): ${legacyScore}</p>`:""}<p class="muted">İlerlemen bu uygulamada yerel tutulur; başka bir tarayıcıya veya Ana Ekran uygulamasına otomatik taşınmayabilir.</p></div>
+ <section class="panel"><h2>İlerleme yedeği</h2><p class="muted">Dersleri, kişisel kelimeleri, okunan bölümleri ve sınav sonuçlarını dosyaya kaydet. Dosyayı diğer tarayıcıda ya da Ana Ekran uygulamasında seçip birleştir. Mevcut kayıtları silmez; dosya sunucuya yüklenmez.</p>
+ <button id="progressExport" type="button" class="primary">Yedeği indir</button>
+ <label for="progressImport">Yedek JSON dosyası seç</label><input id="progressImport" type="file" accept="application/json,.json">
+ <button id="progressApply" type="button" class="secondary" disabled>Yedeği birleştir</button>
+ <p id="progressBackupStatus" class="small" role="status" tabindex="-1"></p></section>`;
+ bindProgressBackup(c);
+}
+
+
+const progressBackupType="emre-english-progress";
+const progressBackupFileMax=5*1024*1024;
+const validLessonId=x=>typeof x==="string"&&/^(A1|A2|B1|B2|C1|C2)-\d{1,6}$/.test(x);
+const validChapterId=x=>typeof x==="string"&&/^[a-z0-9-]{1,100}\/[a-z0-9-]{1,100}$/.test(x);
+const validSavedItem=x=>x&&typeof x.w==="string"&&typeof x.m==="string"&&x.w.trim()&&x.m.trim();
+const validLegacyScore=x=>Number.isSafeInteger(x)&&x>=0;
+function copyQuizRecord(x){
+ return {level:x.level,correct:x.correct,total:x.total,...(x.id?{id:x.id,at:x.at}:{})};
+}
+function buildProgressBackup(){
+ return {format:progressBackupType,version:1,exportedAt:new Date().toISOString(),
+  completed:completed.filter(validLessonId),
+  words:saved.filter(validSavedItem).map(x=>({w:x.w,m:x.m})),
+  chapters:readChapters.filter(validChapterId),
+  quizzes:quizHistory.filter(validQuizRecord).map(copyQuizRecord),
+  legacyScore:validLegacyScore(legacyScore)?legacyScore:0};
+}
+function parseProgressBackup(text){
+ let data;
+ try{data=JSON.parse(text)}catch{throw new Error("Dosyada geçerli JSON bulunamadı.")}
+ if(!data||data.format!==progressBackupType||data.version!==1)throw new Error("Bu dosya desteklenen bir EMRE ENGLISH yedeği değil.");
+ if(!Array.isArray(data.completed)||!data.completed.every(validLessonId)||
+    !Array.isArray(data.words)||!data.words.every(validSavedItem)||
+    !Array.isArray(data.chapters)||!data.chapters.every(validChapterId)||
+    !Array.isArray(data.quizzes)||!data.quizzes.every(validQuizRecord)||!validLegacyScore(data.legacyScore)){
+  throw new Error("Yedek dosyasındaki ilerleme veya kelime kayıtları geçerli değil.");
+ }
+ return {completed:data.completed.slice(),words:data.words.map(x=>({w:x.w,m:x.m})),
+  chapters:data.chapters.slice(),quizzes:data.quizzes.map(copyQuizRecord),legacyScore:data.legacyScore};
+}
+function mergeQuizBackups(local,other){
+ const modern=new Map(),localLegacy=[],otherLegacy=[];
+ for(const [source,legacy] of [[local,localLegacy],[other,otherLegacy]])for(const q of source){
+  if(q.id){if(!modern.has(q.id))modern.set(q.id,q)}
+  else legacy.push(q);
+ }
+ // Older entries have no unique ID. Count common outcomes once and keep the higher count.
+ const signature=q=>q.level+"/"+q.correct+"/"+q.total, remaining=new Map(), extra=[];
+ for(const x of localLegacy){const key=signature(x);remaining.set(key,(remaining.get(key)||0)+1)}
+ for(const x of otherLegacy){
+  const key=signature(x),n=remaining.get(key)||0;
+  if(n)remaining.set(key,n-1); else extra.push(x);
+ }
+ return [...extra,...localLegacy,...[...modern.values()].sort((a,b)=>a.at-b.at)];
+}
+function appendNewRecords(local,incoming,key){
+ const combined=local.slice(),known=new Set(local.map(key));
+ for(const record of incoming){
+  const id=key(record);if(known.has(id))continue;
+  known.add(id);combined.push(record);
+ }
+ return combined;
+}
+function mergeProgressBackup(data){
+ const local=buildProgressBackup();
+ const complete=appendNewRecords(local.completed,data.completed,x=>x);
+ const chapters=appendNewRecords(local.chapters,data.chapters,x=>x);
+ const savedWords=appendNewRecords(local.words,data.words,x=>dictionaryKey(x.w));
+ const history=mergeQuizBackups(local.quizzes,data.quizzes);
+ const legacy=Math.max(local.legacyScore,data.legacyScore);
+ const deltas=[
+  ["ee_completed",JSON.stringify(complete)],["ee_words",JSON.stringify(savedWords)],
+  ["ee_read_chapters",JSON.stringify(chapters)],["ee_quiz_history",JSON.stringify(history)],
+  ["ee_score",String(legacy)]
+ ];
+ const written=[];
+ try{
+  for(const [key,next] of deltas){
+   const previous=localStorage.getItem(key);if(previous===next)continue;
+   localStorage.setItem(key,next);written.push([key,previous]);
+  }
+ }catch{
+  for(const [key,previous] of written.reverse()){
+   try{if(previous===null)localStorage.removeItem(key);else localStorage.setItem(key,previous)}catch{}
+  }
+  throw new Error("Yedek saklanamadı. Tarayıcı depolama alanını kontrol et.");
+ }
+ completed=complete;saved=savedWords;readChapters=chapters;quizHistory=history;legacyScore=legacy;
+ return {completed:complete.length-local.completed.length,words:savedWords.length-local.words.length,
+  chapters:chapters.length-local.chapters.length,quizzes:history.length-local.quizzes.length};
+}
+function downloadProgressBackup(){
+ const snapshot=buildProgressBackup(), fileName="emre-english-yedek-"+snapshot.exportedAt.slice(0,10)+".json";
+ const file=new Blob([JSON.stringify(snapshot,null,2)],{type:"application/json;charset=utf-8"});
+ const url=URL.createObjectURL(file), link=document.createElement("a");
+ link.href=url;link.download=fileName;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function bindProgressBackup(root){
+ const trigger=root.querySelector("#progressExport");if(!trigger)return;
+ const choose=root.querySelector("#progressImport"), apply=root.querySelector("#progressApply"), status=root.querySelector("#progressBackupStatus");
+ let staged=null,serial=0;
+ trigger.addEventListener("click",()=>{
+  try{downloadProgressBackup();status.textContent="Yedek indirme isteği gönderildi."}
+  catch{status.textContent="Yedek dosyası hazırlanamadı."}
+ });
+ choose.addEventListener("change",async ()=>{
+  const file=choose.files?.[0],token=++serial;staged=null;apply.disabled=true;status.textContent="";
+  if(!file)return;
+  if(file.size>progressBackupFileMax){status.textContent="Yedek dosyası 5 MB sınırını aşıyor.";return}
+  status.textContent="Dosya bu cihazda denetleniyor…";
+  try{
+   const incoming=parseProgressBackup(await file.text());
+   if(token!==serial||!choose.isConnected)return;
+   staged=incoming;apply.disabled=false;
+   status.textContent=`Dosyada ${incoming.completed.length} ders, ${incoming.words.length} kişisel kelime, ${incoming.chapters.length} okuma bölümü ve ${incoming.quizzes.length} sınav var. Henüz hiçbir kayıt değiştirilmedi.`;
+  }catch(error){if(token===serial&&choose.isConnected)status.textContent=error.message}
+ });
+ apply.addEventListener("click",()=>{
+  if(!staged)return;
+  try{
+   const added=mergeProgressBackup(staged);
+   showProgress(root);
+   const updated=root.querySelector("#progressBackupStatus");
+   updated.textContent=`Yedek birleştirildi. Eklenen: ${added.completed} ders, ${added.words} kelime, ${added.chapters} bölüm ve ${added.quizzes} sınav.`;
+   updated.focus();
+  }catch(error){status.textContent=error.message}
+ });
 }
 
 const books=[

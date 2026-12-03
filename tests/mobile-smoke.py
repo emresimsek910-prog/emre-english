@@ -1,5 +1,5 @@
 """Optional local browser check: pip install playwright; playwright install webkit; python tests/mobile-smoke.py."""
-import os, threading
+import json, os, re, threading
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from playwright.sync_api import sync_playwright,expect
@@ -100,6 +100,39 @@ with sync_playwright() as p:
  expect(page.get_by_text("Bu denemede 2/3 doğru cevap verdin.")).to_be_visible()
  page.get_by_role("button",name="İlerlememi gör").click()
  expect(page.get_by_text("Son sınav",exact=True).locator("..")).to_contain_text("2/3")
+ with page.expect_download() as exported:
+  page.get_by_role("button",name="Yedeği indir",exact=True).click()
+ download=exported.value
+ assert re.fullmatch(r"emre-english-yedek-\d{4}-\d{2}-\d{2}\.json",download.suggested_filename)
+ transferred=json.loads(download.path().read_text())
+ assert transferred["format"]=="emre-english-progress" and transferred["version"]==1
+ assert transferred["quizzes"][0]["correct"]==2
+ assert transferred["chapters"]==["a1-blue-bag/station"]
+ target=browser.new_context(**p.devices["iPhone 13"])
+ restore=target.new_page()
+ restore.goto(url)
+ restore.get_by_role("button",name="İlerleme",exact=False).click()
+ file_input=restore.locator("#progressImport")
+ apply_backup=restore.get_by_role("button",name="Yedeği birleştir")
+ feedback=restore.locator("#progressBackupStatus")
+ file_input.set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b'{"bad":true}'})
+ expect(feedback).to_contain_text("desteklenen bir EMRE ENGLISH yedeği değil")
+ expect(apply_backup).to_be_disabled()
+ assert restore.evaluate("localStorage.getItem('ee_quiz_history')===null")
+ file_input.set_input_files({"name":download.suggested_filename,"mimeType":"application/json","buffer":json.dumps(transferred).encode()})
+ expect(feedback).to_contain_text("Henüz hiçbir kayıt değiştirilmedi")
+ assert restore.evaluate("localStorage.getItem('ee_quiz_history')===null")
+ apply_backup.click()
+ expect(feedback).to_contain_text("Yedek birleştirildi")
+ expect(restore.get_by_text("Son sınav",exact=True).locator("..")).to_contain_text("2/3")
+ file_input.set_input_files({"name":download.suggested_filename,"mimeType":"application/json","buffer":json.dumps(transferred).encode()})
+ expect(feedback).to_contain_text("Henüz hiçbir kayıt değiştirilmedi")
+ apply_backup.click()
+ expect(feedback).to_contain_text("0 ders, 0 kelime, 0 bölüm ve 0 sınav")
+ restore.reload()
+ restore.get_by_role("button",name="İlerleme",exact=False).click()
+ expect(restore.get_by_text("Son sınav",exact=True).locator("..")).to_contain_text("2/3")
+ target.close()
  page.locator("#levels").get_by_role("button",name="C2").click()
  page.get_by_role("button",name="İlerleme",exact=False).click()
  expect(page.get_by_text("Son sınav",exact=True).locator("..")).to_contain_text("—")
@@ -124,5 +157,5 @@ with sync_playwright() as p:
  page.locator("#bookChapterSelect").select_option("0")
  expect(page.get_by_role("heading",name="At the Station")).to_be_visible()
  assert not errors, errors
- print("PASS WebKit iPhone 13 profile: dictionary keyboard retention, Turkish folding, IPA, device TTS wiring, level filters, one-tap save/reload/remove, pagination, A1/C2 quiz and isolated progress, reading and offline reopen")
+ print("PASS WebKit iPhone 13 profile: dictionary keyboard retention, Turkish folding, IPA, device TTS wiring, level filters, one-tap save/reload/remove, pagination, A1/C2 quiz and isolated progress, reading, backup download/merge and offline reopen")
  browser.close()
