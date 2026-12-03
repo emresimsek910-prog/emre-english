@@ -3,139 +3,242 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#101827">
 <title>EMRE ENGLISH</title>
 <style>
+:root{--bg:#101827;--panel:#1a2940;--panel2:#223550;--line:#344965;--blue:#70a7ff;--text:#f3f6fc;--muted:#aab8ce;--green:#65c99a}
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#f3f5fa;font-family:Arial,sans-serif}
-header{padding:25px 20px;background:#172338;border-bottom:1px solid #293951}
-.logo{font-size:25px;font-weight:800;letter-spacing:2px}
-.logo span{color:#70a7ff}
-header p{color:#aab8ce;margin-bottom:0}
-main{padding:20px;max-width:800px;margin:auto}
-h2{font-size:22px}
-.welcome{background:linear-gradient(130deg,#203c65,#315d91);padding:23px;border-radius:18px}
-.welcome h1{font-size:27px;margin:0 0 10px}
-.welcome p{color:#e0eaff;line-height:1.5}
-nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
-nav button,.action{background:#1c2b42;color:white;border:1px solid #344a68;padding:17px 10px;border-radius:13px;font-size:15px}
-button:active{opacity:.7}
-.panel{background:#172338;padding:18px;border-radius:16px;margin:15px 0}
-.muted{color:#aab8ce;line-height:1.6}
-.word{padding:13px 0;border-bottom:1px solid #34445b}
-.word strong{font-size:18px}
-.word small{display:block;color:#aab8ce;margin-top:5px}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #455a78;background:#101827;color:white;margin:8px 0}
-.primary{background:#3978c8;color:white;border:0;padding:13px 18px;border-radius:10px}
-#content{margin-top:20px}
-.story{line-height:2;font-size:18px}
-.tapword{border-bottom:1px dotted #80b4ff;cursor:pointer}
-footer{text-align:center;color:#8292aa;padding:25px;font-size:12px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{padding:22px 18px 15px;background:#172338;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:850;letter-spacing:1.5px}.logo span{color:var(--blue)}
+header p{margin:5px 0 0;color:var(--muted);font-size:13px}
+main{max-width:850px;margin:auto;padding:17px}
+.hero{padding:22px;border-radius:19px;background:linear-gradient(135deg,#24436d,#39659b);margin-bottom:17px}
+.hero h1{font-size:25px;margin:0 0 8px}.hero p{line-height:1.55;color:#e2ecfb;margin:0 0 13px}
+.levels{display:flex;gap:7px;flex-wrap:wrap}
+.levels button{border:1px solid #91b8eb;background:#24436d;color:white;border-radius:9px;padding:9px 12px;font-weight:700}
+.levels button.active{background:white;color:#18365c}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+nav button,.btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:13px;padding:14px 7px;font-size:14px;font-weight:600}
+button{cursor:pointer}
+button:active{opacity:.75}
+.panel{background:var(--panel);border:1px solid #263b58;border-radius:16px;padding:17px;margin:13px 0}
+.panel h2{margin:0 0 12px;font-size:20px}
+.panel h3{margin:8px 0}
+.muted{color:var(--muted);line-height:1.6}
+.primary{background:#3978c8;color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700}
+.secondary{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:10px;padding:11px 14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item{padding:14px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item strong{font-size:16px}
+.small{font-size:13px;color:var(--muted);margin-top:5px}
+.tag{font-size:11px;background:#2d4668;color:#b9d6ff;padding:5px 8px;border-radius:20px}
+input{width:100%;background:#101827;color:white;border:1px solid var(--line);padding:13px;border-radius:10px;margin:6px 0 12px;font-size:16px}
+.progress{height:9px;background:#34445b;border-radius:10px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:var(--green);width:0}
+.story{font-size:18px;line-height:2}
+.word{border-bottom:2px dotted var(--blue);cursor:pointer}
+.word:focus{outline:2px solid var(--blue)}
+.answer{display:block;width:100%;text-align:left;background:#20334e;color:white;border:1px solid var(--line);padding:13px;border-radius:10px;margin:8px 0}
+.answer.correct{border-color:var(--green);background:#1d493e}
+.answer.wrong{border-color:#e58a8a;background:#4a2d39}
+footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
+.hidden{display:none}
+@media(min-width:600px){nav{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo"><span>E</span>MRE ENGLISH</div>
-<p>Learn English. Build your future.</p>
+ <div class="logo"><span>E</span>MRE ENGLISH</div>
+ <p>Learn English. Build your future.</p>
 </header>
 <main>
-<section class="welcome">
-<h1>Welcome to EMRE ENGLISH</h1>
-<p>İngilizce öğrenme yolculuğuna hoş geldin. A1 seviyesinden C2 seviyesine kadar birlikte ilerleyelim.</p>
-<strong id="level">Başlangıç seviyesi: A1</strong>
-</section>
-<nav>
-<button onclick="show('lessons')">📚 Dersler</button>
-<button onclick="show('words')">📖 Kelimeler</button>
-<button onclick="show('reading')">🌍 Okuma</button>
-<button onclick="show('grammar')">✍️ Dil bilgisi</button>
-<button onclick="show('practice')">🎧 Telaffuz</button>
-<button onclick="show('progress')">📊 İlerlemem</button>
-</nav>
-<div id="content">
-<div class="panel">
-<h2>İlk dersine hazır mısın?</h2>
-<p class="muted">Her gün küçük adımlarla İngilizceni geliştirebilirsin.</p>
-<button class="primary" onclick="show('lessons')">Derslere başla</button>
-</div>
-</div>
+ <section class="hero">
+  <h1 id="welcome">Welcome back!</h1>
+  <p>İngilizce yolculuğunda her gün bir adım ileri.</p>
+  <div class="row"><strong id="currentLevel">Seçili seviye: A1</strong><span class="tag">PERSONAL LEARNING</span></div>
+  <div class="levels" id="levels"></div>
+ </section>
+
+ <nav>
+  <button onclick="show('home')">🏠 Ana sayfa</button>
+  <button onclick="show('lessons')">📚 Dersler</button>
+  <button onclick="show('words')">📖 Kelimeler</button>
+  <button onclick="show('reading')">🌍 Okuma</button>
+  <button onclick="show('grammar')">✍️ Dil bilgisi</button>
+  <button onclick="show('speaking')">🎧 Telaffuz</button>
+  <button onclick="show('quiz')">📝 Sınav</button>
+  <button onclick="show('progress')">📊 İlerleme</button>
+  <button onclick="show('about')">ℹ️ Hakkında</button>
+ </nav>
+
+ <div id="content"></div>
 </main>
 <footer>EMRE ENGLISH · Your personal English journey</footer>
+
 <script>
-const saved=JSON.parse(localStorage.getItem('emreWords')||'[]');
-let completed=Number(localStorage.getItem('emreCompleted')||0);
-function show(page){
-const c=document.getElementById('content');
-if(page==='lessons') c.innerHTML=`
-<div class="panel"><h2>A1 - Başlangıç</h2>
-<p>Lesson 1: Greetings — Selamlaşma</p>
-<p>Hello (he-lou) — Merhaba</p>
-<p>Good morning (gud morn-ing) — Günaydın</p>
-<p>How are you? (hav ar yu) — Nasılsın?</p>
-<p>I am fine. (ay em fayn) — İyiyim.</p>
-<button class="primary" onclick="finish()">Dersi tamamladım</button></div>`;
-if(page==='words') c.innerHTML=`
-<div class="panel"><h2>Kelime arşivim</h2>
-<input id="newWord" placeholder="İngilizce kelime">
-<input id="meaning" placeholder="Türkçe anlamı">
-<button class="primary" onclick="addWord()">Kelimeyi kaydet</button>
-<div id="wordlist"></div></div>`;
-if(page==='reading') c.innerHTML=`
-<div class="panel"><h2>A1 Reading: A New Day</h2>
-<p class="muted">Kelimelerin Türkçe anlamını görmek için üzerlerine dokun.</p>
-<div class="story">
-<span class="tapword" onclick="meaning('I','Ben')">I</span>
-<span class="tapword" onclick="meaning('wake up','uyanırım')">wake up</span>
-<span class="tapword" onclick="meaning('early','erken')">early</span>
-<span class="tapword" onclick="meaning('every day','her gün')">every day</span>.
-<span class="tapword" onclick="meaning('I','Ben')">I</span>
-<span class="tapword" onclick="meaning('open','açarım')">open</span>
-<span class="tapword" onclick="meaning('the window','pencereyi')">the window</span>
-and look outside. The sun is shining. It is a beautiful day.
-</div><p id="translation" class="muted">Bir kelimeye dokun.</p></div>`;
-if(page==='grammar') c.innerHTML=`
-<div class="panel"><h2>Am / Is / Are</h2>
-<p><b>I am</b> (ay em) — Ben ...im</p>
-<p><b>You are</b> (yu ar) — Sen ...sin</p>
-<p><b>He is</b> (hi iz) — O (erkek) ...</p>
-<p><b>She is</b> (şi iz) — O (kadın) ...</p>
-<p><b>We are</b> (wi ar) — Biz ...iz</p>
-<p><b>They are</b> (dey ar) — Onlar ...</p></div>`;
-if(page==='practice') c.innerHTML=`
-<div class="panel"><h2>Telaffuz çalışması</h2>
-<p>Dinlemek için İngilizce ifadeye dokun.</p>
-<button class="action" onclick="speak('Hello')">Hello</button>
-<button class="action" onclick="speak('How are you?')">How are you?</button>
-<button class="action" onclick="speak('Good morning')">Good morning</button></div>`;
-if(page==='progress') c.innerHTML=`
-<div class="panel"><h2>İlerlemem</h2>
-<p>Tamamlanan ders: ${completed}</p>
-<p>Kaydedilen kelime: ${saved.length}</p>
-<p class="muted">İlerlemen bu cihazda saklanır.</p></div>`;
-if(page==='words') renderWords();
+const levels=["A1","A2","B1","B2","C1","C2"];
+let level=localStorage.getItem("ee_level")||"A1";
+let completed=JSON.parse(localStorage.getItem("ee_completed")||"[]");
+let saved=JSON.parse(localStorage.getItem("ee_words")||"[]");
+let score=Number(localStorage.getItem("ee_score")||0);
+let currentQuestion=0;
+
+const courses={
+A1:[
+["Greetings","Selamlaşma","Hello means merhaba. How are you? means nasılsın?","Hello","Merhaba","Hello! My name is Alex."],
+["Introductions","Kendini tanıtma","I am ... means Ben ...im. My name is ... means Benim adım ...","My name is","Benim adım","My name is Emma."],
+["Daily life","Günlük hayat","I wake up early. I eat breakfast. I go to school.","wake up","uyanmak","I wake up at seven."],
+["Family","Aile","Mother means anne. Father means baba. Sister means kız kardeş.","family","aile","My family is happy."],
+["Food","Yiyecekler","I like apples. I drink water. I eat bread.","water","su","I drink water every day."]
+],
+A2:[
+["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
+["Future plans","Gelecek planları","I am going to study tomorrow. She will travel next week.","tomorrow","yarın","I will call you tomorrow."],
+["Comparisons","Karşılaştırmalar","Bigger means daha büyük. More interesting means daha ilginç.","bigger","daha büyük","This house is bigger."],
+["At the restaurant","Restoranda","Could I have the menu, please? I would like some tea.","menu","menü","Could I have the menu?"],
+["Travel","Seyahat","Where is the station? How much is a ticket?","ticket","bilet","I need a train ticket."]
+],
+B1:[
+["Experiences","Deneyimler","I have visited London. She has never tried sushi.","experience","deneyim","It was a great experience."],
+["Opinions","Fikirler","In my opinion, learning languages opens new opportunities.","opinion","fikir","What is your opinion?"],
+["Relationships","İlişkiler","Good communication requires patience and understanding.","understanding","anlayış","Understanding is important."],
+["Education","Eğitim","Students should develop critical thinking skills.","develop","geliştirmek","I want to develop my skills."],
+["Technology","Teknoloji","Technology has changed the way people communicate.","communicate","iletişim kurmak","People communicate online."]
+],
+B2:[
+["Environment","Çevre","Climate change affects ecosystems around the world.","affect","etkilemek","Weather can affect our plans."],
+["Work and career","İş ve kariyer","Professional development requires continuous learning.","require","gerektirmek","This task requires attention."],
+["Media","Medya","Reliable sources help people make informed decisions.","reliable","güvenilir","We need reliable information."],
+["Culture","Kültür","Cultural differences can enrich our perspectives.","perspective","bakış açısı","Try another perspective."],
+["Problem solving","Problem çözme","Effective solutions often require careful analysis.","effective","etkili","We need an effective solution."]
+],
+C1:[
+["Academic language","Akademik dil","The evidence suggests a significant relationship between the variables.","evidence","kanıt","The evidence is clear."],
+["Critical analysis","Eleştirel analiz","A thorough assessment requires multiple perspectives.","thorough","kapsamlı","We need a thorough review."],
+["Nuance","İnce anlam farkları","The proposal is feasible, although certain limitations remain.","feasible","uygulanabilir","The plan seems feasible."],
+["Research","Araştırma","Researchers must distinguish correlation from causation.","distinguish","ayırt etmek","Can you distinguish the two?"],
+["Communication","İletişim","Clear communication is essential in complex environments.","essential","temel, vazgeçilmez","Practice is essential."]
+],
+C2:[
+["Advanced expression","İleri ifade","Her argument was remarkably compelling and meticulously structured.","compelling","ikna edici","That is a compelling argument."],
+["Abstract concepts","Soyut kavramlar","The implications extend far beyond the immediate circumstances.","implication","sonuç, ima","Consider the implications."],
+["Rhetoric","Retorik","The speaker employed subtle rhetorical techniques.","subtle","ince, belli belirsiz","There is a subtle difference."],
+["Precision","Kesinlik","Precise terminology prevents ambiguity in technical discussions.","ambiguity","belirsizlik","Avoid ambiguity."],
+["Advanced reading","İleri okuma","A nuanced interpretation considers context, intention and implication.","nuanced","ince ayrımları gözeten","It is a nuanced argument."]
+]
+};
+
+const grammar={
+A1:[["am / is / are","I am happy. You are ready. She is a student.","Ben mutluyum. Sen hazırsın. O bir öğrenci."],["Pronouns","I, you, he, she, it, we, they","Ben, sen, o, o, o, biz, onlar."],["Have / has","I have a book. She has a car.","Benim bir kitabım var. Onun arabası var."]],
+A2:[["Past Simple","I worked yesterday. She went home.","Dün çalıştım. O eve gitti."],["Comparatives","This book is better than that one.","Bu kitap diğerinden daha iyi."],["Going to","I am going to learn English.","İngilizce öğreneceğim."]],
+B1:[["Present Perfect","I have finished my work.","İşimi bitirdim."],["First Conditional","If it rains, I will stay home.","Yağmur yağarsa evde kalacağım."],["Passive Voice","The letter was written yesterday.","Mektup dün yazıldı."]],
+B2:[["Second Conditional","If I had more time, I would travel.","Daha çok zamanım olsa seyahat ederdim."],["Reported Speech","He said that he was tired.","Yorgun olduğunu söyledi."],["Modal verbs","You should consider the options.","Seçenekleri değerlendirmelisin."]],
+C1:[["Inversion","Never have I seen such a view.","Böyle bir manzarayı hiç görmedim."],["Mixed Conditionals","If I had studied, I would have a better job now.","Çalışmış olsaydım şimdi daha iyi bir işim olurdu."],["Cleft Sentences","What I need is more practice.","İhtiyacım olan şey daha fazla pratik."]],
+C2:[["Advanced clauses","Much as I appreciate the offer, I must decline.","Teklifi ne kadar takdir etsem de reddetmeliyim."],["Subjunctive","It is essential that he be informed.","Bilgilendirilmesi çok önemlidir."],["Inversion for emphasis","Little did they know what would happen.","Ne olacağını hiç bilmiyorlardı."]]
+};
+
+const readings={
+A1:{title:"A New Day",text:"I wake up early every morning. I open the window and look outside. The sun is shining. I make breakfast and drink a cup of tea. Then I start my day.",words:{"wake up":"uyanmak","early":"erken","every morning":"her sabah","window":"pencere","outside":"dışarı","shining":"parlıyor","breakfast":"kahvaltı","start":"başlamak"}},
+A2:{title:"A Weekend Trip",text:"Last weekend, I travelled to a small town with my family. We visited a museum and walked through the old streets. The weather was pleasant, so we stayed outside until sunset.",words:{"weekend":"hafta sonu","travelled":"seyahat ettim","town":"kasaba","museum":"müze","streets":"sokaklar","pleasant":"hoş","sunset":"gün batımı"}},
+B1:{title:"Learning Something New",text:"Learning a new language can change the way we see the world. At first, progress may seem slow. However, regular practice builds confidence and makes communication easier.",words:{"language":"dil","progress":"ilerleme","regular":"düzenli","confidence":"özgüven","communication":"iletişim","however":"ancak"}},
+B2:{title:"The Changing World",text:"Modern technology has transformed the way communities share information. Although access to knowledge has increased, evaluating sources carefully remains an important responsibility.",words:{"transformed":"dönüştürdü","communities":"topluluklar","access":"erişim","evaluating":"değerlendirmek","sources":"kaynaklar","responsibility":"sorumluluk"}},
+C1:{title:"The Value of Perspective",text:"A meaningful discussion rarely depends on a single viewpoint. By examining evidence from different perspectives, people can develop a more balanced understanding of complex issues.",words:{"meaningful":"anlamlı","viewpoint":"bakış açısı","examining":"inceleyerek","evidence":"kanıt","balanced":"dengeli","complex":"karmaşık"}},
+C2:{title:"Beyond First Impressions",text:"A sophisticated interpretation acknowledges that apparent contradictions may reflect deeper complexities. Rather than settling for an immediate conclusion, careful thinkers examine assumptions and consider alternative explanations.",words:{"sophisticated":"gelişmiş","acknowledges":"kabul eder","contradictions":"çelişkiler","complexities":"karmaşıklıklar","assumptions":"varsayımlar","alternative":"alternatif","explanations":"açıklamalar"}}
+};
+
+const questions=[
+{q:"What does 'Good morning' mean?",a:["Günaydın","İyi geceler","Hoşça kal"],c:0},
+{q:"Choose the correct sentence.",a:["She are happy.","She is happy.","She am happy."],c:1},
+{q:"What is the past of 'go'?",a:["Goed","Gone","Went"],c:2},
+{q:"What does 'reliable' mean?",a:["Pahalı","Güvenilir","Hızlı"],c:1},
+{q:"Complete: If I had time, I ___ travel.",a:["will","would","am"],c:1},
+{q:"What does 'evidence' mean?",a:["Kanıt","Yolculuk","Gelenek"],c:0}
+];
+
+function save(){
+localStorage.setItem("ee_level",level);
+localStorage.setItem("ee_completed",JSON.stringify(completed));
+localStorage.setItem("ee_words",JSON.stringify(saved));
+localStorage.setItem("ee_score",score);
 }
-function addWord(){
-let w=document.getElementById('newWord').value.trim();
-let m=document.getElementById('meaning').value.trim();
-if(!w||!m)return alert('İki alanı da doldur.');
-saved.push({w,m});
-localStorage.setItem('emreWords',JSON.stringify(saved));
-document.getElementById('newWord').value='';
-document.getElementById('meaning').value='';
+function renderLevels(){
+document.getElementById("levels").innerHTML=levels.map(x=>`<button class="${x===level?'active':''}" onclick="setLevel('${x}')">${x}</button>`).join("");
+document.getElementById("currentLevel").textContent="Seçili seviye: "+level;
+}
+function setLevel(x){level=x;save();renderLevels();show("home")}
+function done(id){
+if(!completed.includes(id))completed.push(id);
+save();alert("Tebrikler! Ders tamamlandı.");show("lessons");
+}
+function show(page){
+const c=document.getElementById("content");
+if(page==="home"){
+let count=completed.length;
+c.innerHTML=`<div class="panel"><h2>Merhaba!</h2><p class="muted">Bugün ${level} seviyesinde çalışmaya devam edebilirsin.</p><div class="row"><strong>Toplam tamamlanan ders</strong><strong>${count}</strong></div><div class="progress"><div style="width:${Math.min(count/30*100,100)}%"></div></div><button class="primary" onclick="show('lessons')">Derslere devam et</button></div><div class="panel"><h2>Günün kelimesi</h2><h3>Learning</h3><p class="muted">Öğrenme</p><p>Learning English takes practice.</p></div>`;
+}
+if(page==="lessons"){
+c.innerHTML=`<div class="panel"><h2>${level} Dersleri</h2><p class="muted">Her dersi tamamladığında ilerlemen kaydedilir.</p>${courses[level].map((x,i)=>{let id=level+"-"+i;return `<div class="item"><div class="row"><strong>${i+1}. ${x[0]}</strong><span class="tag">${completed.includes(id)?"TAMAMLANDI":"DERS"}</span></div><div class="small">${x[1]}</div><button class="secondary" style="margin-top:10px" onclick="lesson('${level}',${i})">Dersi aç</button></div>`}).join("")}</div>`;
+}
+if(page==="words"){
+c.innerHTML=`<div class="panel"><h2>Kişisel kelime arşivim</h2><label>İngilizce kelime</label><input id="newWord" placeholder="Örn. beautiful"><label>Türkçe anlamı</label><input id="newMeaning" placeholder="Örn. güzel"><button class="primary" onclick="addWord()">Kelimeyi kaydet</button><div id="wordList"></div></div>`;
 renderWords();
 }
+if(page==="reading"){
+let r=readings[level];
+let html=r.text.split(/(\s+)/).map(part=>{let key=part.toLowerCase().replace(/[.,!?]/g,"");let meaning=r.words[key];return meaning?`<span class="word" onclick="translateWord('${key.replace(/'/g,"")}','${meaning}')">${part}</span>`:part}).join("");
+c.innerHTML=`<div class="panel"><span class="tag">${level} READING</span><h2>${r.title}</h2><p class="muted">Mavi altı çizili kelimelere dokunarak Türkçe anlamlarını görebilirsin.</p><div class="story">${html}</div><div class="panel"><strong id="translation">Bir kelime seç.</strong></div></div>`;
+}
+if(page==="grammar"){
+c.innerHTML=`<div class="panel"><h2>${level} Dil bilgisi</h2>${grammar[level].map(x=>`<div class="item"><strong>${x[0]}</strong><p>${x[1]}</p><p class="muted">${x[2]}</p></div>`).join("")}</div>`;
+}
+if(page==="speaking"){
+c.innerHTML=`<div class="panel"><h2>Dinle ve tekrar et</h2><p class="muted">İngilizce ifadeye dokun. Telefonun destekliyorsa sesli okuyacaktır.</p>${["Hello, how are you?","My name is Emre.","I am learning English.","Could you speak more slowly, please?","I would like to improve my English."].map(t=>`<div class="item row"><span>${t}</span><button class="secondary" onclick="speak(${JSON.stringify(t).replace(/"/g,'&quot;')})">▶ Dinle</button></div>`).join("")}</div>`;
+}
+if(page==="quiz"){currentQuestion=0;quizQuestion()}
+if(page==="progress"){
+c.innerHTML=`<div class="panel"><h2>Öğrenme ilerlemem</h2><div class="item row"><span>Tamamlanan ders</span><strong>${completed.length}</strong></div><div class="item row"><span>Kaydedilen kelime</span><strong>${saved.length}</strong></div><div class="item row"><span>Doğru sınav cevabı</span><strong>${score}</strong></div><p class="muted">İlerlemen şu anda bu cihazın tarayıcısında saklanır.</p></div>`;
+}
+if(page==="about"){
+c.innerHTML=`<div class="panel"><h2>EMRE ENGLISH</h2><p>Bu uygulama kişisel İngilizce öğrenme yolculuğun için hazırlanıyor.</p><p class="muted">A1, A2, B1, B2, C1 ve C2 seviyeleri. Dersler, kelimeler, okuma, dil bilgisi, dinleme ve sınavlar.</p><p class="muted">Sürüm 2.0 · Kişisel kullanım</p></div>`;
+}
+}
+function lesson(l,i){
+let x=courses[l][i],id=l+"-"+i;
+document.getElementById("content").innerHTML=`<div class="panel"><span class="tag">${l} LESSON</span><h2>${x[0]}</h2><p class="muted">${x[1]}</p><p>${x[2]}</p><div class="panel"><h3>${x[3]}</h3><p>${x[4]}</p><p class="muted">Örnek: ${x[5]}</p><button class="secondary" onclick="speak(${JSON.stringify(x[3]).replace(/"/g,'&quot;')})">▶ Telaffuzu dinle</button></div><button class="primary" onclick="done('${id}')">Dersi tamamla</button><button class="secondary" onclick="show('lessons')">Derslere dön</button></div>`;
+}
+function addWord(){
+let w=document.getElementById("newWord").value.trim(),m=document.getElementById("newMeaning").value.trim();
+if(!w||!m){alert("İki alanı da doldur.");return}
+saved.push({w,m});save();renderWords();
+document.getElementById("newWord").value="";document.getElementById("newMeaning").value="";
+}
 function renderWords(){
-let list=document.getElementById('wordlist');
-if(!list)return;
-list.innerHTML=saved.map(x=>`<div class="word"><strong>${escapeText(x.w)}</strong><small>${escapeText(x.m)}</small></div>`).join('')||'<p class="muted">Henüz kelime eklemedin.</p>';
+let el=document.getElementById("wordList");if(!el)return;
+el.innerHTML=saved.length?saved.map((x,i)=>`<div class="item row"><div><strong>${safe(x.w)}</strong><div class="small">${safe(x.m)}</div></div><button class="secondary" onclick="speak(${JSON.stringify(x.w).replace(/"/g,'&quot;')})">▶</button></div>`).join(""):"<p class='muted'>Henüz kelime eklemedin.</p>";
 }
-function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function finish(){completed++;localStorage.setItem('emreCompleted',completed);alert('Tebrikler! Ders tamamlandı.');show('progress');}
-function meaning(w,m){document.getElementById('translation').innerText=w+' = '+m;}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function translateWord(w,m){document.getElementById("translation").textContent=w+" = "+m}
 function speak(t){
-if('speechSynthesis' in window){let u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.speak(u);}
+if(!("speechSynthesis" in window)){alert("Bu tarayıcı seslendirmeyi desteklemiyor.");return}
+speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u);
 }
+function quizQuestion(){
+let c=document.getElementById("content"),q=questions[currentQuestion];
+if(!q){c.innerHTML=`<div class="panel"><h2>Sınav tamamlandı!</h2><p>Bu sınavı bitirdin.</p><button class="primary" onclick="show('progress')">İlerlememi gör</button></div>`;return}
+c.innerHTML=`<div class="panel"><span class="tag">SORU ${currentQuestion+1}/${questions.length}</span><h2>${q.q}</h2>${q.a.map((a,i)=>`<button class="answer" onclick="answer(${i})">${a}</button>`).join("")}</div>`;
+}
+function answer(i){
+let q=questions[currentQuestion];
+let buttons=document.querySelectorAll(".answer");
+buttons.forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add("correct");else if(n===i)b.classList.add("wrong")});
+if(i===q.c){score++;save()}
+setTimeout(()=>{currentQuestion++;quizQuestion()},850);
+}
+renderLevels();
+show("home");
 </script>
 </body>
 </html>
