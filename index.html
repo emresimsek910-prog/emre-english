@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>EMRE ENGLISH</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f3f5fa;font-family:Arial,sans-serif}
+header{padding:25px 20px;background:#172338;border-bottom:1px solid #293951}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px}
+.logo span{color:#70a7ff}
+header p{color:#aab8ce;margin-bottom:0}
+main{padding:20px;max-width:800px;margin:auto}
+h2{font-size:22px}
+.welcome{background:linear-gradient(130deg,#203c65,#315d91);padding:23px;border-radius:18px}
+.welcome h1{font-size:27px;margin:0 0 10px}
+.welcome p{color:#e0eaff;line-height:1.5}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
+nav button,.action{background:#1c2b42;color:white;border:1px solid #344a68;padding:17px 10px;border-radius:13px;font-size:15px}
+button:active{opacity:.7}
+.panel{background:#172338;padding:18px;border-radius:16px;margin:15px 0}
+.muted{color:#aab8ce;line-height:1.6}
+.word{padding:13px 0;border-bottom:1px solid #34445b}
+.word strong{font-size:18px}
+.word small{display:block;color:#aab8ce;margin-top:5px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #455a78;background:#101827;color:white;margin:8px 0}
+.primary{background:#3978c8;color:white;border:0;padding:13px 18px;border-radius:10px}
+#content{margin-top:20px}
+.story{line-height:2;font-size:18px}
+.tapword{border-bottom:1px dotted #80b4ff;cursor:pointer}
+footer{text-align:center;color:#8292aa;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><span>E</span>MRE ENGLISH</div>
+<p>Learn English. Build your future.</p>
+</header>
+<main>
+<section class="welcome">
+<h1>Welcome to EMRE ENGLISH</h1>
+<p>İngilizce öğrenme yolculuğuna hoş geldin. A1 seviyesinden C2 seviyesine kadar birlikte ilerleyelim.</p>
+<strong id="level">Başlangıç seviyesi: A1</strong>
+</section>
+<nav>
+<button onclick="show('lessons')">📚 Dersler</button>
+<button onclick="show('words')">📖 Kelimeler</button>
+<button onclick="show('reading')">🌍 Okuma</button>
+<button onclick="show('grammar')">✍️ Dil bilgisi</button>
+<button onclick="show('practice')">🎧 Telaffuz</button>
+<button onclick="show('progress')">📊 İlerlemem</button>
+</nav>
+<div id="content">
+<div class="panel">
+<h2>İlk dersine hazır mısın?</h2>
+<p class="muted">Her gün küçük adımlarla İngilizceni geliştirebilirsin.</p>
+<button class="primary" onclick="show('lessons')">Derslere başla</button>
+</div>
+</div>
+</main>
+<footer>EMRE ENGLISH · Your personal English journey</footer>
+<script>
+const saved=JSON.parse(localStorage.getItem('emreWords')||'[]');
+let completed=Number(localStorage.getItem('emreCompleted')||0);
+function show(page){
+const c=document.getElementById('content');
+if(page==='lessons') c.innerHTML=`
+<div class="panel"><h2>A1 - Başlangıç</h2>
+<p>Lesson 1: Greetings — Selamlaşma</p>
+<p>Hello (he-lou) — Merhaba</p>
+<p>Good morning (gud morn-ing) — Günaydın</p>
+<p>How are you? (hav ar yu) — Nasılsın?</p>
+<p>I am fine. (ay em fayn) — İyiyim.</p>
+<button class="primary" onclick="finish()">Dersi tamamladım</button></div>`;
+if(page==='words') c.innerHTML=`
+<div class="panel"><h2>Kelime arşivim</h2>
+<input id="newWord" placeholder="İngilizce kelime">
+<input id="meaning" placeholder="Türkçe anlamı">
+<button class="primary" onclick="addWord()">Kelimeyi kaydet</button>
+<div id="wordlist"></div></div>`;
+if(page==='reading') c.innerHTML=`
+<div class="panel"><h2>A1 Reading: A New Day</h2>
+<p class="muted">Kelimelerin Türkçe anlamını görmek için üzerlerine dokun.</p>
+<div class="story">
+<span class="tapword" onclick="meaning('I','Ben')">I</span>
+<span class="tapword" onclick="meaning('wake up','uyanırım')">wake up</span>
+<span class="tapword" onclick="meaning('early','erken')">early</span>
+<span class="tapword" onclick="meaning('every day','her gün')">every day</span>.
+<span class="tapword" onclick="meaning('I','Ben')">I</span>
+<span class="tapword" onclick="meaning('open','açarım')">open</span>
+<span class="tapword" onclick="meaning('the window','pencereyi')">the window</span>
+and look outside. The sun is shining. It is a beautiful day.
+</div><p id="translation" class="muted">Bir kelimeye dokun.</p></div>`;
+if(page==='grammar') c.innerHTML=`
+<div class="panel"><h2>Am / Is / Are</h2>
+<p><b>I am</b> (ay em) — Ben ...im</p>
+<p><b>You are</b> (yu ar) — Sen ...sin</p>
+<p><b>He is</b> (hi iz) — O (erkek) ...</p>
+<p><b>She is</b> (şi iz) — O (kadın) ...</p>
+<p><b>We are</b> (wi ar) — Biz ...iz</p>
+<p><b>They are</b> (dey ar) — Onlar ...</p></div>`;
+if(page==='practice') c.innerHTML=`
+<div class="panel"><h2>Telaffuz çalışması</h2>
+<p>Dinlemek için İngilizce ifadeye dokun.</p>
+<button class="action" onclick="speak('Hello')">Hello</button>
+<button class="action" onclick="speak('How are you?')">How are you?</button>
+<button class="action" onclick="speak('Good morning')">Good morning</button></div>`;
+if(page==='progress') c.innerHTML=`
+<div class="panel"><h2>İlerlemem</h2>
+<p>Tamamlanan ders: ${completed}</p>
+<p>Kaydedilen kelime: ${saved.length}</p>
+<p class="muted">İlerlemen bu cihazda saklanır.</p></div>`;
+if(page==='words') renderWords();
+}
+function addWord(){
+let w=document.getElementById('newWord').value.trim();
+let m=document.getElementById('meaning').value.trim();
+if(!w||!m)return alert('İki alanı da doldur.');
+saved.push({w,m});
+localStorage.setItem('emreWords',JSON.stringify(saved));
+document.getElementById('newWord').value='';
+document.getElementById('meaning').value='';
+renderWords();
+}
+function renderWords(){
+let list=document.getElementById('wordlist');
+if(!list)return;
+list.innerHTML=saved.map(x=>`<div class="word"><strong>${escapeText(x.w)}</strong><small>${escapeText(x.m)}</small></div>`).join('')||'<p class="muted">Henüz kelime eklemedin.</p>';
+}
+function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function finish(){completed++;localStorage.setItem('emreCompleted',completed);alert('Tebrikler! Ders tamamlandı.');show('progress');}
+function meaning(w,m){document.getElementById('translation').innerText=w+' = '+m;}
+function speak(t){
+if('speechSynthesis' in window){let u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.speak(u);}
+}
+</script>
+</body>
+</html>
