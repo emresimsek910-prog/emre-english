@@ -34,7 +34,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## iPhone sözlük ve sınav düzeltmeleri
 - Arama sırasında sözlük alanı artık yeniden oluşturulmaz; klavye odağı korunur. Türkçe karakterli veya karaktersiz arama, seviye filtresi ve cihazın İngilizce sesini kullanan telaffuz düğmesi eklendi.
-- Yeni sözlük girdileri Türkçe karşılık ve IPA taşır. Eski yaklaşık okunuşlar IPA olarak etiketlenmez; kelime sayısı arayüzde gerçek, benzersiz veri üzerinden hesaplanır.
+- Yeni sözlük girdileri Türkçe karşılık ve IPA taşır; ağırlık ev, okul, saatler, ulaşım, otel, alışveriş ve günlük konuşmadadır. [İngilizce telaffuz ve IPA başvuru kaynağı](https://dictionary.cambridge.org/us/pronunciation/). Ses dosyası kopyalanmadı; düğmeler cihazın mevcut sesini kullanır. Eski yaklaşık okunuşlar IPA olarak etiketlenmez; kelime sayısı arayüzde gerçek, benzersiz veri üzerinden hesaplanır.
 - A1–C2 için üçer farklı, açıklamalı soru. Tamamlanan sınavlar seviyeye göre saklanır; yarım denemeler sayılmaz. Önceki seviyesiz toplam korunur ve ayrı gösterilir.
 
 - Tarayıcı doğrulaması: `python tests/mobile-smoke.py` (Playwright ve WebKit gerekir). Bu test iPhone 13 görünümünü, klavye odağını, sözlük, sınav, okuma ve çevrim dışı açılışı sınar. Cihaz sesi yerine ses komutunun doğru parametrelerini denetler.

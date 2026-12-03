@@ -127,10 +127,10 @@ for(const icon of [...manifest.icons,{src:"./icon-180.png",sizes:"180x180"}]){
 console.log("PASS: Ana Ekrana Ekle manifesti, üç PNG simgesi ve çevrim dışı önbellek dosyası doğrulandı.");
 
 const bank=vm.runInContext("catalogue",app);
-assert.ok(bank.length>=300);
+assert.ok(bank.length>=426);
 assert.equal(new Set(bank.map(x=>x.w.toLowerCase())).size,bank.length);
 assert.ok(bank.every(x=>x.w.trim()&&x.m.trim()&&x.p.trim()&&levels.includes(x.level)));
-assert.ok(bank.filter(x=>x.p.startsWith("/")&&x.p.endsWith("/")).length>=100);
+assert.ok(bank.filter(x=>x.p.startsWith("/")&&x.p.endsWith("/")).length>=226);
 const quizBank=vm.runInContext("questionsByLevel",app);
 const allPrompts=new Set();
 for(const lv of levels){
