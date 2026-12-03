@@ -239,6 +239,102 @@ setTimeout(()=>{currentQuestion++;quizQuestion()},850);
 }
 renderLevels();
 show("home");
+ const dictionary={
+A1:[
+["hello","merhaba","helo"],["goodbye","hoşça kal","gudbay"],["please","lütfen","pliiz"],["thanks","teşekkürler","tenks"],["sorry","üzgünüm","sori"],
+["name","isim","neym"],["family","aile","femıli"],["mother","anne","madır"],["father","baba","fadır"],["friend","arkadaş","frend"],
+["house","ev","haus"],["room","oda","ruum"],["door","kapı","dor"],["window","pencere","vindov"],["table","masa","teybıl"],
+["water","su","votır"],["bread","ekmek","bred"],["milk","süt","milk"],["apple","elma","epıl"],["food","yemek","fuud"],
+["school","okul","skuul"],["book","kitap","buk"],["pen","kalem","pen"],["teacher","öğretmen","tiiçır"],["student","öğrenci","stuudınt"],
+["work","iş","vörk"],["day","gün","dey"],["night","gece","nayt"],["morning","sabah","morning"],["today","bugün","tudey"],
+["go","gitmek","gou"],["come","gelmek","kam"],["eat","yemek","iit"],["drink","içmek","drink"],["sleep","uyumak","sliip"],
+["big","büyük","big"],["small","küçük","smol"],["good","iyi","gud"],["bad","kötü","bed"],["happy","mutlu","hepi"]
+],
+A2:[
+["arrive","varmak","ırayv"],["leave","ayrılmak","liiv"],["borrow","ödünç almak","barov"],["lend","ödünç vermek","lend"],["choose","seçmek","çuuz"],
+["decide","karar vermek","disayd"],["explain","açıklamak","ikspleyn"],["invite","davet etmek","invayt"],["prepare","hazırlamak","pripeır"],["remember","hatırlamak","rimembır"],
+["forget","unutmak","forget"],["improve","geliştirmek","impruuv"],["travel","seyahat etmek","trevıl"],["journey","yolculuk","cörni"],["ticket","bilet","tikıt"],
+["station","istasyon","steyşın"],["airport","havaalanı","erport"],["restaurant","restoran","restırant"],["menu","menü","menyu"],["expensive","pahalı","ikspensiv"],
+["cheap","ucuz","çiip"],["comfortable","rahat","kamfırtıbıl"],["crowded","kalabalık","kraudıd"],["weather","hava durumu","vedır"],["cloudy","bulutlu","klaudi"],
+["careful","dikkatli","keırfıl"],["healthy","sağlıklı","helti"],["message","mesaj","mesıc"],["appointment","randevu","ıpoyntmınt"],["weekend","hafta sonu","viikend"],
+["usually","genellikle","yuujıvıli"],["sometimes","bazen","samtaymz"],["already","çoktan","olredi"],["recently","yakın zamanda","riisıntli"],["probably","muhtemelen","probıbli"],
+["different","farklı","difrınt"],["possible","mümkün","posıbıl"],["important","önemli","importınt"],["enough","yeterli","inaf"],["although","-e rağmen","oldou"]
+],
+B1:[
+["achieve","başarmak","ıçiiv"],["advice","tavsiye","ıdveys"],["afford","maddi gücü yetmek","ıford"],["avoid","kaçınmak","ıvoyd"],["behave","davranmak","biheyv"],
+["believe","inanmak","biliiv"],["challenge","zorluk","çelınc"],["compare","karşılaştırmak","kompeır"],["consider","değerlendirmek","kınsidır"],["contain","içermek","kınteyn"],
+["create","oluşturmak","kri eyt"],["depend","bağlı olmak","dipend"],["describe","tanımlamak","diskrayb"],["develop","geliştirmek","divelıp"],["encourage","cesaretlendirmek","inkarıc"],
+["environment","çevre","invayrınmınt"],["experience","deneyim","ikspiriıns"],["failure","başarısızlık","feylyır"],["goal","hedef","goul"],["habit","alışkanlık","hebit"],
+["increase","artırmak","inkriis"],["knowledge","bilgi","nalıc"],["opportunity","fırsat","opırtunıti"],["ordinary","sıradan","ordıneri"],["performance","performans","performıns"],
+["prefer","tercih etmek","priför"],["prevent","önlemek","privent"],["purpose","amaç","pörpıs"],["reduce","azaltmak","riduus"],["relationship","ilişki","rileyşınşip"],
+["require","gerektirmek","rikvayır"],["solution","çözüm","sıluuşın"],["suggest","önermek","sıcest"],["support","desteklemek","sıport"],["valuable","değerli","velyubıl"],
+["wonder","merak etmek","vandır"],["argue","tartışmak","argyu"],["available","mevcut","ıveylıbıl"],["decision","karar","disijın"],["responsible","sorumlu","risponsıbıl"]
+],
+B2:[
+["accurate","doğru, kesin","ekyırıt"],["adapt","uyum sağlamak","ıdept"],["approach","yaklaşım","ıproç"],["appropriate","uygun","ıproupriyet"],["assess","değerlendirmek","ıses"],
+["assume","varsaymak","ısuum"],["benefit","fayda","benefit"],["circumstance","koşul","sörkımstıns"],["complex","karmaşık","kompleks"],["consequence","sonuç","konsıkuıns"],
+["consistent","tutarlı","kınsistınt"],["contribute","katkıda bulunmak","kıntribyuut"],["controversial","tartışmalı","kontroversiyıl"],["crucial","çok önemli","kruuşıl"],["decline","azalmak, reddetmek","diklayn"],
+["demonstrate","göstermek","demınstreyt"],["determine","belirlemek","ditörmin"],["efficient","verimli","ifişınt"],["establish","kurmak","istebliş"],["evaluate","değerlendirmek","ivalyueyt"],
+["evidence","kanıt","evidıns"],["factor","etken","fektır"],["feature","özellik","fiiçır"],["impact","etki","impekt"],["indicate","belirtmek","indikeyt"],
+["interpret","yorumlamak","intörprit"],["issue","mesele","işu"],["maintain","sürdürmek","meynteyn"],["occur","meydana gelmek","ökör"],["potential","potansiyel","potenşıl"],
+["previous","önceki","priiviyıs"],["relevant","ilgili","relevınt"],["reliable","güvenilir","rilaybıl"],["significant","önemli","signifikınt"],["specific","belirli","spesifik"],
+["strategy","strateji","streteci"],["structure","yapı","strakçır"],["tend","eğiliminde olmak","tend"],["trend","eğilim","trend"],["valid","geçerli","velid"]
+],
+C1:[
+["abandon","terk etmek","ıbendın"],["abstract","soyut","ebstrekt"],["acknowledge","kabul etmek","ıknolic"],["advocate","savunmak","edvıkeyt"],["allocate","tahsis etmek","elıkeyt"],
+["ambiguous","belirsiz","embigyuıs"],["anticipate","öngörmek","entisipeyt"],["articulate","açıkça ifade etmek","artikyu ley t"],["coherent","tutarlı","kouhirınt"],["compelling","ikna edici","kımpeling"],
+["comprehensive","kapsamlı","komprihensiv"],["contemporary","çağdaş","kıntempıreri"],["contradict","çelişmek","kontrıdikt"],["convey","iletmek","kınvey"],["diminish","azalmak","dimin iş"],
+["distinguish","ayırt etmek","distingu iş"],["elaborate","ayrıntılandırmak","ilebıreyt"],["empirical","deneysel","empirikıl"],["enhance","geliştirmek","inhens"],["exaggerate","abartmak","igzecıreyt"],
+["feasible","uygulanabilir","fiizıbıl"],["fundamental","temel","fandımentıl"],["implement","uygulamak","implıment"],["inevitable","kaçınılmaz","inevitıbıl"],["inherent","doğasında olan","inherınt"],
+["insight","derin kavrayış","insayt"],["justify","gerekçelendirmek","castıfay"],["nevertheless","buna rağmen","nevırdıles"],["notion","kavram","nouşın"],["paradigm","paradigma","perıdaym"],
+["perspective","bakış açısı","pırspektiv"],["profound","derin","prıfaund"],["reluctant","isteksiz","rilaktınt"],["substantial","önemli ölçüde","sıbstanşıl"],["subtle","ince, belli belirsiz","satıl"],
+["sufficient","yeterli","sıfişınt"],["underlying","temelinde yatan","andırlaying"],["undertake","üstlenmek","andırteyk"],["validity","geçerlilik","vılidıti"],["whereas","oysa, halbuki","verez"]
+],
+C2:[
+["aberration","sapma","ebıreyşın"],["acquiesce","ses çıkarmadan kabul etmek","ekviyes"],["alleviate","hafifletmek","ıliiviyeyt"],["ameliorate","iyileştirmek","ımilyıreyt"],["anachronistic","çağ dışı","enakronistik"],["antithesis","karşıtlık","entitesis"],
+["arduous","zahmetli","ardyuıs"],["assiduous","gayretli","ısidyuıs"],["benevolent","iyiliksever","bınevılent"],["cacophony","kakofoni","kekofıni"],["conundrum","çetrefilli sorun","kınandırım"],
+["deleterious","zararlı","delıtiıriıs"],["delineate","sınırlarını belirlemek","dilineyt"],["demagogue","halkı kışkırtan kişi","demıgog"],["dichotomy","ikilik","daykotımi"],["discrepancy","tutarsızlık","diskrepınsi"],
+["disseminate","yaymak","disemineyt"],["eclectic","seçmeci","iklektik"],["eloquent","etkili konuşan","elıkuınt"],["ephemeral","geçici","ifemırıl"],["equivocal","muğlak","ikvivıkıl"],
+["exacerbate","kötüleştirmek","igzesırbeyt"],["exonerate","suçsuz bulmak","igzonıreyt"],["fastidious","titiz","festidiyıs"],["fluctuate","dalgalanmak","flakçueyt"],["fortuitous","rastlantısal","fortyuıtıs"],
+["idiosyncrasy","kişisel özellik","idiosinkrasi"],["juxtapose","yan yana koymak","cakstıpoz"],["meticulous","son derece titiz","mıtikyulıs"],["ostensible","görünürde olan","ostensıbıl"],["pervasive","her yere yayılan","pörveysiv"],
+["pragmatic","gerçekçi","pregmatik"],["quintessential","en tipik örnek","kvintesenshıl"],["reconcile","uzlaştırmak","rekınsayl"],["scrutinize","dikkatle incelemek","skruutınayz"],["tenuous","zayıf, belirsiz","tenyuıs"],
+["ubiquitous","her yerde bulunan","yubikvıtıs"],["unprecedented","emsalsiz","anpresidentıd"],["vindicate","haklılığını kanıtlamak","vindikeyt"],["vociferous","yüksek sesle itiraz eden","vosiferıs"]
+]
+};
+
+let dictionaryLevel="ALL";
+let dictionarySearch="";
+
+function renderWords(){
+ const el=document.getElementById("wordList");
+ if(!el)return;
+ const all=Object.entries(dictionary).flatMap(([lv,items])=>
+   items.map(x=>({level:lv,w:x[0],m:x[1],p:x[2]}))
+ );
+ const filtered=all.filter(x=>
+   (dictionaryLevel==="ALL"||x.level===dictionaryLevel)&&
+   (x.w.toLowerCase().includes(dictionarySearch.toLowerCase())||
+    x.m.toLowerCase().includes(dictionarySearch.toLowerCase()))
+ );
+ el.innerHTML=`
+ <div class="item">
+ <h3>Hazır sözlük · ${all.length} kelime</h3>
+ <p class="muted">A1–C2 seviyeleri. Kelimeye dokunarak telaffuzunu dinleyebilirsin.</p>
+ <input placeholder="Kelime veya anlam ara..." value="${safe(dictionarySearch)}" oninput="dictionarySearch=this.value;renderWords()">
+ <div class="levels">
+ <button onclick="dictionaryLevel='ALL';renderWords()">Tümü</button>
+ ${levels.map(x=>`<button onclick="dictionaryLevel='${x}';renderWords()">${x}</button>`).join("")}
+ </div>
+ <p class="small">Gösterilen: ${filtered.length} / ${all.length}</p>
+ </div>
+ ${filtered.map(x=>`<div class="item row">
+ <div><strong>${safe(x.w)}</strong><div class="small">${safe(x.m)} · ${safe(x.p)} · ${x.level}</div></div>
+ <button class="secondary" onclick="speak('${safe(x.w)}')">▶</button>
+ </div>`).join("")}
+ <div class="item"><h3>Kişisel kelimelerin</h3>
+ ${saved.map(x=>`<p><strong>${safe(x.w)}</strong> — ${safe(x.m)}</p>`).join("")}
+ </div>`;
+}
 </script>
 </body>
 </html>
