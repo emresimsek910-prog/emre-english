@@ -2,7 +2,7 @@
 Son kaynak denetimi: 2026-12-03
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
-## Doğrulanmış içerik envanteri (main, 2026-12-03)
+## Doğrulanmış içerik envanteri (bu dal, 2026-12-03)
 | Seviye | Gerçek ders | Hedef ders | Gerçek özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | A1 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
@@ -20,6 +20,12 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 - [x] Seviye bazında gerçek ilerleme yüzdesi; sınav başına doğru sayacı ve sonuç ekranı; yanıt kontrolü.
 - [x] Okuma seslendirmesi, erişilebilir dokunulabilir kelimeler; kişisel kelime silme/tekrar engeli.
 - [x] Kaynak ve içerik bütünlüğü için Node.js testleri, GitHub Actions otomatik kontroller.
+
+## A1 ikinci paket
+- A1-1 Kendini tanıtma, A1-2 Günlük hayat, A1-3 Aile, A1-4 Yiyecekler: özgün iki dilli diyaloglar, gramer, örnek kelimeler ve açıklamalı alıştırmalar eklendi.
+- Ayrıntılı ders: A1 5/100; diğer seviyeler 0/100; toplam 5/600. Mevcut 30 dersin 25'i henüz kısa.
+- Yeni ders, kitap ve bölüm sayısı bu pakette sıfırdır.
+- Mobil yakınlaştırma kısıtı kaldırıldı; gerçek cihaz testi bekliyor.
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
@@ -44,6 +50,6 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- `feature/content-integrity-and-foundations` dalında denetim/test altyapısına devam et.
-- Önce çalışma zamanı hatalarını, ilerleme sayacı/quiz mantığı gibi temelleri test et.
-- Sonraki iş: ayrı yapılandırılmış içerik modeli, somut A1 dersleri ve özgün kitap bölümleri.
+- A1-5 ile başlayarak 95 yeni A1 dersi ekle; mevcut kimlikleri koru.
+- Kitap veri modeli ve ilk özgün A1 kitabının gerçek bölümlerini ekle; tamamlanmamış kitapları ayrı say.
+- A1 tamamlanmadan A2 içerik üretimine geçme.

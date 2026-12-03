@@ -37,3 +37,18 @@ assert.equal(bookCount,0);
 assert.ok(progress.includes("**30**") && progress.includes("**12.000**"));
 assert.ok(progress.includes("TAMAMLANMADI"));
 console.log("PASS: 6 seviye, 30 ders, 6 kısa okuma, 0 kitap, 0 kitap bölümü; ilerleme ve seslendirme kaynakları bulundu.");
+
+const vm=require("node:vm");
+const context=vm.createContext({localStorage:{getItem:()=>null},console});
+const definitions=script.slice(0,script.indexOf("function renderDetailedLesson(id)"));
+vm.runInContext(definitions,context);
+const details=vm.runInContext("lessonDetails",context);
+assert.equal(Object.keys(details).length,5);
+for(let i=0;i<5;i++){
+ const d=details["A1-"+i];
+ assert.ok(d.objective.length>20 && d.explanation.length>100 && d.grammar.length>40);
+ assert.ok(d.dialogue.length>=4 && d.dialogue.every(r=>r.length===3 && r.every(Boolean)));
+ assert.ok(d.vocabulary.length>=5 && d.vocabulary.every(r=>r.length===4 && r.every(Boolean)));
+ assert.ok(d.practice.options[d.practice.correct] && d.practice.explanation.length>20);
+}
+assert.equal(new Set(Object.values(details).map(d=>d.explanation)).size,5);
