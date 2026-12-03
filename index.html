@@ -54,6 +54,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 .book-story{line-height:1.7;max-width:65ch}.book-actions,.book-term{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.book-term dt{font-weight:700}.book-term dd{margin:0;color:var(--muted)}.book-reader summary{cursor:pointer;color:var(--blue);padding:8px 0}.book-reader select{max-width:100%;padding:9px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px}.book-reader button:disabled{opacity:.72;cursor:default}
 @media(max-width:600px){input,select{font-size:16px}button,.book-reader select{min-height:44px}header{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}main{padding-left:max(17px,env(safe-area-inset-left));padding-right:max(17px,env(safe-area-inset-right))}footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}}
 .dictionary-entry .book-actions{margin:0}.dictionary-entry [aria-disabled="true"]{opacity:.72;cursor:default}
+.pronunciation-credit{margin-top:16px}.pronunciation-credit pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--muted)}.pronunciation-credit a{color:var(--blue)}
 </style>
 </head>
 <body>
@@ -405,7 +406,39 @@ c.innerHTML=`<div class="panel"><h2>Dinle ve tekrar et</h2><p class="muted">İng
 if(page==="quiz"){startQuiz()}
 if(page==="progress"){showProgress(c)}
 if(page==="about"){
-c.innerHTML=`<div class="panel"><h2>EMRE ENGLISH</h2><p>Bu uygulama kişisel İngilizce öğrenme yolculuğun için hazırlanıyor.</p><p class="muted">A1, A2, B1, B2, C1 ve C2 seviyeleri. Dersler, kelimeler, okuma, dil bilgisi, dinleme ve sınavlar.</p><p class="muted">Sürüm 2.0 · Kişisel kullanım</p></div>`;
+c.innerHTML=`<div class="panel"><h2>EMRE ENGLISH</h2><p>Bu uygulama kişisel İngilizce öğrenme yolculuğun için hazırlanıyor.</p><p class="muted">A1, A2, B1, B2, C1 ve C2 seviyeleri. Dersler, kelimeler, okuma, dil bilgisi, dinleme ve sınavlar.</p><p class="muted">İlerlemen ve kişisel kelimelerin yerel olarak bu uygulamada saklanır; cihazlar veya tarayıcılar arasında otomatik eşitlenmez.</p><p class="muted">Sürüm 2.0 · Kişisel kullanım</p><details class="pronunciation-credit"><summary>Telaffuz kaynakları ve lisans</summary><p>Eski 200 girdinin Amerikan İngilizcesi telaffuzları, <a href="https://github.com/cmusphinx/cmudict/blob/74790861f652b15e4ac49015a90074ad62a27690/LICENSE">Carnegie Mellon Pronouncing Dictionary (CMUdict)</a> üzerinden ARPAbet sesleri ve vurgu karşılaştırılarak IPA biçimine aktarıldı. <a href="https://dictionary.cambridge.org/pronunciation/english/undertake">Undertake</a> ve <a href="https://dictionary.cambridge.org/pronunciation/english/juxtapose">juxtapose</a> vurguları Cambridge Dictionary ile ayrıca denetlendi. Bu kaynaklardan ses dosyası alınmadı.</p><pre lang="en">Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+   The contents of this file are deemed to be source code.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in
+   the documentation and/or other materials provided with the
+   distribution.
+
+This work was supported in part by funding from the Defense Advanced
+Research Projects Agency, the Office of Naval Research and the National
+Science Foundation of the United States of America, and by member
+companies of the Carnegie Mellon Sphinx Speech Consortium. We acknowledge
+the contributions of many volunteers to the expansion and improvement of
+this dictionary.
+
+THIS SOFTWARE IS PROVIDED BY CARNEGIE MELLON UNIVERSITY \`\`AS IS'' AND
+ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL CARNEGIE MELLON UNIVERSITY
+NOR ITS EMPLOYEES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre></details></div>`;
 }
 }
 // Ayrıntılı, elle yazılmış ders içeriği. Kısa derslere ait geri uyumluluk korunur.
@@ -1308,14 +1341,14 @@ A2:[
 ["Could I have the menu, please?","Menüyü alabilir miyim, lütfen?","/kəd aɪ hæv ðə ˈmenjuː pliːz/"],
 ["Can I pay by card?","Kartla ödeyebilir miyim?","/kæn aɪ peɪ baɪ kɑːrd/"],
 ["How long does it take?","Ne kadar sürer?","/haʊ lɔːŋ dəz ɪt teɪk/"],
-["arrive","varmak","ırayv"],["leave","ayrılmak","liiv"],["borrow","ödünç almak","barov"],["lend","ödünç vermek","lend"],["choose","seçmek","çuuz"],
-["decide","karar vermek","disayd"],["explain","açıklamak","ikspleyn"],["invite","davet etmek","invayt"],["prepare","hazırlamak","pripeır"],["remember","hatırlamak","rimembır"],
-["forget","unutmak","forget"],["improve","geliştirmek","impruuv"],["travel","seyahat etmek","trevıl"],["journey","yolculuk","cörni"],["ticket","bilet","tikıt"],
-["station","istasyon","steyşın"],["airport","havaalanı","erport"],["restaurant","restoran","restırant"],["menu","menü","menyu"],["expensive","pahalı","ikspensiv"],
-["cheap","ucuz","çiip"],["comfortable","rahat","kamfırtıbıl"],["crowded","kalabalık","kraudıd"],["weather","hava durumu","vedır"],["cloudy","bulutlu","klaudi"],
-["careful","dikkatli","keırfıl"],["healthy","sağlıklı","helti"],["message","mesaj","mesıc"],["appointment","randevu","ıpoyntmınt"],["weekend","hafta sonu","viikend"],
-["usually","genellikle","yuujıvıli"],["sometimes","bazen","samtaymz"],["already","çoktan","olredi"],["recently","yakın zamanda","riisıntli"],["probably","muhtemelen","probıbli"],
-["different","farklı","difrınt"],["possible","mümkün","posıbıl"],["important","önemli","importınt"],["enough","yeterli","inaf"],["although","-e rağmen","oldou"]
+["arrive","varmak","/əˈraɪv/"],["leave","ayrılmak","/liːv/"],["borrow","ödünç almak","/ˈbɑːroʊ/"],["lend","ödünç vermek","/lend/"],["choose","seçmek","/tʃuːz/"],
+["decide","karar vermek","/dɪˈsaɪd/"],["explain","açıklamak","/ɪkˈspleɪn/"],["invite","davet etmek","/ɪnˈvaɪt/"],["prepare","hazırlamak","/priˈper/"],["remember","hatırlamak","/rɪˈmembər/"],
+["forget","unutmak","/fərˈɡet/"],["improve","geliştirmek","/ɪmˈpruːv/"],["travel","seyahat etmek","/ˈtrævəl/"],["journey","yolculuk","/ˈdʒɜːrni/"],["ticket","bilet","/ˈtɪkət/"],
+["station","istasyon","/ˈsteɪʃən/"],["airport","havaalanı","/ˈerpɔːrt/"],["restaurant","restoran","/ˈrestərɑːnt/"],["menu","menü","/ˈmenjuː/"],["expensive","pahalı","/ɪkˈspensɪv/"],
+["cheap","ucuz","/tʃiːp/"],["comfortable","rahat","/ˈkʌmfərtəbəl/"],["crowded","kalabalık","/ˈkraʊdəd/"],["weather","hava durumu","/ˈweðər/"],["cloudy","bulutlu","/ˈklaʊdi/"],
+["careful","dikkatli","/ˈkerfəl/"],["healthy","sağlıklı","/ˈhelθi/"],["message","mesaj","/ˈmesɪdʒ/"],["appointment","randevu","/əˈpɔɪntmənt/"],["weekend","hafta sonu","/ˈwiːkend/"],
+["usually","genellikle","/ˈjuːʒəli/"],["sometimes","bazen","/ˈsʌmtaɪmz/"],["already","çoktan","/ɔːlˈredi/"],["recently","yakın zamanda","/ˈriːsəntli/"],["probably","muhtemelen","/ˈprɑːbəbli/"],
+["different","farklı","/ˈdɪfrənt/"],["possible","mümkün","/ˈpɑːsəbəl/"],["important","önemli","/ɪmˈpɔːrtənt/"],["enough","yeterli","/ɪˈnʌf/"],["although","-e rağmen","/ɔːlˈðoʊ/"]
 ],
 B1:[
 ["check whether","… olup olmadığını kontrol etmek","/tʃek ˈweðər/"],
@@ -1456,14 +1489,14 @@ B1:[
 ["That makes sense.","Bu mantıklı.","/ðæt meɪks sens/"],
 ["I didn't mean that.","Onu kastetmedim.","/aɪ ˈdɪdənt miːn ðæt/"],
 ["I appreciate your help.","Yardımınız için teşekkür ederim.","/aɪ əˈpriːʃieɪt jər help/"],
-["achieve","başarmak","ıçiiv"],["advice","tavsiye","ıdveys"],["afford","maddi gücü yetmek","ıford"],["avoid","kaçınmak","ıvoyd"],["behave","davranmak","biheyv"],
-["believe","inanmak","biliiv"],["challenge","zorluk","çelınc"],["compare","karşılaştırmak","kompeır"],["consider","değerlendirmek","kınsidır"],["contain","içermek","kınteyn"],
-["create","oluşturmak","kri eyt"],["depend","bağlı olmak","dipend"],["describe","tanımlamak","diskrayb"],["develop","geliştirmek","divelıp"],["encourage","cesaretlendirmek","inkarıc"],
-["environment","çevre","invayrınmınt"],["experience","deneyim","ikspiriıns"],["failure","başarısızlık","feylyır"],["goal","hedef","goul"],["habit","alışkanlık","hebit"],
-["increase","artırmak","inkriis"],["knowledge","bilgi","nalıc"],["opportunity","fırsat","opırtunıti"],["ordinary","sıradan","ordıneri"],["performance","performans","performıns"],
-["prefer","tercih etmek","priför"],["prevent","önlemek","privent"],["purpose","amaç","pörpıs"],["reduce","azaltmak","riduus"],["relationship","ilişki","rileyşınşip"],
-["require","gerektirmek","rikvayır"],["solution","çözüm","sıluuşın"],["suggest","önermek","sıcest"],["support","desteklemek","sıport"],["valuable","değerli","velyubıl"],
-["wonder","merak etmek","vandır"],["argue","tartışmak","argyu"],["available","mevcut","ıveylıbıl"],["decision","karar","disijın"],["responsible","sorumlu","risponsıbıl"]
+["achieve","başarmak","/əˈtʃiːv/"],["advice","tavsiye","/ədˈvaɪs/"],["afford","maddi gücü yetmek","/əˈfɔːrd/"],["avoid","kaçınmak","/əˈvɔɪd/"],["behave","davranmak","/bɪˈheɪv/"],
+["believe","inanmak","/bɪˈliːv/"],["challenge","zorluk","/ˈtʃæləndʒ/"],["compare","karşılaştırmak","/kəmˈper/"],["consider","değerlendirmek","/kənˈsɪdər/"],["contain","içermek","/kənˈteɪn/"],
+["create","oluşturmak","/kriˈeɪt/"],["depend","bağlı olmak","/dɪˈpend/"],["describe","tanımlamak","/dɪˈskraɪb/"],["develop","geliştirmek","/dɪˈveləp/"],["encourage","cesaretlendirmek","/ɪnˈkɜːrədʒ/"],
+["environment","çevre","/ɪnˈvaɪrənmənt/"],["experience","deneyim","/ɪkˈspɪriəns/"],["failure","başarısızlık","/ˈfeɪljər/"],["goal","hedef","/ɡoʊl/"],["habit","alışkanlık","/ˈhæbət/"],
+["increase","artırmak","/ɪnˈkriːs/"],["knowledge","bilgi","/ˈnɑːlɪdʒ/"],["opportunity","fırsat","/ˌɑːpərˈtuːnəti/"],["ordinary","sıradan","/ˈɔːrdəneri/"],["performance","performans","/pərˈfɔːrməns/"],
+["prefer","tercih etmek","/prɪˈfɜːr/"],["prevent","önlemek","/prɪˈvent/"],["purpose","amaç","/ˈpɜːrpəs/"],["reduce","azaltmak","/rɪˈduːs/"],["relationship","ilişki","/riˈleɪʃənˌʃɪp/"],
+["require","gerektirmek","/rɪˈkwaɪər/"],["solution","çözüm","/səˈluːʃən/"],["suggest","önermek","/səˈdʒest/"],["support","desteklemek","/səˈpɔːrt/"],["valuable","değerli","/ˈvæljubəl/"],
+["wonder","merak etmek","/ˈwʌndər/"],["argue","tartışmak","/ˈɑːrɡjuː/"],["available","mevcut","/əˈveɪləbəl/"],["decision","karar","/dɪˈsɪʒən/"],["responsible","sorumlu","/riˈspɑːnsəbəl/"]
 ],
 B2:[
 ["adequate","yeterli","/ˈædɪkwət/"],
@@ -1550,14 +1583,14 @@ B2:[
 ["verify","doğrulamak","/ˈvɛrəˌfaɪ/"],
 ["waive","bir haktan vazgeçmek; bir ücretin alınmamasını sağlamak","/weɪv/"],
 ["workaround","sorunu doğrudan çözmeden ilerlemeyi sağlayan geçici yöntem","/ˈwɝkəˌraʊnd/"],
-["accurate","doğru, kesin","ekyırıt"],["adapt","uyum sağlamak","ıdept"],["approach","yaklaşım","ıproç"],["appropriate","uygun","ıproupriyet"],["assess","değerlendirmek","ıses"],
-["assume","varsaymak","ısuum"],["benefit","fayda","benefit"],["circumstance","koşul","sörkımstıns"],["complex","karmaşık","kompleks"],["consequence","sonuç","konsıkuıns"],
-["consistent","tutarlı","kınsistınt"],["contribute","katkıda bulunmak","kıntribyuut"],["controversial","tartışmalı","kontroversiyıl"],["crucial","çok önemli","kruuşıl"],["decline","azalmak, reddetmek","diklayn"],
-["demonstrate","göstermek","demınstreyt"],["determine","belirlemek","ditörmin"],["efficient","verimli","ifişınt"],["establish","kurmak","istebliş"],["evaluate","değerlendirmek","ivalyueyt"],
-["evidence","kanıt","evidıns"],["factor","etken","fektır"],["feature","özellik","fiiçır"],["impact","etki","impekt"],["indicate","belirtmek","indikeyt"],
-["interpret","yorumlamak","intörprit"],["issue","mesele","işu"],["maintain","sürdürmek","meynteyn"],["occur","meydana gelmek","ökör"],["potential","potansiyel","potenşıl"],
-["previous","önceki","priiviyıs"],["relevant","ilgili","relevınt"],["reliable","güvenilir","rilaybıl"],["significant","önemli","signifikınt"],["specific","belirli","spesifik"],
-["strategy","strateji","streteci"],["structure","yapı","strakçır"],["tend","eğiliminde olmak","tend"],["trend","eğilim","trend"],["valid","geçerli","velid"]
+["accurate","doğru, kesin","/ˈækjərət/"],["adapt","uyum sağlamak","/əˈdæpt/"],["approach","yaklaşım","/əˈproʊtʃ/"],["appropriate","uygun","/əˈproʊpriət/"],["assess","değerlendirmek","/əˈses/"],
+["assume","varsaymak","/əˈsuːm/"],["benefit","fayda","/ˈbenəfɪt/"],["circumstance","koşul","/ˈsɜːrkəmstæns/"],["complex","karmaşık","/kəmˈpleks/"],["consequence","sonuç","/ˈkɑːnsəkwəns/"],
+["consistent","tutarlı","/kənˈsɪstənt/"],["contribute","katkıda bulunmak","/kənˈtrɪbjuːt/"],["controversial","tartışmalı","/ˌkɑːntrəˈvɜːrʃəl/"],["crucial","çok önemli","/ˈkruːʃəl/"],["decline","azalmak, reddetmek","/dɪˈklaɪn/"],
+["demonstrate","göstermek","/ˈdemənstreɪt/"],["determine","belirlemek","/dɪˈtɜːrmən/"],["efficient","verimli","/ɪˈfɪʃənt/"],["establish","kurmak","/ɪˈstæblɪʃ/"],["evaluate","değerlendirmek","/ɪˈvæljueɪt/"],
+["evidence","kanıt","/ˈevədəns/"],["factor","etken","/ˈfæktər/"],["feature","özellik","/ˈfiːtʃər/"],["impact","etki","/ˈɪmpækt/"],["indicate","belirtmek","/ˈɪndəkeɪt/"],
+["interpret","yorumlamak","/ɪnˈtɜːrprət/"],["issue","mesele","/ˈɪʃuː/"],["maintain","sürdürmek","/meɪnˈteɪn/"],["occur","meydana gelmek","/əˈkɜːr/"],["potential","potansiyel","/pəˈtenʃəl/"],
+["previous","önceki","/ˈpriːviəs/"],["relevant","ilgili","/ˈreləvənt/"],["reliable","güvenilir","/rɪˈlaɪəbəl/"],["significant","önemli","/sɪɡˈnɪfɪkənt/"],["specific","belirli","/spəˈsɪfɪk/"],
+["strategy","strateji","/ˈstrætədʒi/"],["structure","yapı","/ˈstrʌktʃər/"],["tend","eğiliminde olmak","/tend/"],["trend","eğilim","/trend/"],["valid","geçerli","/ˈvælɪd/"]
 ],
 C1:[
 ["abrupt","ani; keskin (değişim veya tavır)","/əˈbrʌpt/"],
@@ -1634,14 +1667,14 @@ C1:[
 ["substantiate","kanıtla desteklemek; doğruluğunu göstermek","/səbˈstænʃiˌeɪt/"],
 ["sustain","sürdürmek; ayakta tutmak","/səˈsteɪn/"],
 ["viable","uygulanabilir; yaşayabilir","/ˈvaɪəbəl/"],
-["abandon","terk etmek","ıbendın"],["abstract","soyut","ebstrekt"],["acknowledge","kabul etmek","ıknolic"],["advocate","savunmak","edvıkeyt"],["allocate","tahsis etmek","elıkeyt"],
-["ambiguous","belirsiz","embigyuıs"],["anticipate","öngörmek","entisipeyt"],["articulate","açıkça ifade etmek","artikyu ley t"],["coherent","tutarlı","kouhirınt"],["compelling","ikna edici","kımpeling"],
-["comprehensive","kapsamlı","komprihensiv"],["contemporary","çağdaş","kıntempıreri"],["contradict","çelişmek","kontrıdikt"],["convey","iletmek","kınvey"],["diminish","azalmak","dimin iş"],
-["distinguish","ayırt etmek","distingu iş"],["elaborate","ayrıntılandırmak","ilebıreyt"],["empirical","deneysel","empirikıl"],["enhance","geliştirmek","inhens"],["exaggerate","abartmak","igzecıreyt"],
-["feasible","uygulanabilir","fiizıbıl"],["fundamental","temel","fandımentıl"],["implement","uygulamak","implıment"],["inevitable","kaçınılmaz","inevitıbıl"],["inherent","doğasında olan","inherınt"],
-["insight","derin kavrayış","insayt"],["justify","gerekçelendirmek","castıfay"],["nevertheless","buna rağmen","nevırdıles"],["notion","kavram","nouşın"],["paradigm","paradigma","perıdaym"],
-["perspective","bakış açısı","pırspektiv"],["profound","derin","prıfaund"],["reluctant","isteksiz","rilaktınt"],["substantial","önemli ölçüde","sıbstanşıl"],["subtle","ince, belli belirsiz","satıl"],
-["sufficient","yeterli","sıfişınt"],["underlying","temelinde yatan","andırlaying"],["undertake","üstlenmek","andırteyk"],["validity","geçerlilik","vılidıti"],["whereas","oysa, halbuki","verez"]
+["abandon","terk etmek","/əˈbændən/"],["abstract","soyut","/ˈæbstrækt/"],["acknowledge","kabul etmek","/ækˈnɑːlɪdʒ/"],["advocate","savunmak","/ˈædvəkeɪt/"],["allocate","tahsis etmek","/ˈæləkeɪt/"],
+["ambiguous","belirsiz","/æmˈbɪɡjuəs/"],["anticipate","öngörmek","/ænˈtɪsəpeɪt/"],["articulate","açıkça ifade etmek","/ɑːrˈtɪkjəleɪt/"],["coherent","tutarlı","/koʊˈhɪrənt/"],["compelling","ikna edici","/kəmˈpelɪŋ/"],
+["comprehensive","kapsamlı","/ˌkɑːmpriˈhensɪv/"],["contemporary","çağdaş","/kənˈtempəreri/"],["contradict","çelişmek","/ˌkɑːntrəˈdɪkt/"],["convey","iletmek","/kənˈveɪ/"],["diminish","azalmak","/dɪˈmɪnɪʃ/"],
+["distinguish","ayırt etmek","/dɪˈstɪŋɡwɪʃ/"],["elaborate","ayrıntılandırmak","/ɪˈlæbəreɪt/"],["empirical","deneysel","/ˌemˈpɪrɪkəl/"],["enhance","geliştirmek","/enˈhæns/"],["exaggerate","abartmak","/ɪɡˈzædʒəreɪt/"],
+["feasible","uygulanabilir","/ˈfiːzəbəl/"],["fundamental","temel","/ˌfʌndəˈmentəl/"],["implement","uygulamak","/ˈɪmpləmənt/"],["inevitable","kaçınılmaz","/ɪnˈevətəbəl/"],["inherent","doğasında olan","/ɪnˈhɪrənt/"],
+["insight","derin kavrayış","/ˈɪnsaɪt/"],["justify","gerekçelendirmek","/ˈdʒʌstəfaɪ/"],["nevertheless","buna rağmen","/ˌnevərðəˈles/"],["notion","kavram","/ˈnoʊʃən/"],["paradigm","paradigma","/ˈperədaɪm/"],
+["perspective","bakış açısı","/pərˈspektɪv/"],["profound","derin","/proʊˈfaʊnd/"],["reluctant","isteksiz","/rɪˈlʌktənt/"],["substantial","önemli ölçüde","/səbˈstænʃəl/"],["subtle","ince, belli belirsiz","/ˈsʌtəl/"],
+["sufficient","yeterli","/səˈfɪʃənt/"],["underlying","temelinde yatan","/ˌʌndərˈlaɪɪŋ/"],["undertake","üstlenmek","/ˌʌndərˈteɪk/"],["validity","geçerlilik","/vəˈlɪdəti/"],["whereas","oysa, halbuki","/werˈæz/"]
 ],
 C2:[
 ["abate","şiddeti azalmak; hafiflemek","/əˈbeɪt/"],
@@ -1725,14 +1758,14 @@ C2:[
 ["transient","kısa süreli; geçici","/ˈtrænʃənt/"],
 ["untenable","savunulamaz; sürdürülemez","/ʌnˈtɛnəbəl/"],
 ["vacillate","kararından dönüp durmak; iki seçenek arasında bocalamak","/ˈvæsəˌleɪt/"],
-["aberration","sapma","ebıreyşın"],["acquiesce","ses çıkarmadan kabul etmek","ekviyes"],["alleviate","hafifletmek","ıliiviyeyt"],["ameliorate","iyileştirmek","ımilyıreyt"],["anachronistic","çağ dışı","enakronistik"],["antithesis","karşıtlık","entitesis"],
-["arduous","zahmetli","ardyuıs"],["assiduous","gayretli","ısidyuıs"],["benevolent","iyiliksever","bınevılent"],["cacophony","kakofoni","kekofıni"],["conundrum","çetrefilli sorun","kınandırım"],
-["deleterious","zararlı","delıtiıriıs"],["delineate","sınırlarını belirlemek","dilineyt"],["demagogue","halkı kışkırtan kişi","demıgog"],["dichotomy","ikilik","daykotımi"],["discrepancy","tutarsızlık","diskrepınsi"],
-["disseminate","yaymak","disemineyt"],["eclectic","seçmeci","iklektik"],["eloquent","etkili konuşan","elıkuınt"],["ephemeral","geçici","ifemırıl"],["equivocal","muğlak","ikvivıkıl"],
-["exacerbate","kötüleştirmek","igzesırbeyt"],["exonerate","suçsuz bulmak","igzonıreyt"],["fastidious","titiz","festidiyıs"],["fluctuate","dalgalanmak","flakçueyt"],["fortuitous","rastlantısal","fortyuıtıs"],
-["idiosyncrasy","kişisel özellik","idiosinkrasi"],["juxtapose","yan yana koymak","cakstıpoz"],["meticulous","son derece titiz","mıtikyulıs"],["ostensible","görünürde olan","ostensıbıl"],["pervasive","her yere yayılan","pörveysiv"],
-["pragmatic","gerçekçi","pregmatik"],["quintessential","en tipik örnek","kvintesenshıl"],["reconcile","uzlaştırmak","rekınsayl"],["scrutinize","dikkatle incelemek","skruutınayz"],["tenuous","zayıf, belirsiz","tenyuıs"],
-["ubiquitous","her yerde bulunan","yubikvıtıs"],["unprecedented","emsalsiz","anpresidentıd"],["vindicate","haklılığını kanıtlamak","vindikeyt"],["vociferous","yüksek sesle itiraz eden","vosiferıs"]
+["aberration","sapma","/ˌæbəˈreɪʃən/"],["acquiesce","ses çıkarmadan kabul etmek","/ˌækwiˈes/"],["alleviate","hafifletmek","/əˈliːvieɪt/"],["ameliorate","iyileştirmek","/əˈmiːljəreɪt/"],["anachronistic","çağ dışı","/əˌnækrəˈnɪstɪk/"],["antithesis","karşıtlık","/ænˈtɪθəsəs/"],
+["arduous","zahmetli","/ˈɑːrdʒuəs/"],["assiduous","gayretli","/əˈsɪdwəs/"],["benevolent","iyiliksever","/bəˈnevələnt/"],["cacophony","kakofoni","/kæˈkɑːfəni/"],["conundrum","çetrefilli sorun","/kəˈnʌndrəm/"],
+["deleterious","zararlı","/ˌdeləˈtɪriəs/"],["delineate","sınırlarını belirlemek","/dɪˈlɪnieɪt/"],["demagogue","halkı kışkırtan kişi","/ˈdeməɡɑːɡ/"],["dichotomy","ikilik","/daɪˈkɑːtəmi/"],["discrepancy","tutarsızlık","/dɪˈskrepənsi/"],
+["disseminate","yaymak","/dɪˈseməneɪt/"],["eclectic","seçmeci","/ɪˈklektɪk/"],["eloquent","etkili konuşan","/ˈeləkwənt/"],["ephemeral","geçici","/ɪˈfemərəl/"],["equivocal","muğlak","/ɪˈkwɪvəkəl/"],
+["exacerbate","kötüleştirmek","/ɪɡˈzæsərbeɪt/"],["exonerate","suçsuz bulmak","/ɪɡˈzɑːnəreɪt/"],["fastidious","titiz","/fæˈstɪdiəs/"],["fluctuate","dalgalanmak","/ˈflʌktʃəweɪt/"],["fortuitous","rastlantısal","/fɔːrˈtuːɪtəs/"],
+["idiosyncrasy","kişisel özellik","/ˌɪdioʊˈsɪnkrəsi/"],["juxtapose","yan yana koymak","/ˌdʒʌkstəˈpoʊz/"],["meticulous","son derece titiz","/məˈtɪkjələs/"],["ostensible","görünürde olan","/ɑːˈstensəbəl/"],["pervasive","her yere yayılan","/pərˈveɪsɪv/"],
+["pragmatic","gerçekçi","/præɡˈmætɪk/"],["quintessential","en tipik örnek","/ˌkwɪntɪˈsenʃəl/"],["reconcile","uzlaştırmak","/ˈrekənsaɪl/"],["scrutinize","dikkatle incelemek","/ˈskruːtənaɪz/"],["tenuous","zayıf, belirsiz","/ˈtenjəwəs/"],
+["ubiquitous","her yerde bulunan","/juːˈbɪkwɪtəs/"],["unprecedented","emsalsiz","/ənˈpresɪˌdentɪd/"],["vindicate","haklılığını kanıtlamak","/ˈvɪndəkeɪt/"],["vociferous","yüksek sesle itiraz eden","/voʊˈsɪfərəs/"]
 ]
 };
 
@@ -1779,7 +1812,7 @@ function renderWords(){
  if(!root)return;
  if(!root.querySelector("#dictionarySearch")){
   root.innerHTML=`<section class="item"><h3>İngilizce–Türkçe sözlük · ${catalogue.length} madde</h3>
-   <p class="muted">Telaffuz simgesi cihazındaki İngilizce sesini kullanır. /…/ işaretleri IPA, diğer okunuşlar yaklaşık Türkçe gösterimdir.</p>
+   <p class="muted">/…/ içinde Amerikan İngilizcesi için IPA okunuşu gösterilir. ▶ düğmesi cihazının İngilizce sesini kullanır; aksan ve çevrim dışı ses desteği değişebilir.</p>
    <label for="dictionarySearch">Sözlükte ara</label><input id="dictionarySearch" type="search" value="${safe(dictionarySearch)}" placeholder="İngilizce kelime veya Türkçe anlam" autocomplete="off" autocapitalize="none" spellcheck="false">
    <div id="dictionaryFilters" class="levels" aria-label="Sözlük seviyesi">${["ALL",...levels].map(lv=>`<button type="button" data-filter="${lv}">${lv==="ALL"?"Tümü":lv}</button>`).join("")}</div>
    <p id="dictionaryCount" class="small" role="status"></p><p id="dictionaryAction" class="small" role="status"></p><div id="dictionaryResults"></div>

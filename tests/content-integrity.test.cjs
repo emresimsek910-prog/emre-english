@@ -130,7 +130,8 @@ const bank=vm.runInContext("catalogue",app);
 assert.ok(bank.length>=903);
 assert.equal(new Set(bank.map(x=>x.w.toLowerCase())).size,bank.length);
 assert.ok(bank.every(x=>x.w.trim()&&x.m.trim()&&x.p.trim()&&levels.includes(x.level)));
-assert.ok(bank.filter(x=>x.p.startsWith("/")&&x.p.endsWith("/")).length>=703);
+assert.ok(bank.every(x=>/^\/[^/]+\/$/.test(x.p)),"Tüm sözlük maddeleri IPA göstermeli");
+assert.match(html,/1993-2015 Carnegie Mellon University/);
 const quizBank=vm.runInContext("questionsByLevel",app);
 const allPrompts=new Set();
 for(const lv of levels){
@@ -177,3 +178,12 @@ assert.equal(new Set(rawWords).size,rawWords.length,"Kaynakta aynı İngilizce b
 for(const [lv,word] of [["B2","workaround"],["C1","corroborate"],["C2","abate"]]){
  assert.equal(vm.runInContext("matchingWords("+JSON.stringify(word)+","+JSON.stringify(lv)+")[0].w",app),word);
 }
+
+for(const [w,level,pronunciation] of [
+ ["increase","B1","/ɪnˈkriːs/"], ["impact","B2","/ˈɪmpækt/"], ["appropriate","B2","/əˈproʊpriət/"],
+ ["abstract","C1","/ˈæbstrækt/"], ["elaborate","C1","/ɪˈlæbəreɪt/"], ["undertake","C1","/ˌʌndərˈteɪk/"],
+ ["juxtapose","C2","/ˌdʒʌkstəˈpoʊz/"]
+]){
+ assert.equal(bank.find(row=>row.w===w&&row.level===level)?.p,pronunciation);
+}
+console.log("PASS: tüm sözlükte IPA, seçilen anlamla uyumlu vurgu ve kaynak/lisans notu.");

@@ -40,9 +40,14 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 - Tarayıcı doğrulaması: `python tests/mobile-smoke.py` (Playwright ve WebKit gerekir). Bu test iPhone 13 görünümünü, klavye odağını, sözlük, sınav, okuma ve çevrim dışı açılışı sınar. Cihaz sesi yerine ses komutunun doğru parametrelerini denetler.
 
 ## Sözlük büyütme ve hızlı kayıt
-- Sözlük 426’dan 903 benzersiz maddeye çıktı (703 IPA, 200 yaklaşık okunuş). A2 günlük hayat, yemek, alışveriş ve cihazlar; B1 eylem kalıpları ve bağlantı ifadeleri; B2–C2 seyahat, iş iletişimi, analiz ve ileri anlatım. Yeni 477 madde özgün Türkçe karşılık ve IPA taşır.
+- Sözlük 426’dan 903 benzersiz maddeye çıktı (bu aşamada 703 IPA, 200 yaklaşık okunuş). A2 günlük hayat, yemek, alışveriş ve cihazlar; B1 eylem kalıpları ve bağlantı ifadeleri; B2–C2 seyahat, iş iletişimi, analiz ve ileri anlatım. Yeni 477 madde özgün Türkçe karşılık ve IPA taşır.
 - Arama artık tam eşleşmeleri öne çıkarır ve noktalama/aksan farklarını tolere eder. Sözlükten kişisel arşive tek dokunuşla kelime kaydedilebilir; var olan kayıt değişmez.
 - Bu uygulama kelime seçkisi bağımsız hazırlanmıştır; seviyeler öğretim düzeni içindir ve tek tek resmî CEFR onayı değildir.
+
+## Sözlük telaffuz denetimi
+- Kalan 200 eski yaklaşık okunuş, kelimeler ve Türkçe karşılıklar değiştirilmeden Amerikan İngilizcesi için IPA ile değiştirildi. 903 maddenin tamamı artık IPA gösteriyor.
+- 200 sözcük [CMUdict](https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690) ses dizileri üzerinden denetlendi. Birleştirmeler ve sözcük türüne bağlı vurgu elle gözden geçirildi. “Undertake” ve “juxtapose” için [Cambridge telaffuzları](https://dictionary.cambridge.org/us/pronunciation/) ek kontrol olarak kullanıldı.
+- Hiçbir ses kaydı eklenmedi; cihazın İngilizce sesi kullanılır ve aksan/çevrim dışı uygunluk değişebilir. Yerel ilerleme cihazlar arasında eşitlenmez. CMUdict lisansı uygulamanın Hakkında bölümünde.
 
 ## iPhone kurulumu (dağıtım sonrası)
 - Uygulamanın HTTPS adresini Safari’de aç. Paylaş → Ana Ekrana Ekle → Ekle. iOS gösterirse “Web Uygulaması Olarak Aç” seçili kalsın.
