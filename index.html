@@ -5,6 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EMRE ENGLISH">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
 <title>EMRE ENGLISH</title>
 <style>
 :root{--bg:#101827;--panel:#1a2940;--panel2:#223550;--line:#344965;--blue:#70a7ff;--text:#f3f6fc;--muted:#aab8ce;--green:#65c99a}
@@ -47,6 +51,8 @@ input{width:100%;background:#101827;color:white;border:1px solid var(--line);pad
 footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 .hidden{display:none}
 @media(min-width:600px){nav{grid-template-columns:repeat(6,1fr)}}
+.book-story{line-height:1.7;max-width:65ch}.book-actions,.book-term{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.book-term dt{font-weight:700}.book-term dd{margin:0;color:var(--muted)}.book-reader summary{cursor:pointer;color:var(--blue);padding:8px 0}.book-reader select{max-width:100%;padding:9px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px}.book-reader button:disabled{opacity:.72;cursor:default}
+@media(max-width:600px){button,.book-reader select{min-height:44px}header{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}main{padding-left:max(17px,env(safe-area-inset-left));padding-right:max(17px,env(safe-area-inset-right))}footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -66,6 +72,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
   <button onclick="show('home')">🏠 Ana sayfa</button>
   <button onclick="show('lessons')">📚 Dersler</button>
   <button onclick="show('words')">📖 Kelimeler</button>
+  <button onclick="show('books')">📕 Kitaplık</button>
   <button onclick="show('reading')">🌍 Okuma</button>
   <button onclick="show('grammar')">✍️ Dil bilgisi</button>
   <button onclick="show('speaking')">🎧 Telaffuz</button>
@@ -193,6 +200,7 @@ if(page==="words"){
 c.innerHTML=`<div class="panel"><h2>Kişisel kelime arşivim</h2><label>İngilizce kelime</label><input id="newWord" placeholder="Örn. beautiful"><label>Türkçe anlamı</label><input id="newMeaning" placeholder="Örn. güzel"><button class="primary" onclick="addWord()">Kelimeyi kaydet</button><div id="wordList"></div></div>`;
 renderWords();
 }
+if(page==="books"){showBooks()}
 if(page==="reading"){
 let r=readings[level];
 let html=r.text.split(/(\s+)/).map(part=>{let key=part.toLowerCase().replace(/[.,!?]/g,"");let meaning=r.words[key];return meaning?`<span class="word" tabindex="0" role="button" data-translation="${safe(key+" = "+meaning)}">${safe(part)}</span>`:safe(part)}).join("");
@@ -575,6 +583,224 @@ const feedback=document.getElementById("answerFeedback");
 feedback.textContent=(i===q.c?"Doğru! ":"Yanlış. ")+ "Doğru cevap: "+q.a[q.c]+". "+(q.explanation||"Cevabı örnek cümledeki anlam ve dil bilgisiyle karşılaştır.");
 document.getElementById("nextQuestion").classList.remove("hidden");
 }
+
+const books=[
+ {
+  "id": "a1-blue-bag",
+  "level": "A1",
+  "title": "The Blue Bag",
+  "titleTr": "Mavi Çanta",
+  "summary": "Deniz, istasyonda bulduğu mavi çantanın sahibini arar.",
+  "chapters": [
+   {
+    "id": "station",
+    "title": "At the Station",
+    "titleTr": "İstasyonda",
+    "paragraphs": [
+     [
+      "It is Saturday morning. Deniz is at the train station. Her train leaves at ten. It is only nine thirty, so she sits on a bench near the door.",
+      "Cumartesi sabahı. Deniz tren istasyonunda. Treni saat onda kalkıyor. Saat daha dokuz buçuk, bu yüzden kapının yakınındaki bir banka oturuyor."
+     ],
+     [
+      "There is a small blue bag under the bench. Deniz looks around. A man at the café has a black bag. Two children have red bags. No one is looking for a blue bag.",
+      "Bankın altında küçük mavi bir çanta var. Deniz etrafına bakıyor. Kafedeki bir adamın siyah çantası var. İki çocuğun kırmızı çantaları var. Kimse mavi bir çanta aramıyor."
+     ],
+     [
+      "A woman in a green jacket walks past. Deniz calls to her. “Excuse me. Is this your bag?” The woman stops and looks at it. “No, my bag is at home,” she says. “You can take it to the information desk.”",
+      "Yeşil ceketli bir kadın önünden geçiyor. Deniz ona sesleniyor: “Affedersiniz. Bu sizin çantanız mı?” Kadın durup çantaya bakıyor. “Hayır, benim çantam evde,” diyor. “Onu danışmaya götürebilirsiniz.”"
+     ],
+     [
+      "Deniz looks at the clock. She has time. She takes the bag to the desk.",
+      "Deniz saate bakıyor. Zamanı var. Çantayı danışmaya götürüyor."
+     ]
+    ],
+    "words": [
+     [
+      "bench",
+      "bank"
+     ],
+     [
+      "under",
+      "altında"
+     ],
+     [
+      "look around",
+      "etrafına bakmak"
+     ],
+     [
+      "information desk",
+      "danışma"
+     ]
+    ],
+    "question": {
+     "prompt": "Where does Deniz find the bag?",
+     "options": [
+      "Under a bench.",
+      "At the café.",
+      "On the train."
+     ],
+     "answer": 0,
+     "why": "Çanta bankın altında: “under the bench”."
+    }
+   },
+   {
+    "id": "desk",
+    "title": "At the Desk",
+    "titleTr": "Danışmada",
+    "paragraphs": [
+     [
+      "A man sits behind the information desk. His name is Ali. “Good morning,” says Deniz. “I found this bag under a bench. It is not mine.”",
+      "Bir adam danışma masasının arkasında oturuyor. Adı Ali. “Günaydın,” diyor Deniz. “Bu çantayı bir bankın altında buldum. Benim değil.”"
+     ],
+     [
+      "Ali puts the bag on the desk. There is a yellow star on the front. He writes the color, the place and the time in a notebook. “Thank you,” he says. “You can leave it here.”",
+      "Ali çantayı masaya koyuyor. Önünde sarı bir yıldız var. Rengi, yeri ve saati bir deftere yazıyor. “Teşekkürler,” diyor. “Onu burada bırakabilirsiniz.”"
+     ],
+     [
+      "Just then, a girl and her father come to the desk. The girl asks, “Do you have a blue bag? I can't find mine.” Ali asks, “What is on the front?” “A yellow star,” she says. “My aunt put it there.”",
+      "Tam o sırada bir kız ve babası danışmaya geliyor. Kız, “Mavi bir çanta var mı? Benimkini bulamıyorum,” diyor. Ali, “Önünde ne var?” diye soruyor. “Sarı bir yıldız,” diyor kız. “Onu teyzem oraya koydu.”"
+     ],
+     [
+      "Ali asks one more question. “Where did you sit this morning?” The girl points to the door. “On the bench near that door.” Ali smiles and shows her the bag.",
+      "Ali bir soru daha soruyor: “Bu sabah nerede oturdun?” Kız kapıyı işaret ediyor. “Şu kapının yanındaki bankta.” Ali gülümsüyor ve ona çantayı gösteriyor."
+     ]
+    ],
+    "words": [
+     [
+      "behind",
+      "arkasında"
+     ],
+     [
+      "notebook",
+      "defter"
+     ],
+     [
+      "leave it here",
+      "onu burada bırakmak"
+     ],
+     [
+      "point to",
+      "işaret etmek"
+     ]
+    ],
+    "question": {
+     "prompt": "What is on the front of the bag?",
+     "options": [
+      "A red star.",
+      "The girl's name.",
+      "A yellow star."
+     ],
+     "answer": 2,
+     "why": "Kız çantanın önünde sarı bir yıldız olduğunu söylüyor: “a yellow star”."
+    }
+   },
+   {
+    "id": "train",
+    "title": "On the Train",
+    "titleTr": "Trende",
+    "paragraphs": [
+     [
+      "“That's my bag!” says the girl. “Thank you.” She opens the bag. Inside are an orange and a book about birds. “I'm reading this book with my dad,” she says.",
+      "“Bu benim çantam!” diyor kız. “Teşekkür ederim.” Çantayı açıyor. İçinde bir portakal ve kuşlarla ilgili bir kitap var. “Bu kitabı babamla okuyorum,” diyor."
+     ],
+     [
+      "Deniz looks at the clock again. It is five to ten. She says goodbye to Ali and walks quickly to platform two. The train is there, and the doors are still open.",
+      "Deniz tekrar saate bakıyor. Saat ona beş var. Ali'ye veda ediyor ve hızlıca ikinci perona gidiyor. Tren orada ve kapılar hâlâ açık."
+     ],
+     [
+      "Deniz gets on and sits by the window. The girl and her father get on the same train. The girl sees Deniz and waves. She holds up the blue bag so Deniz can see it.",
+      "Deniz trene binip cam kenarına oturuyor. Kız ve babası da aynı trene biniyor. Kız Deniz'i görüp el sallıyor. Deniz görsün diye mavi çantayı havaya kaldırıyor."
+     ],
+     [
+      "The train leaves at ten. Deniz opens her own bag and takes out a book. It is about birds, too.",
+      "Tren saat onda kalkıyor. Deniz kendi çantasını açıp bir kitap çıkarıyor. Onun kitabı da kuşlarla ilgili."
+     ]
+    ],
+    "words": [
+     [
+      "five to ten",
+      "ona beş var"
+     ],
+     [
+      "platform",
+      "peron"
+     ],
+     [
+      "get on",
+      "(araca) binmek"
+     ],
+     [
+      "wave",
+      "el sallamak"
+     ]
+    ],
+    "question": {
+     "prompt": "What do both Deniz and the girl have?",
+     "options": [
+      "A green jacket.",
+      "A book about birds.",
+      "An orange."
+     ],
+     "answer": 1,
+     "why": "İkisinin de kuşlarla ilgili bir kitabı var: “a book about birds”."
+    }
+   }
+  ]
+ }
+];
+let readChapters=readArray("ee_read_chapters");
+function chapterKey(book, chapter){return book.id+"/"+chapter.id}
+function isChapterRead(book, chapter){return readChapters.includes(chapterKey(book,chapter))}
+function showBooks(){
+ const area=document.getElementById("content");
+ const available=books.filter(b=>b.level===level);
+ area.innerHTML=`<section class="panel"><h2>${safe(level)} Kitaplığı</h2><p class="muted">Özgün hikâyeler, Türkçe çeviri ve bölüm soruları.</p>${available.map((book,i)=>`<article class="item"><h3 lang="en">${safe(book.title)}</h3><p>${safe(book.titleTr)} · ${book.chapters.length} bölüm</p><p class="muted">${safe(book.summary)}</p><p>Okunan bölüm: ${book.chapters.filter(ch=>isChapterRead(book,ch)).length}/${book.chapters.length}</p><button class="primary" type="button" data-book="${i}">Kitabı aç</button></article>`).join("") || '<p>Bu seviyede henüz kitap yok. Kısa okuma metni için Okuma bölümünü aç.</p>'}</section>`;
+ area.querySelectorAll("[data-book]").forEach(el=>el.addEventListener("click",()=>openBook(available[Number(el.dataset.book)])));
+}
+function openBook(book){
+ const next=book.chapters.findIndex(ch=>!isChapterRead(book,ch));
+ showChapter(book, Math.max(0,next), true);
+}
+function showChapter(book, index, focus){
+ const chapter=book.chapters[index];
+ if(!chapter || book.level!==level) return;
+ const area=document.getElementById("content");
+ const q=chapter.question;
+ area.innerHTML=`<section class="panel book-reader"><button id="bookBack" class="secondary" type="button">Kitaplığa dön</button>
+ <p class="muted"><span lang="en">${safe(book.title)}</span> · Bölüm ${index+1}/${book.chapters.length}</p>
+ <h2 id="bookChapterHeading" tabindex="-1" lang="en">${safe(chapter.title)}</h2><p>${safe(chapter.titleTr)}</p>
+ <label for="bookChapterSelect">Bölüm seç</label><select id="bookChapterSelect">${book.chapters.map((ch,i)=>`<option value="${i}" ${i===index?"selected":""}>${i+1}. ${safe(ch.titleTr)}${isChapterRead(book,ch)?" ✓":""}</option>`).join("")}</select>
+ <div class="book-actions"><button id="bookAudio" class="secondary" type="button">▶ İngilizce metni dinle</button></div>
+ <div class="book-story" lang="en">${chapter.paragraphs.map(([en])=>`<p>${safe(en)}</p>`).join("")}</div>
+ <details><summary>Türkçe çeviriyi göster</summary><div class="book-story">${chapter.paragraphs.map(([,tr])=>`<p>${safe(tr)}</p>`).join("")}</div></details>
+ <h3>Kelime listesi</h3><dl>${chapter.words.map(([en,tr])=>`<div class="book-term"><dt lang="en">${safe(en)}</dt><dd>${safe(tr)}</dd></div>`).join("")}</dl>
+ <h3>Okuduğunu anlama</h3><p lang="en">${safe(q.prompt)}</p>${q.options.map((option,i)=>`<button class="answer" type="button" lang="en" data-book-answer="${i}">${safe(option)}</button>`).join("")}
+ <p id="bookFeedback" role="status" aria-live="polite"></p>
+ <div class="book-actions"><button id="bookRead" type="button" class="primary"${isChapterRead(book,chapter)?" disabled":""}>${isChapterRead(book,chapter)?"Bölüm okundu":"Bölümü okudum"}</button>
+ ${index>0?'<button id="bookPrev" class="secondary" type="button">Önceki bölüm</button>':""}
+ ${index<book.chapters.length-1?'<button id="bookNext" class="secondary" type="button">Sonraki bölüm</button>':""}</div></section>`;
+ const $=id=>document.getElementById(id);
+ $("bookBack").addEventListener("click",()=>{showBooks();area.querySelector("[data-book]")?.focus()});
+ $("bookChapterSelect").addEventListener("change",event=>showChapter(book,Number(event.currentTarget.value),true));
+ $("bookAudio").addEventListener("click",()=>speak(chapter.paragraphs.map(([en])=>en).join(" ")));
+ area.querySelectorAll("[data-book-answer]").forEach(el=>el.addEventListener("click",()=>{
+  const correct=Number(el.dataset.bookAnswer)===q.answer;
+  $("bookFeedback").textContent=correct?"Doğru! "+q.why:"Tekrar dene. Metindeki ayrıntıya dikkat et.";
+ }));
+ $("bookRead").addEventListener("click",()=>{
+  if(isChapterRead(book,chapter)) return;
+  readChapters.push(chapterKey(book,chapter));
+  localStorage.setItem("ee_read_chapters", JSON.stringify(readChapters));
+  $("bookRead").disabled=true;
+  $("bookRead").textContent="Bölüm okundu";
+  $("bookChapterSelect").options[index].textContent+=" ✓";
+  $("bookFeedback").textContent="Okuma ilerlemen kaydedildi.";
+ });
+ $("bookPrev")?.addEventListener("click",()=>showChapter(book,index-1,true));
+ $("bookNext")?.addEventListener("click",()=>showChapter(book,index+1,true));
+ if(focus) $("bookChapterHeading").focus();
+}
+
 renderLevels();
 show("home");
  const dictionary={
@@ -674,6 +900,11 @@ function renderWords(){
  </div>`;
 }
 function removeWord(index){if(index<0||index>=saved.length)return;saved.splice(index,1);save();renderWords()}
+</script>
+<script>
+if("serviceWorker" in navigator && window.isSecureContext){
+ navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("Çevrim dışı hazırlık tamamlanamadı.",error));
+}
 </script>
 </body>
 </html>

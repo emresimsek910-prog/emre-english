@@ -5,13 +5,13 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 ## Doğrulanmış içerik envanteri (bu dal, 2026-12-03)
 | Seviye | Gerçek ders | Hedef ders | Gerçek özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
+| A1 | 5 | 100 | 1 | 20 | 3 | 2000 | 1 |
 | A2 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
 | B1 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
 | B2 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
 | C1 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
 | C2 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
-| **TOPLAM** | **30** | **600** | **0** | **120** | **0** | **12.000** | **6** |
+| **TOPLAM** | **30** | **600** | **1** | **120** | **3** | **12.000** | **6** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Kaynakta 6 seviyede toplam 18 kısa gramer maddesi ve 6 genel sınav sorusu bulunmaktadır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
 
@@ -26,6 +26,16 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 - Ayrıntılı ders: A1 5/100; diğer seviyeler 0/100; toplam 5/600. Mevcut 30 dersin 25'i henüz kısa.
 - Yeni ders, kitap ve bölüm sayısı bu pakette sıfırdır.
 - Mobil yakınlaştırma kısıtı kaldırıldı; gerçek cihaz testi bekliyor.
+
+## A1 kitaplık paketi
+- **The Blue Bag / Mavi Çanta:** 3 bölümlük, tamamlanmış özgün mini kitap; 369 İngilizce kelime, Türkçe karşılıklar, 12 kelime veya ifade ve 3 açıklamalı okuma sorusu.
+- Kitaplık seçilen seviyeye göre filtrelenir. Bölüm seçimi, İngilizce seslendirme ve cihazda saklanan bölüm ilerlemesi vardır. Eski 6 bağımsız kısa metin Okuma menüsünde kalır.
+- İçerik, [Avrupa Konseyi CEFR tanımlayıcılarındaki](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search) kısa, tanıdık gündelik metinler hedefi gözetilerek yazıldı. Resmî bir seviye onayı değildir.
+
+## iPhone kurulumu (dağıtım sonrası)
+- Uygulamanın HTTPS adresini Safari’de aç. Paylaş → Ana Ekrana Ekle → Ekle. iOS gösterirse “Web Uygulaması Olarak Aç” seçili kalsın.
+- İlk açılışta internet gerekir. Uygulama dosyaları kaydedildikten sonra kitap ve dersler çevrim dışı açılabilir. Seslendirme, cihazdaki İngilizce sese bağlıdır.
+- Bu dalda dağıtım yapılmadı; fiziksel iPhone testi ayrı bir adımdır.
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
@@ -51,5 +61,5 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Devam noktası
 - A1-5 ile başlayarak 95 yeni A1 dersi ekle; mevcut kimlikleri koru.
-- Kitap veri modeli ve ilk özgün A1 kitabının gerçek bölümlerini ekle; tamamlanmamış kitapları ayrı say.
+- A1 kitaplığını özgün mini kitaplarla genişlet; tamamlanmamış kitapları ayrı say.
 - A1 tamamlanmadan A2 içerik üretimine geçme.
