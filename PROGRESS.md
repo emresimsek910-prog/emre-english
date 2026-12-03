@@ -15,6 +15,12 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Kaynakta 6 seviyede toplam 18 kısa gramer maddesi ve 6 genel sınav sorusu bulunmaktadır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
 
+## Bu geliştirme dalında eklenenler
+- [x] A1/0 Selamlaşma: elle yazılmış ayrıntılı anlatım, dil bilgisi, 5 satırlık Türkçe çevirili özgün diyalog, 5 açıklamalı kelime ve cevap açıklamalı alıştırma (30 dersin 1'i genişletildi; ek ders sayısı **0**).
+- [x] Seviye bazında gerçek ilerleme yüzdesi; sınav başına doğru sayacı ve sonuç ekranı; yanıt kontrolü.
+- [x] Okuma seslendirmesi, erişilebilir dokunulabilir kelimeler; kişisel kelime silme/tekrar engeli.
+- [x] Kaynak ve içerik bütünlüğü için Node.js testleri, GitHub Actions otomatik kontroller.
+
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
 - [x] Mevcut 30 kısa ders ve kelime listeleri
