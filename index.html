@@ -81,10 +81,16 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
 let level=localStorage.getItem("ee_level")||"A1";
-let completed=JSON.parse(localStorage.getItem("ee_completed")||"[]");
-let saved=JSON.parse(localStorage.getItem("ee_words")||"[]");
+function readArray(key){
+ try { const value=JSON.parse(localStorage.getItem(key)||"[]"); return Array.isArray(value)?value:[]; }
+ catch(error){ console.warn("Kayıt okunamadı:",key,error); return []; }
+}
+let completed=readArray("ee_completed");
+let saved=readArray("ee_words");
 let score=Number(localStorage.getItem("ee_score")||0);
 let currentQuestion=0;
+let quizAnswered=false;
+let quizCorrect=0;
 
 const courses={
 A1:[
@@ -176,8 +182,9 @@ save();alert("Tebrikler! Ders tamamlandı.");show("lessons");
 function show(page){
 const c=document.getElementById("content");
 if(page==="home"){
-let count=completed.length;
-c.innerHTML=`<div class="panel"><h2>Merhaba!</h2><p class="muted">Bugün ${level} seviyesinde çalışmaya devam edebilirsin.</p><div class="row"><strong>Toplam tamamlanan ders</strong><strong>${count}</strong></div><div class="progress"><div style="width:${Math.min(count/30*100,100)}%"></div></div><button class="primary" onclick="show('lessons')">Derslere devam et</button></div><div class="panel"><h2>Günün kelimesi</h2><h3>Learning</h3><p class="muted">Öğrenme</p><p>Learning English takes practice.</p></div>`;
+let count=courses[level].filter((_,i)=>completed.includes(level+"-"+i)).length;
+let total=courses[level].length;
+c.innerHTML=`<div class="panel"><h2>Merhaba!</h2><p class="muted">Bugün ${level} seviyesinde çalışmaya devam edebilirsin.</p><div class="row"><strong>${level} tamamlanan ders</strong><strong>${count}/${total}</strong></div><div class="progress"><div style="width:${Math.min(count/Math.max(total,1)*100,100)}%"></div></div><button class="primary" onclick="show('lessons')">Derslere devam et</button></div><div class="panel"><h2>Günün kelimesi</h2><h3>Learning</h3><p class="muted">Öğrenme</p><p>Learning English takes practice.</p></div>`;
 }
 if(page==="lessons"){
 c.innerHTML=`<div class="panel"><h2>${level} Dersleri</h2><p class="muted">Her dersi tamamladığında ilerlemen kaydedilir.</p>${courses[level].map((x,i)=>{let id=level+"-"+i;return `<div class="item"><div class="row"><strong>${i+1}. ${x[0]}</strong><span class="tag">${completed.includes(id)?"TAMAMLANDI":"DERS"}</span></div><div class="small">${x[1]}</div><button class="secondary" style="margin-top:10px" onclick="lesson('${level}',${i})">Dersi aç</button></div>`}).join("")}</div>`;
@@ -188,8 +195,10 @@ renderWords();
 }
 if(page==="reading"){
 let r=readings[level];
-let html=r.text.split(/(\s+)/).map(part=>{let key=part.toLowerCase().replace(/[.,!?]/g,"");let meaning=r.words[key];return meaning?`<span class="word" onclick="translateWord('${key.replace(/'/g,"")}','${meaning}')">${part}</span>`:part}).join("");
-c.innerHTML=`<div class="panel"><span class="tag">${level} READING</span><h2>${r.title}</h2><p class="muted">Mavi altı çizili kelimelere dokunarak Türkçe anlamlarını görebilirsin.</p><div class="story">${html}</div><div class="panel"><strong id="translation">Bir kelime seç.</strong></div></div>`;
+let html=r.text.split(/(\s+)/).map(part=>{let key=part.toLowerCase().replace(/[.,!?]/g,"");let meaning=r.words[key];return meaning?`<span class="word" tabindex="0" role="button" data-translation="${safe(key+" = "+meaning)}">${safe(part)}</span>`:safe(part)}).join("");
+c.innerHTML=`<div class="panel"><span class="tag">${level} READING</span><h2>${safe(r.title)}</h2><p class="muted">Mavi altı çizili kelimelere dokunarak Türkçe anlamlarını görebilirsin.</p><button class="secondary" id="readAloud">▶ Metni sesli oku</button><div class="story">${html}</div><div class="panel"><strong id="translation" aria-live="polite">Bir kelime seç.</strong></div></div>`;
+c.querySelector("#readAloud").addEventListener("click",()=>speak(r.text));
+c.querySelectorAll("[data-translation]").forEach(el=>{const set=()=>document.getElementById("translation").textContent=el.dataset.translation;el.addEventListener("click",set);el.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();set()}})});
 }
 if(page==="grammar"){
 c.innerHTML=`<div class="panel"><h2>${level} Dil bilgisi</h2>${grammar[level].map(x=>`<div class="item"><strong>${x[0]}</strong><p>${x[1]}</p><p class="muted">${x[2]}</p></div>`).join("")}</div>`;
@@ -197,7 +206,7 @@ c.innerHTML=`<div class="panel"><h2>${level} Dil bilgisi</h2>${grammar[level].ma
 if(page==="speaking"){
 c.innerHTML=`<div class="panel"><h2>Dinle ve tekrar et</h2><p class="muted">İngilizce ifadeye dokun. Telefonun destekliyorsa sesli okuyacaktır.</p>${["Hello, how are you?","My name is Emre.","I am learning English.","Could you speak more slowly, please?","I would like to improve my English."].map(t=>`<div class="item row"><span>${t}</span><button class="secondary" onclick="speak(${JSON.stringify(t).replace(/"/g,'&quot;')})">▶ Dinle</button></div>`).join("")}</div>`;
 }
-if(page==="quiz"){currentQuestion=0;quizQuestion()}
+if(page==="quiz"){currentQuestion=0;quizCorrect=0;quizAnswered=false;quizQuestion()}
 if(page==="progress"){
 c.innerHTML=`<div class="panel"><h2>Öğrenme ilerlemem</h2><div class="item row"><span>Tamamlanan ders</span><strong>${completed.length}</strong></div><div class="item row"><span>Kaydedilen kelime</span><strong>${saved.length}</strong></div><div class="item row"><span>Doğru sınav cevabı</span><strong>${score}</strong></div><p class="muted">İlerlemen şu anda bu cihazın tarayıcısında saklanır.</p></div>`;
 }
@@ -205,13 +214,59 @@ if(page==="about"){
 c.innerHTML=`<div class="panel"><h2>EMRE ENGLISH</h2><p>Bu uygulama kişisel İngilizce öğrenme yolculuğun için hazırlanıyor.</p><p class="muted">A1, A2, B1, B2, C1 ve C2 seviyeleri. Dersler, kelimeler, okuma, dil bilgisi, dinleme ve sınavlar.</p><p class="muted">Sürüm 2.0 · Kişisel kullanım</p></div>`;
 }
 }
+// Ayrıntılı, elle yazılmış ders içeriği. Kısa derslere ait geri uyumluluk korunur.
+const lessonDetails={
+ "A1-0":{
+  objective:"Karşındaki kişiyi selamlayabilir, nasıl olduğunu sorabilir ve kısa cevap verebilirsin.",
+  explanation:"İngilizcede Hello (Merhaba) günün her saatinde kullanılabilir. Good morning sabah, Good afternoon öğleden sonra, Good evening ise akşam karşılaşırken söylenir. Good night genellikle ayrılırken veya uyumadan önce söylenir; ilk karşılaşma selamı değildir. How are you? birinin nasıl olduğunu sorar. I'm fine, thank you. (İyiyim, teşekkür ederim.) doğal bir cevaptır. And you? (Ya sen?) soruyu karşındakine yöneltir.",
+  grammar:"I am = I'm, you are = you're. Günlük konuşmada kısaltmalar yaygındır. I'm fine doğru; I fine yanlıştır çünkü İngilizce sıfat cümlesinde am gerekir.",
+  dialogue:[
+   ["Maya","Good morning, Leo!","Günaydın Leo!"],
+   ["Leo","Good morning, Maya. How are you?","Günaydın Maya. Nasılsın?"],
+   ["Maya","I'm fine, thank you. And you?","İyiyim, teşekkür ederim. Ya sen?"],
+   ["Leo","I'm good, thanks. See you later!","İyiyim, sağ ol. Sonra görüşürüz!"],
+   ["Maya","See you!","Görüşürüz!"]
+  ],
+  vocabulary:[
+   ["morning","sabah","Good morning!","Günaydın!"],
+   ["evening","akşam","Good evening!","İyi akşamlar!"],
+   ["fine","iyi","I'm fine.","İyiyim."],
+   ["thank you","teşekkür ederim","Thank you for your help.","Yardımın için teşekkür ederim."],
+   ["later","sonra","See you later.","Sonra görüşürüz."]
+  ],
+  practice:{
+   question:"Yeni tanıştığın birine sabah 09.00'da ne dersin?",
+   options:["Good night!","Good morning!","See you later!"],
+   correct:1,
+   explanation:"Good morning sabah selamlaşırken kullanılır. Good night genellikle vedalaşma veya uyku öncesi ifadedir."
+  }
+ }
+};
+function renderDetailedLesson(id){
+ const d=lessonDetails[id];
+ if(!d)return "";
+ const rows=d.dialogue.map(line=>`<div class="item"><strong>${safe(line[0])}: ${safe(line[1])}</strong><div class="small">${safe(line[2])}</div></div>`).join("");
+ const words=d.vocabulary.map(w=>`<div class="item"><strong>${safe(w[0])} — ${safe(w[1])}</strong><div>${safe(w[2])}</div><div class="small">${safe(w[3])}</div></div>`).join("");
+ return `<section class="panel"><h3>Bu derste öğreneceklerin</h3><p>${safe(d.objective)}</p><h3>Konunun ayrıntılı anlatımı</h3><p class="muted">${safe(d.explanation)}</p><h3>Dil bilgisi notu</h3><p>${safe(d.grammar)}</p><h3>Günlük konuşma · Türkçe çevirili</h3>${rows}<button class="secondary" id="dialogueAudio">▶ Diyaloğu dinle</button><h3>Kelime ve örnek cümleler</h3>${words}<h3>Alıştırma</h3><p>${safe(d.practice.question)}</p>${d.practice.options.map((opt,i)=>`<button class="answer lesson-option" data-option="${i}">${safe(opt)}</button>`).join("")}<p id="lessonFeedback" aria-live="polite" class="muted"></p></section>`;
+}
+function bindDetailedLesson(id){
+ const d=lessonDetails[id];if(!d)return;
+ document.getElementById("dialogueAudio").addEventListener("click",()=>speak(d.dialogue.map(row=>row[1]).join(" ")));
+ document.querySelectorAll(".lesson-option").forEach(button=>button.addEventListener("click",()=>{
+  const index=Number(button.dataset.option);
+  document.querySelectorAll(".lesson-option").forEach(item=>{item.disabled=true;item.classList.toggle("correct",Number(item.dataset.option)===d.practice.correct);item.classList.toggle("wrong",item===button&&index!==d.practice.correct)});
+  document.getElementById("lessonFeedback").textContent=(index===d.practice.correct?"Doğru. ":"Tekrar gözden geçir. ")+d.practice.explanation;
+ }));
+}
 function lesson(l,i){
 let x=courses[l][i],id=l+"-"+i;
-document.getElementById("content").innerHTML=`<div class="panel"><span class="tag">${l} LESSON</span><h2>${x[0]}</h2><p class="muted">${x[1]}</p><p>${x[2]}</p><div class="panel"><h3>${x[3]}</h3><p>${x[4]}</p><p class="muted">Örnek: ${x[5]}</p><button class="secondary" onclick="speak(${JSON.stringify(x[3]).replace(/"/g,'&quot;')})">▶ Telaffuzu dinle</button></div><button class="primary" onclick="done('${id}')">Dersi tamamla</button><button class="secondary" onclick="show('lessons')">Derslere dön</button></div>`;
+document.getElementById("content").innerHTML=`<div class="panel"><span class="tag">${l} LESSON</span><h2>${x[0]}</h2><p class="muted">${x[1]}</p><p>${x[2]}</p><div class="panel"><h3>${x[3]}</h3><p>${x[4]}</p><p class="muted">Örnek: ${x[5]}</p><button class="secondary" onclick="speak(${JSON.stringify(x[3]).replace(/"/g,'&quot;')})">▶ Telaffuzu dinle</button></div>${renderDetailedLesson(id)}<button class="primary" onclick="done('${id}')">Dersi tamamla</button><button class="secondary" onclick="show('lessons')">Derslere dön</button></div>`;
+bindDetailedLesson(id);
 }
 function addWord(){
 let w=document.getElementById("newWord").value.trim(),m=document.getElementById("newMeaning").value.trim();
 if(!w||!m){alert("İki alanı da doldur.");return}
+if(saved.some(item=>item.w.toLocaleLowerCase("en")===w.toLocaleLowerCase("en"))){alert("Bu kelime zaten arşivinde.");return}
 saved.push({w,m});save();renderWords();
 document.getElementById("newWord").value="";document.getElementById("newMeaning").value="";
 }
@@ -227,15 +282,20 @@ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.
 }
 function quizQuestion(){
 let c=document.getElementById("content"),q=questions[currentQuestion];
-if(!q){c.innerHTML=`<div class="panel"><h2>Sınav tamamlandı!</h2><p>Bu sınavı bitirdin.</p><button class="primary" onclick="show('progress')">İlerlememi gör</button></div>`;return}
-c.innerHTML=`<div class="panel"><span class="tag">SORU ${currentQuestion+1}/${questions.length}</span><h2>${q.q}</h2>${q.a.map((a,i)=>`<button class="answer" onclick="answer(${i})">${a}</button>`).join("")}</div>`;
+if(!q){c.innerHTML=`<div class="panel"><h2>Sınav tamamlandı!</h2><p>Bu denemede ${quizCorrect}/${questions.length} doğru cevap verdin.</p><button class="primary" onclick="show('progress')">İlerlememi gör</button></div>`;return}
+quizAnswered=false;
+c.innerHTML=`<div class="panel"><span class="tag">SORU ${currentQuestion+1}/${questions.length}</span><h2>${safe(q.q)}</h2>${q.a.map((a,i)=>`<button class="answer" onclick="answer(${i})">${safe(a)}</button>`).join("")}<p id="answerFeedback" class="muted" role="status" aria-live="polite"></p><button id="nextQuestion" class="primary hidden" onclick="currentQuestion++;quizQuestion()">Sonraki soru</button></div>`;
 }
 function answer(i){
+if(quizAnswered)return;
+quizAnswered=true;
 let q=questions[currentQuestion];
 let buttons=document.querySelectorAll(".answer");
 buttons.forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add("correct");else if(n===i)b.classList.add("wrong")});
-if(i===q.c){score++;save()}
-setTimeout(()=>{currentQuestion++;quizQuestion()},850);
+if(i===q.c){score++;quizCorrect++;save()}
+const feedback=document.getElementById("answerFeedback");
+feedback.textContent=(i===q.c?"Doğru! ":"Yanlış. ")+ "Doğru cevap: "+q.a[q.c]+". "+(q.explanation||"Cevabı örnek cümledeki anlam ve dil bilgisiyle karşılaştır.");
+document.getElementById("nextQuestion").classList.remove("hidden");
 }
 renderLevels();
 show("home");
@@ -332,9 +392,10 @@ function renderWords(){
  <button class="secondary" onclick="speak('${safe(x.w)}')">▶</button>
  </div>`).join("")}
  <div class="item"><h3>Kişisel kelimelerin</h3>
- ${saved.map(x=>`<p><strong>${safe(x.w)}</strong> — ${safe(x.m)}</p>`).join("")}
+ ${saved.map((x,i)=>`<div class="item row"><span><strong>${safe(x.w)}</strong> — ${safe(x.m)}</span><button class="secondary" onclick="removeWord(${i})" aria-label="Kelimeyi sil">Sil</button></div>`).join("")}
  </div>`;
 }
+function removeWord(index){if(index<0||index>=saved.length)return;saved.splice(index,1);save();renderWords()}
 </script>
 </body>
 </html>
