@@ -7,8 +7,6 @@ const progress = fs.readFileSync("PROGRESS.md", "utf8");
 const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script,"Uygulama JavaScript bölümü eksik");
 assert.doesNotThrow(()=>new Function(script),"JavaScript sözdizimi hatası");
-assert.ok(html.includes("quizAnswered=true"),"Sınav çift yanıt engeli eksik");
-assert.ok(html.includes("quizCorrect++"),"Sınav denemesi sayacı eksik");
 assert.ok(html.includes("readAloud"),"Okuma seslendirme düğmesi eksik");
 assert.ok(html.includes("A1-0") && html.includes("renderDetailedLesson(id)"),"A1 ayrıntılı ders eksik");
 assert.ok(html.includes("bindDetailedLesson(id)"),"Ders etkileşimleri eksik");
@@ -52,14 +50,14 @@ assert.equal(new Set(Object.values(details).map(d=>d.explanation)).size,Object.k
 
 const state=new Map();
 function element(dataset={}){
- return {dataset,events:{},textContent:"",innerHTML:"",options:[{textContent:""},{textContent:""},{textContent:""}],focus(){this.focused=true},addEventListener(name,callback){this.events[name]=callback}};
+ return {dataset,events:{},textContent:"",innerHTML:"",classList:{add(){},remove(){},toggle(){}},options:[{textContent:""},{textContent:""},{textContent:""}],focus(){this.focused=true},addEventListener(name,callback){this.events[name]=callback}};
 }
 const ids=new Map();
 const node=id=>{if(!ids.has(id))ids.set(id,element());return ids.get(id)};
 const entry=element({book:"0"});
 const options=[0,1,2].map(i=>element({bookAnswer:String(i)}));
 const root=node("content");
-root.querySelectorAll=selector=>selector==="[data-book]"?[entry]:selector==="[data-book-answer]"?options:[];
+root.querySelectorAll=selector=>selector==="[data-book]"?[entry]:selector==="[data-book-answer]"||selector===".answer"?options:[];
 root.querySelector=selector=>selector==="[data-book]"?entry:selector==="#readAloud"?node("readAloud"):null;
 function runApp(){
  const app=vm.createContext({document:{getElementById:node},localStorage:{getItem:k=>state.get(k)??null,setItem:(k,v)=>state.set(k,String(v))},console});
@@ -127,3 +125,38 @@ for(const icon of [...manifest.icons,{src:"./icon-180.png",sizes:"180x180"}]){
  assert.ok(sw.includes(icon.src));
 }
 console.log("PASS: Ana Ekrana Ekle manifesti, üç PNG simgesi ve çevrim dışı önbellek dosyası doğrulandı.");
+
+const bank=vm.runInContext("catalogue",app);
+assert.ok(bank.length>=300);
+assert.equal(new Set(bank.map(x=>x.w.toLowerCase())).size,bank.length);
+assert.ok(bank.every(x=>x.w.trim()&&x.m.trim()&&x.p.trim()&&levels.includes(x.level)));
+assert.ok(bank.filter(x=>x.p.startsWith("/")&&x.p.endsWith("/")).length>=100);
+const quizBank=vm.runInContext("questionsByLevel",app);
+const allPrompts=new Set();
+for(const lv of levels){
+ assert.ok(quizBank[lv].length>=3);
+ for(const [prompt,options,answer,why] of quizBank[lv]){
+  assert.ok(prompt&&options[answer]&&why.length>15&&!allPrompts.has(prompt));allPrompts.add(prompt);
+ }
+}
+state.set("ee_score","7");
+app=runApp();
+vm.runInContext('setLevel("A1");show("quiz");nextQuizQuestion()',app);
+assert.match(root.innerHTML,/A1 · SORU 1\/3/);
+assert.doesNotMatch(root.innerHTML,/amendment|engineer|Yesterday/);
+vm.runInContext('answer(1);answer(0);nextQuizQuestion();answer(1);nextQuizQuestion()',app);
+assert.match(root.innerHTML,/A1 · SORU 3\/3/);
+assert.equal(state.has("ee_quiz_history"),false);
+vm.runInContext('answer(0);nextQuizQuestion();nextQuizQuestion()',app);
+assert.match(root.innerHTML,/2\/3 doğru/);
+assert.deepEqual(JSON.parse(state.get("ee_quiz_history")),[{level:"A1",correct:2,total:3}]);
+app=runApp();
+vm.runInContext('show("progress")',app);
+assert.match(root.innerHTML,/Son sınav<\/span><strong>2\/3/);
+assert.match(root.innerHTML,/seviyesiz\): 7/);
+vm.runInContext('setLevel("C2");show("progress")',app);
+assert.match(root.innerHTML,/Son sınav<\/span><strong>—/);
+vm.runInContext('show("quiz")',app);
+assert.match(root.innerHTML,/C2 · SORU 1\/3/);
+assert.match(root.innerHTML,/amendment/);
+console.log("PASS: "+bank.length+" benzersiz sözlük maddesi; A1–C2 sınavlar, tek cevap, deneme ve seviyeye göre kalıcı ilerleme.");

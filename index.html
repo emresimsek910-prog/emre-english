@@ -52,7 +52,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 .hidden{display:none}
 @media(min-width:600px){nav{grid-template-columns:repeat(6,1fr)}}
 .book-story{line-height:1.7;max-width:65ch}.book-actions,.book-term{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.book-term dt{font-weight:700}.book-term dd{margin:0;color:var(--muted)}.book-reader summary{cursor:pointer;color:var(--blue);padding:8px 0}.book-reader select{max-width:100%;padding:9px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px}.book-reader button:disabled{opacity:.72;cursor:default}
-@media(max-width:600px){button,.book-reader select{min-height:44px}header{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}main{padding-left:max(17px,env(safe-area-inset-left));padding-right:max(17px,env(safe-area-inset-right))}footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}}
+@media(max-width:600px){input,select{font-size:16px}button,.book-reader select{min-height:44px}header{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}main{padding-left:max(17px,env(safe-area-inset-left));padding-right:max(17px,env(safe-area-inset-right))}footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -87,17 +87,17 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
-let level=localStorage.getItem("ee_level")||"A1";
+const storedLevel=localStorage.getItem("ee_level");
+let level=levels.includes(storedLevel)?storedLevel:"A1";
 function readArray(key){
  try { const value=JSON.parse(localStorage.getItem(key)||"[]"); return Array.isArray(value)?value:[]; }
  catch(error){ console.warn("Kayıt okunamadı:",key,error); return []; }
 }
 let completed=readArray("ee_completed");
 let saved=readArray("ee_words");
-let score=Number(localStorage.getItem("ee_score")||0);
-let currentQuestion=0;
-let quizAnswered=false;
-let quizCorrect=0;
+const legacyScore=Number(localStorage.getItem("ee_score"))||0;
+const quizHistory=readArray("ee_quiz_history").filter(x=>x&&levels.includes(x.level)&&Number.isInteger(x.correct)&&Number.isInteger(x.total)&&x.total>0&&x.correct>=0&&x.correct<=x.total);
+let quizRun=null;
 
 const courses={
 A1:[
@@ -162,20 +162,207 @@ C1:{title:"The Value of Perspective",text:"A meaningful discussion rarely depend
 C2:{title:"Beyond First Impressions",text:"A sophisticated interpretation acknowledges that apparent contradictions may reflect deeper complexities. Rather than settling for an immediate conclusion, careful thinkers examine assumptions and consider alternative explanations.",words:{"sophisticated":"gelişmiş","acknowledges":"kabul eder","contradictions":"çelişkiler","complexities":"karmaşıklıklar","assumptions":"varsayımlar","alternative":"alternatif","explanations":"açıklamalar"}}
 };
 
-const questions=[
-{q:"What does 'Good morning' mean?",a:["Günaydın","İyi geceler","Hoşça kal"],c:0},
-{q:"Choose the correct sentence.",a:["She are happy.","She is happy.","She am happy."],c:1},
-{q:"What is the past of 'go'?",a:["Goed","Gone","Went"],c:2},
-{q:"What does 'reliable' mean?",a:["Pahalı","Güvenilir","Hızlı"],c:1},
-{q:"Complete: If I had time, I ___ travel.",a:["will","would","am"],c:1},
-{q:"What does 'evidence' mean?",a:["Kanıt","Yolculuk","Gelenek"],c:0}
-];
+const questionsByLevel={
+ "A1": [
+  [
+   "Who are you? Choose the best answer.",
+   [
+    "I am Deniz.",
+    "It is water.",
+    "Good night."
+   ],
+   0,
+   "Kendini tanıtırken “I am” + ad kullanılır."
+  ],
+  [
+   "Choose the correct sentence.",
+   [
+    "She are happy.",
+    "She is happy.",
+    "She am happy."
+   ],
+   1,
+   "“She” ile “to be” fiilinin “is” biçimi kullanılır."
+  ],
+  [
+   "What time do you wake up?",
+   [
+    "At seven.",
+    "In the kitchen.",
+    "With my sister."
+   ],
+   0,
+   "“What time” saat sorar; saatten önce “at” kullanılır."
+  ]
+ ],
+ "A2": [
+  [
+   "Yesterday we ___ to the station.",
+   [
+    "go",
+    "went",
+    "gone"
+   ],
+   1,
+   "“Yesterday” geçmiş zamanı belirtir. “Go” fiilinin simple past biçimi “went”tir."
+  ],
+  [
+   "Which sentence talks about a plan for tomorrow?",
+   [
+    "I visited my aunt yesterday.",
+    "I visit my aunt on Fridays.",
+    "I am going to visit my aunt tomorrow."
+   ],
+   2,
+   "“Be going to” önceden yapılmış bir planı anlatabilir."
+  ],
+  [
+   "This train is ___ than the bus.",
+   [
+    "fastest",
+    "faster",
+    "more fast"
+   ],
+   1,
+   "“Fast” kısa bir sıfattır. Karşılaştırma biçimi “faster”dır."
+  ]
+ ],
+ "B1": [
+  [
+   "Choose the sentence about an experience without a stated time.",
+   [
+    "I have visited London.",
+    "I visited London yesterday.",
+    "I will visit London."
+   ],
+   0,
+   "Present perfect burada yaşanmış bir deneyimi anlatır; belirli bir geçmiş zaman verilmez."
+  ],
+  [
+   "In my opinion, we ___ discuss this together.",
+   [
+    "should",
+    "yesterday",
+    "already"
+   ],
+   0,
+   "“Should” tavsiye bildirir: “Bunu birlikte konuşmalıyız.”"
+  ],
+  [
+   "People can ___ with each other online.",
+   [
+    "avoid",
+    "communicate",
+    "prefer"
+   ],
+   1,
+   "“Communicate with” birisiyle iletişim kurmak demektir."
+  ]
+ ],
+ "B2": [
+  [
+   "We checked the report against two independent records. We needed a ___ source.",
+   [
+    "temporary",
+    "reliable",
+    "casual"
+   ],
+   1,
+   "“Reliable” güvenilir demektir; bağımsız kayıtlarla doğrulama burada ipucudur."
+  ],
+  [
+   "If I had more time, I ___ travel more often.",
+   [
+    "will",
+    "would",
+    "am"
+   ],
+   1,
+   "Gerçek olmayan bir şimdiki durum için “if + past simple”, sonuçta “would + fiil” kullanılır."
+  ],
+  [
+   "Which word best fits: The new policy may ___ several departments.",
+   [
+    "effect",
+    "affect",
+    "effort"
+   ],
+   1,
+   "Burada fiil gerekir. “Affect” etkilemek demektir."
+  ]
+ ],
+ "C1": [
+  [
+   "The study found a link, but it does not establish ___.",
+   [
+    "implementation",
+    "causation",
+    "availability"
+   ],
+   1,
+   "İki olay arasında bağlantı olması birinin diğerine neden olduğunu kanıtlamaz; “causation” nedenselliktir."
+  ],
+  [
+   "Which sentence expresses a cautious conclusion?",
+   [
+    "This proves the claim in every case.",
+    "The result makes the claim a universal fact.",
+    "The results suggest the claim may hold under these conditions."
+   ],
+   2,
+   "“Suggest”, “may” ve koşul sınırı, kanıttan daha güçlü bir iddia kurulmasını önler."
+  ],
+  [
+   "The proposal is feasible, ___ some limitations remain.",
+   [
+    "although",
+    "therefore",
+    "because of"
+   ],
+   0,
+   "“Although” bir karşıtlık kurar: Öneri uygulanabilir olsa da bazı sınırlamalar sürüyor."
+  ]
+ ],
+ "C2": [
+  [
+   "“The amendment is not without merit.” What is implied?",
+   [
+    "It has some merit, though the speaker is restrained.",
+    "It has no merit.",
+    "Its success is certain."
+   ],
+   0,
+   "Çift olumsuzluk temkinli bir olumlu değerlendirme yaratıyor; kesin destek bildirmiyor."
+  ],
+  [
+   "Which revision removes the ambiguity in “I saw the engineer with the telescope” if the speaker used the telescope?",
+   [
+    "I saw the engineer who had the telescope.",
+    "Using the telescope, I saw the engineer.",
+    "I saw the engineer when I found the telescope."
+   ],
+   1,
+   "“Using the telescope” doğrudan “I” öznesine bağlanır ve teleskobu kimin kullandığını açıklar."
+  ],
+  [
+   "Choose the most precise paraphrase: “Her criticism was directed less at the goal than at the means.”",
+   [
+    "She mainly criticized the method rather than the goal.",
+    "She rejected both the goal and the method equally.",
+    "She mainly criticized the goal rather than the method."
+   ],
+   0,
+   "“Less at X than at Y” eleştirinin ağırlığının Y üzerinde olduğunu belirtir."
+  ]
+ ]
+};
+
 
 function save(){
 localStorage.setItem("ee_level",level);
 localStorage.setItem("ee_completed",JSON.stringify(completed));
 localStorage.setItem("ee_words",JSON.stringify(saved));
-localStorage.setItem("ee_score",score);
+
 }
 function renderLevels(){
 document.getElementById("levels").innerHTML=levels.map(x=>`<button class="${x===level?'active':''}" onclick="setLevel('${x}')">${x}</button>`).join("");
@@ -197,7 +384,7 @@ if(page==="lessons"){
 c.innerHTML=`<div class="panel"><h2>${level} Dersleri</h2><p class="muted">Her dersi tamamladığında ilerlemen kaydedilir.</p>${courses[level].map((x,i)=>{let id=level+"-"+i;return `<div class="item"><div class="row"><strong>${i+1}. ${x[0]}</strong><span class="tag">${completed.includes(id)?"TAMAMLANDI":"DERS"}</span></div><div class="small">${x[1]}</div><button class="secondary" style="margin-top:10px" onclick="lesson('${level}',${i})">Dersi aç</button></div>`}).join("")}</div>`;
 }
 if(page==="words"){
-c.innerHTML=`<div class="panel"><h2>Kişisel kelime arşivim</h2><label>İngilizce kelime</label><input id="newWord" placeholder="Örn. beautiful"><label>Türkçe anlamı</label><input id="newMeaning" placeholder="Örn. güzel"><button class="primary" onclick="addWord()">Kelimeyi kaydet</button><div id="wordList"></div></div>`;
+c.innerHTML=`<div class="panel"><h2>Kişisel kelime arşivim</h2><label for="newWord">İngilizce kelime</label><input id="newWord" placeholder="Örn. beautiful"><label for="newMeaning">Türkçe anlamı</label><input id="newMeaning" placeholder="Örn. güzel"><button class="primary" onclick="addWord()">Kelimeyi kaydet</button><div id="wordList"></div></div>`;
 renderWords();
 }
 if(page==="books"){showBooks()}
@@ -214,10 +401,8 @@ c.innerHTML=`<div class="panel"><h2>${level} Dil bilgisi</h2>${grammar[level].ma
 if(page==="speaking"){
 c.innerHTML=`<div class="panel"><h2>Dinle ve tekrar et</h2><p class="muted">İngilizce ifadeye dokun. Telefonun destekliyorsa sesli okuyacaktır.</p>${["Hello, how are you?","My name is Emre.","I am learning English.","Could you speak more slowly, please?","I would like to improve my English."].map(t=>`<div class="item row"><span>${t}</span><button class="secondary" onclick="speak(${JSON.stringify(t).replace(/"/g,'&quot;')})">▶ Dinle</button></div>`).join("")}</div>`;
 }
-if(page==="quiz"){currentQuestion=0;quizCorrect=0;quizAnswered=false;quizQuestion()}
-if(page==="progress"){
-c.innerHTML=`<div class="panel"><h2>Öğrenme ilerlemem</h2><div class="item row"><span>Tamamlanan ders</span><strong>${completed.length}</strong></div><div class="item row"><span>Kaydedilen kelime</span><strong>${saved.length}</strong></div><div class="item row"><span>Doğru sınav cevabı</span><strong>${score}</strong></div><p class="muted">İlerlemen şu anda bu cihazın tarayıcısında saklanır.</p></div>`;
-}
+if(page==="quiz"){startQuiz()}
+if(page==="progress"){showProgress(c)}
 if(page==="about"){
 c.innerHTML=`<div class="panel"><h2>EMRE ENGLISH</h2><p>Bu uygulama kişisel İngilizce öğrenme yolculuğun için hazırlanıyor.</p><p class="muted">A1, A2, B1, B2, C1 ve C2 seviyeleri. Dersler, kelimeler, okuma, dil bilgisi, dinleme ve sınavlar.</p><p class="muted">Sürüm 2.0 · Kişisel kullanım</p></div>`;
 }
@@ -556,32 +741,53 @@ if(saved.some(item=>item.w.toLocaleLowerCase("en")===w.toLocaleLowerCase("en")))
 saved.push({w,m});save();renderWords();
 document.getElementById("newWord").value="";document.getElementById("newMeaning").value="";
 }
-function renderWords(){
-let el=document.getElementById("wordList");if(!el)return;
-el.innerHTML=saved.length?saved.map((x,i)=>`<div class="item row"><div><strong>${safe(x.w)}</strong><div class="small">${safe(x.m)}</div></div><button class="secondary" onclick="speak(${JSON.stringify(x.w).replace(/"/g,'&quot;')})">▶</button></div>`).join(""):"<p class='muted'>Henüz kelime eklemedin.</p>";
-}
+
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function translateWord(w,m){document.getElementById("translation").textContent=w+" = "+m}
 function speak(t){
 if(!("speechSynthesis" in window)){alert("Bu tarayıcı seslendirmeyi desteklemiyor.");return}
 speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u);
 }
-function quizQuestion(){
-let c=document.getElementById("content"),q=questions[currentQuestion];
-if(!q){c.innerHTML=`<div class="panel"><h2>Sınav tamamlandı!</h2><p>Bu denemede ${quizCorrect}/${questions.length} doğru cevap verdin.</p><button class="primary" onclick="show('progress')">İlerlememi gör</button></div>`;return}
-quizAnswered=false;
-c.innerHTML=`<div class="panel"><span class="tag">SORU ${currentQuestion+1}/${questions.length}</span><h2>${safe(q.q)}</h2>${q.a.map((a,i)=>`<button class="answer" onclick="answer(${i})">${safe(a)}</button>`).join("")}<p id="answerFeedback" class="muted" role="status" aria-live="polite"></p><button id="nextQuestion" class="primary hidden" onclick="currentQuestion++;quizQuestion()">Sonraki soru</button></div>`;
+
+function startQuiz(){
+ quizRun={level,questions:questionsByLevel[level],index:0,correct:0,finished:false,answered:false};
+ quizQuestion(false);
+}
+function quizQuestion(shouldFocus){
+ const c=document.getElementById("content"),run=quizRun,q=run.questions[run.index],total=run.questions.length;
+ if(!q){
+  if(!run.finished){
+   quizHistory.push({level:run.level,correct:run.correct,total});
+   localStorage.setItem("ee_quiz_history",JSON.stringify(quizHistory));
+   run.finished=true;
+  }
+  c.innerHTML=`<div class="panel"><h2 id="quizHeading" tabindex="-1">${run.level} sınavı tamamlandı!</h2><p>Bu denemede ${run.correct}/${total} doğru cevap verdin.</p><div class="book-actions"><button class="primary" onclick="show('progress')">İlerlememi gör</button><button class="secondary" onclick="show('quiz')">Tekrar dene</button></div></div>`;
+ }else{
+  run.answered=false;
+  c.innerHTML=`<div class="panel"><span class="tag">${run.level} · SORU ${run.index+1}/${total}</span><h2 id="quizHeading" lang="en" tabindex="-1">${safe(q[0])}</h2>${q[1].map((a,i)=>`<button class="answer" type="button" onclick="answer(${i})">${safe(a)}</button>`).join("")}<p id="answerFeedback" class="muted" role="status" aria-live="polite"></p><button id="nextQuestion" class="primary hidden" type="button" onclick="nextQuizQuestion()">${run.index+1===total?"Sonucu gör":"Sonraki soru"}</button></div>`;
+ }
+ if(shouldFocus)document.getElementById("quizHeading").focus();
 }
 function answer(i){
-if(quizAnswered)return;
-quizAnswered=true;
-let q=questions[currentQuestion];
-let buttons=document.querySelectorAll(".answer");
-buttons.forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add("correct");else if(n===i)b.classList.add("wrong")});
-if(i===q.c){score++;quizCorrect++;save()}
-const feedback=document.getElementById("answerFeedback");
-feedback.textContent=(i===q.c?"Doğru! ":"Yanlış. ")+ "Doğru cevap: "+q.a[q.c]+". "+(q.explanation||"Cevabı örnek cümledeki anlam ve dil bilgisiyle karşılaştır.");
-document.getElementById("nextQuestion").classList.remove("hidden");
+ const run=quizRun,q=run?.questions[run.index];
+ if(!q||run.answered||!Number.isInteger(i)||i<0||i>=q[1].length)return;
+ run.answered=true;
+ const correct=i===q[2];
+ document.getElementById("content").querySelectorAll(".answer").forEach((b,n)=>{b.disabled=true;if(n===q[2])b.classList.add("correct");else if(n===i)b.classList.add("wrong")});
+ if(correct)run.correct++;
+ document.getElementById("answerFeedback").textContent=(correct?"Doğru! ":"Yanlış. Doğru cevap: "+q[1][q[2]]+". ")+q[3];
+ document.getElementById("nextQuestion").classList.remove("hidden");
+}
+function nextQuizQuestion(){
+ if(!quizRun?.answered||quizRun.finished)return;
+ quizRun.index++;quizQuestion(true);
+}
+function showProgress(c){
+ const attempts=quizHistory.filter(x=>x.level===level);
+ const last=attempts[attempts.length-1];
+ const best=attempts.reduce((current,x)=>!current||x.correct/x.total>current.correct/current.total?x:current,null);
+ const count=courses[level].filter((_,i)=>completed.includes(level+"-"+i)).length;
+ c.innerHTML=`<div class="panel"><h2>${level} öğrenme ilerlemem</h2><div class="item row"><span>Tamamlanan ders</span><strong>${count}/${courses[level].length}</strong></div><div class="item row"><span>Kaydedilen kelime (tüm seviyeler)</span><strong>${saved.length}</strong></div><div class="item row"><span>Tamamlanan sınav</span><strong>${attempts.length}</strong></div><div class="item row"><span>Son sınav</span><strong>${last?last.correct+"/"+last.total:"—"}</strong></div><div class="item row"><span>En iyi sınav</span><strong>${best?best.correct+"/"+best.total:"—"}</strong></div>${legacyScore>0?`<p class="muted">Önceki sürümde biriken doğru cevaplar (seviyesiz): ${legacyScore}</p>`:""}<p class="muted">İlerlemen bu cihazın tarayıcısında saklanır.</p></div>`;
 }
 
 const books=[
@@ -805,14 +1011,133 @@ renderLevels();
 show("home");
  const dictionary={
 A1:[
-["hello","merhaba","helo"],["goodbye","hoşça kal","gudbay"],["please","lütfen","pliiz"],["thanks","teşekkürler","tenks"],["sorry","üzgünüm","sori"],
-["name","isim","neym"],["family","aile","femıli"],["mother","anne","madır"],["father","baba","fadır"],["friend","arkadaş","frend"],
-["house","ev","haus"],["room","oda","ruum"],["door","kapı","dor"],["window","pencere","vindov"],["table","masa","teybıl"],
-["water","su","votır"],["bread","ekmek","bred"],["milk","süt","milk"],["apple","elma","epıl"],["food","yemek","fuud"],
-["school","okul","skuul"],["book","kitap","buk"],["pen","kalem","pen"],["teacher","öğretmen","tiiçır"],["student","öğrenci","stuudınt"],
-["work","iş","vörk"],["day","gün","dey"],["night","gece","nayt"],["morning","sabah","morning"],["today","bugün","tudey"],
-["go","gitmek","gou"],["come","gelmek","kam"],["eat","yemek","iit"],["drink","içmek","drink"],["sleep","uyumak","sliip"],
-["big","büyük","big"],["small","küçük","smol"],["good","iyi","gud"],["bad","kötü","bed"],["happy","mutlu","hepi"]
+["I","ben","/aɪ/"],
+["you","sen; siz","/juː/"],
+["he","o (erkek)","/hiː/"],
+["she","o (kadın)","/ʃiː/"],
+["we","biz","/wiː/"],
+["they","onlar","/ðeɪ/"],
+["this","bu","/ðɪs/"],
+["that","şu; o","/ðæt/"],
+["here","burada","/hɪr/"],
+["there","orada","/ðer/"],
+["who","kim","/huː/"],
+["what","ne","/wʌt/"],
+["where","nerede; nereye","/wer/"],
+["when","ne zaman","/wen/"],
+["why","neden","/waɪ/"],
+["how","nasıl","/haʊ/"],
+["yes","evet","/jes/"],
+["no","hayır","/noʊ/"],
+["maybe","belki","/ˈmeɪbi/"],
+["okay","tamam; peki","/oʊˈkeɪ/"],
+["one","bir (1)","/wʌn/"],
+["two","iki (2)","/tuː/"],
+["three","üç (3)","/θriː/"],
+["four","dört (4)","/fɔːr/"],
+["five","beş (5)","/faɪv/"],
+["six","altı (6)","/sɪks/"],
+["seven","yedi (7)","/ˈsevən/"],
+["eight","sekiz (8)","/eɪt/"],
+["nine","dokuz (9)","/naɪn/"],
+["ten","on (10)","/ten/"],
+["eleven","on bir (11)","/ɪˈlevən/"],
+["twelve","on iki (12)","/twelv/"],
+["twenty","yirmi (20)","/ˈtwenti/"],
+["hundred","yüz (100)","/ˈhʌndrəd/"],
+["Monday","pazartesi","/ˈmʌndeɪ/"],
+["Tuesday","salı","/ˈtuːzdeɪ/"],
+["Wednesday","çarşamba","/ˈwenzdeɪ/"],
+["Thursday","perşembe","/ˈθɜːrzdeɪ/"],
+["Friday","cuma","/ˈfraɪdeɪ/"],
+["Saturday","cumartesi","/ˈsætərdeɪ/"],
+["Sunday","pazar","/ˈsʌndeɪ/"],
+["time","zaman; saat","/taɪm/"],
+["hour","saat (süre)","/aʊr/"],
+["minute","dakika","/ˈmɪnɪt/"],
+["week","hafta","/wiːk/"],
+["month","ay (zaman)","/mʌnθ/"],
+["year","yıl","/jɪr/"],
+["evening","akşam","/ˈiːvnɪŋ/"],
+["afternoon","öğleden sonra","/ˌæftərˈnuːn/"],
+["yesterday","dün","/ˈjestərdeɪ/"],
+["clock","saat (nesne)","/klɑːk/"],
+["early","erken","/ˈɜːrli/"],
+["late","geç","/leɪt/"],
+["now","şimdi","/naʊ/"],
+["home","ev; yuva","/hoʊm/"],
+["kitchen","mutfak","/ˈkɪtʃən/"],
+["bathroom","banyo; tuvalet","/ˈbæθruːm/"],
+["bedroom","yatak odası","/ˈbedruːm/"],
+["chair","sandalye","/tʃer/"],
+["floor","zemin; kat","/flɔːr/"],
+["wall","duvar","/wɔːl/"],
+["key","anahtar","/kiː/"],
+["phone","telefon","/foʊn/"],
+["bag","çanta","/bæɡ/"],
+["jacket","ceket","/ˈdʒækɪt/"],
+["shirt","gömlek","/ʃɜːrt/"],
+["shoes","ayakkabılar","/ʃuːz/"],
+["train","tren","/treɪn/"],
+["bus","otobüs","/bʌs/"],
+["car","araba","/kɑːr/"],
+["street","sokak","/striːt/"],
+["road","yol","/roʊd/"],
+["stop","durmak; durak","/stɑːp/"],
+["left","sol","/left/"],
+["right","sağ; doğru","/raɪt/"],
+["near","yakın","/nɪr/"],
+["far","uzak","/fɑːr/"],
+["under","altında","/ˈʌndər/"],
+["behind","arkasında","/bɪˈhaɪnd/"],
+["next to","yanında","/ˈnekst tə/"],
+["in front of","önünde","/ɪn ˈfrʌnt əv/"],
+["open","açmak; açık","/ˈoʊpən/"],
+["close","kapatmak","/kloʊz/"],
+["read","okumak","/riːd/"],
+["write","yazmak","/raɪt/"],
+["listen","dinlemek","/ˈlɪsən/"],
+["speak","konuşmak","/spiːk/"],
+["ask","sormak","/æsk/"],
+["answer","cevap; cevap vermek","/ˈænsər/"],
+["help","yardım; yardım etmek","/help/"],
+["understand","anlamak","/ˌʌndərˈstænd/"],
+["know","bilmek","/noʊ/"],
+["learn","öğrenmek","/lɜːrn/"],
+["look","bakmak","/lʊk/"],
+["find","bulmak","/faɪnd/"],
+["wait","beklemek","/weɪt/"],
+["walk","yürümek","/wɔːk/"],
+["sit","oturmak","/sɪt/"],
+["stand","ayakta durmak","/stænd/"],
+["take","almak; götürmek","/teɪk/"],
+["give","vermek","/ɡɪv/"],
+["put","koymak","/pʊt/"],
+["buy","satın almak","/baɪ/"],
+["pay","ödemek","/peɪ/"],
+["need","ihtiyaç duymak","/niːd/"],
+["want","istemek","/wɑːnt/"],
+["like","hoşlanmak; sevmek","/laɪk/"],
+["good morning","günaydın","/ɡʊd ˈmɔːrnɪŋ/"],
+["good evening","iyi akşamlar","/ɡʊd ˈiːvnɪŋ/"],
+["good night","iyi geceler","/ɡʊd naɪt/"],
+["thank you","teşekkür ederim","/ˈθæŋk juː/"],
+["excuse me","affedersiniz","/ɪkˈskjuːz miː/"],
+["how much","ne kadar (fiyat veya miktar)","/haʊ mʌtʃ/"],
+["how many","kaç tane","/haʊ ˈmeni/"],
+["I don't understand","anlamıyorum","/aɪ doʊnt ˌʌndərˈstænd/"],
+["say it again","tekrar söyle","/seɪ ɪt əˈɡen/"],
+["speak slowly","yavaş konuş","/spiːk ˈsloʊli/"],
+["my name is","benim adım…","/maɪ neɪm ɪz/"],
+["see you later","sonra görüşürüz","/siː juː ˈleɪtər/"],
+["hello","merhaba","/həˈloʊ/"],["goodbye","hoşça kal","/ˌɡʊdˈbaɪ/"],["please","lütfen","/pliːz/"],["thanks","teşekkürler","/θæŋks/"],["sorry","üzgünüm","/ˈsɑːri/"],
+["name","isim","/neɪm/"],["family","aile","/ˈfæməli/"],["mother","anne","/ˈmʌðər/"],["father","baba","/ˈfɑːðər/"],["friend","arkadaş","/frend/"],
+["house","ev","/haʊs/"],["room","oda","/ruːm/"],["door","kapı","/dɔːr/"],["window","pencere","/ˈwɪndoʊ/"],["table","masa","/ˈteɪbəl/"],
+["water","su","/ˈwɔːtər/"],["bread","ekmek","/bred/"],["milk","süt","/mɪlk/"],["apple","elma","/ˈæpəl/"],["food","yemek","/fuːd/"],
+["school","okul","/skuːl/"],["book","kitap","/bʊk/"],["pen","kalem","/pen/"],["teacher","öğretmen","/ˈtiːtʃər/"],["student","öğrenci","/ˈstuːdənt/"],
+["work","iş","/wɜːrk/"],["day","gün","/deɪ/"],["night","gece","/naɪt/"],["morning","sabah","/ˈmɔːrnɪŋ/"],["today","bugün","/təˈdeɪ/"],
+["go","gitmek","/ɡoʊ/"],["come","gelmek","/kʌm/"],["eat","yemek","/iːt/"],["drink","içmek","/drɪŋk/"],["sleep","uyumak","/sliːp/"],
+["big","büyük","/bɪɡ/"],["small","küçük","/smɔːl/"],["good","iyi","/ɡʊd/"],["bad","kötü","/bæd/"],["happy","mutlu","/ˈhæpi/"]
 ],
 A2:[
 ["arrive","varmak","ırayv"],["leave","ayrılmak","liiv"],["borrow","ödünç almak","barov"],["lend","ödünç vermek","lend"],["choose","seçmek","çuuz"],
@@ -868,38 +1193,57 @@ C2:[
 
 let dictionaryLevel="ALL";
 let dictionarySearch="";
-
+const dictionaryKey=value=>value.normalize("NFKC").replace(/[’‘]/g,"'").trim().replace(/\s+/g," ").toLocaleLowerCase("en");
+const catalogue=(()=>{
+ const unique=new Map();
+ for(const [level,rows] of Object.entries(dictionary)){
+  for(const [w,m,p] of rows){
+   const key=dictionaryKey(w),prior=unique.get(key);
+   if(!prior){unique.set(key,{level,w,m,p});continue}
+   if(p.startsWith("/")&&!prior.p.startsWith("/")) prior.p=p;
+  }
+ }
+ return [...unique.values()];
+})();
+const normalizeSearch=(s,locale)=>s.toLocaleLowerCase(locale).normalize("NFD").replace(/\p{Diacritic}/gu,"").replace(/ı/g,"i").trim();
+let visibleWordCount=60;
 function renderWords(){
- const el=document.getElementById("wordList");
- if(!el)return;
- const all=Object.entries(dictionary).flatMap(([lv,items])=>
-   items.map(x=>({level:lv,w:x[0],m:x[1],p:x[2]}))
- );
- const filtered=all.filter(x=>
-   (dictionaryLevel==="ALL"||x.level===dictionaryLevel)&&
-   (x.w.toLowerCase().includes(dictionarySearch.toLowerCase())||
-    x.m.toLowerCase().includes(dictionarySearch.toLowerCase()))
- );
- el.innerHTML=`
- <div class="item">
- <h3>Hazır sözlük · ${all.length} kelime</h3>
- <p class="muted">A1–C2 seviyeleri. Kelimeye dokunarak telaffuzunu dinleyebilirsin.</p>
- <input placeholder="Kelime veya anlam ara..." value="${safe(dictionarySearch)}" oninput="dictionarySearch=this.value;renderWords()">
- <div class="levels">
- <button onclick="dictionaryLevel='ALL';renderWords()">Tümü</button>
- ${levels.map(x=>`<button onclick="dictionaryLevel='${x}';renderWords()">${x}</button>`).join("")}
- </div>
- <p class="small">Gösterilen: ${filtered.length} / ${all.length}</p>
- </div>
- ${filtered.map(x=>`<div class="item row">
- <div><strong>${safe(x.w)}</strong><div class="small">${safe(x.m)} · ${safe(x.p)} · ${x.level}</div></div>
- <button class="secondary" onclick="speak('${safe(x.w)}')">▶</button>
- </div>`).join("")}
- <div class="item"><h3>Kişisel kelimelerin</h3>
- ${saved.map((x,i)=>`<div class="item row"><span><strong>${safe(x.w)}</strong> — ${safe(x.m)}</span><button class="secondary" onclick="removeWord(${i})" aria-label="Kelimeyi sil">Sil</button></div>`).join("")}
- </div>`;
+ const root=document.getElementById("wordList");
+ if(!root)return;
+ if(!root.querySelector("#dictionarySearch")){
+  root.innerHTML=`<section class="item"><h3>İngilizce–Türkçe sözlük · ${catalogue.length} madde</h3>
+   <p class="muted">Telaffuz simgesi cihazındaki İngilizce sesini kullanır. /…/ işaretleri IPA, diğer okunuşlar yaklaşık Türkçe gösterimdir.</p>
+   <label for="dictionarySearch">Sözlükte ara</label><input id="dictionarySearch" type="search" value="${safe(dictionarySearch)}" placeholder="İngilizce kelime veya Türkçe anlam" autocomplete="off" autocapitalize="none" spellcheck="false">
+   <div id="dictionaryFilters" class="levels" aria-label="Sözlük seviyesi">${["ALL",...levels].map(lv=>`<button type="button" data-filter="${lv}">${lv==="ALL"?"Tümü":lv}</button>`).join("")}</div>
+   <p id="dictionaryCount" class="small" role="status"></p><div id="dictionaryResults"></div>
+   <button id="dictionaryMore" type="button" class="secondary hidden">Daha fazla göster</button>
+   </section><section class="item"><h3>Kişisel kelimelerin</h3><div id="dictionarySaved"></div></section>`;
+  root.querySelector("#dictionarySearch").addEventListener("input",event=>{dictionarySearch=event.currentTarget.value;visibleWordCount=60;renderDictionaryResults(root)});
+  root.querySelector("#dictionaryFilters").addEventListener("click",event=>{
+   const choice=event.target.closest("[data-filter]");if(!choice)return;
+   dictionaryLevel=choice.dataset.filter;visibleWordCount=60;renderDictionaryResults(root);
+  });
+  root.querySelector("#dictionaryMore").addEventListener("click",()=>{visibleWordCount+=60;renderDictionaryResults(root)});
+  root.addEventListener("click",event=>{
+   const audio=event.target.closest("[data-say]");if(audio)speak(audio.dataset.say);
+   const remove=event.target.closest("[data-remove]");if(remove)removeWord(Number(remove.dataset.remove));
+  });
+ }
+ renderDictionaryResults(root);
+ root.querySelector("#dictionarySaved").innerHTML=saved.length?saved.map((x,i)=>`<div class="item row"><span><strong lang="en">${safe(x.w)}</strong> · ${safe(x.m)}</span><button type="button" class="secondary" data-say="${safe(x.w)}" aria-label="${safe(x.w)} seslendir">▶</button><button type="button" class="secondary" data-remove="${i}" aria-label="${safe(x.w)} kelimesini sil">Sil</button></div>`).join(""):"<p class='muted'>Henüz kelime eklemedin.</p>";
 }
-function removeWord(index){if(index<0||index>=saved.length)return;saved.splice(index,1);save();renderWords()}
+function renderDictionaryResults(root){
+ const en=normalizeSearch(dictionarySearch,"en"),tr=normalizeSearch(dictionarySearch,"tr");
+ const filtered=catalogue.filter(x=>(dictionaryLevel==="ALL"||x.level===dictionaryLevel)&&(normalizeSearch(x.w,"en").includes(en)||normalizeSearch(x.m,"tr").includes(tr)));
+ const displayed=filtered.slice(0,visibleWordCount);
+ root.querySelectorAll("[data-filter]").forEach(el=>{
+  const active=el.dataset.filter===dictionaryLevel;el.classList.toggle("active",active);el.setAttribute("aria-pressed",String(active));
+ });
+ root.querySelector("#dictionaryCount").textContent=`Gösterilen: ${displayed.length} / ${filtered.length} · Sözlük: ${catalogue.length}`;
+ root.querySelector("#dictionaryResults").innerHTML=displayed.map(x=>`<div class="item row"><div><strong lang="en">${safe(x.w)}</strong><div>${safe(x.m)}</div><div class="small">Telaffuz: ${safe(x.p)} · ${x.level}</div></div><button type="button" class="secondary" data-say="${safe(x.w)}" aria-label="${safe(x.w)} seslendir">▶</button></div>`).join("")||'<p class="muted">Bu aramaya uygun kelime yok.</p>';
+ root.querySelector("#dictionaryMore").classList.toggle("hidden",displayed.length>=filtered.length);
+}
+function removeWord(index){if(!Number.isInteger(index)||index<0||index>=saved.length)return;saved.splice(index,1);save();renderWords()}
 </script>
 <script>
 if("serviceWorker" in navigator && window.isSecureContext){

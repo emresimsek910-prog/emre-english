@@ -32,6 +32,13 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 - Kitaplık seçilen seviyeye göre filtrelenir. Bölüm seçimi, İngilizce seslendirme ve cihazda saklanan bölüm ilerlemesi vardır. Eski 6 bağımsız kısa metin Okuma menüsünde kalır.
 - İçerik, [Avrupa Konseyi CEFR tanımlayıcılarındaki](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search) kısa, tanıdık gündelik metinler hedefi gözetilerek yazıldı. Resmî bir seviye onayı değildir.
 
+## iPhone sözlük ve sınav düzeltmeleri
+- Arama sırasında sözlük alanı artık yeniden oluşturulmaz; klavye odağı korunur. Türkçe karakterli veya karaktersiz arama, seviye filtresi ve cihazın İngilizce sesini kullanan telaffuz düğmesi eklendi.
+- Yeni sözlük girdileri Türkçe karşılık ve IPA taşır. Eski yaklaşık okunuşlar IPA olarak etiketlenmez; kelime sayısı arayüzde gerçek, benzersiz veri üzerinden hesaplanır.
+- A1–C2 için üçer farklı, açıklamalı soru. Tamamlanan sınavlar seviyeye göre saklanır; yarım denemeler sayılmaz. Önceki seviyesiz toplam korunur ve ayrı gösterilir.
+
+- Tarayıcı doğrulaması: `python tests/mobile-smoke.py` (Playwright ve WebKit gerekir). Bu test iPhone 13 görünümünü, klavye odağını, sözlük, sınav, okuma ve çevrim dışı açılışı sınar. Cihaz sesi yerine ses komutunun doğru parametrelerini denetler.
+
 ## iPhone kurulumu (dağıtım sonrası)
 - Uygulamanın HTTPS adresini Safari’de aç. Paylaş → Ana Ekrana Ekle → Ekle. iOS gösterirse “Web Uygulaması Olarak Aç” seçili kalsın.
 - İlk açılışta internet gerekir. Uygulama dosyaları kaydedildikten sonra kitap ve dersler çevrim dışı açılabilir. Seslendirme, cihazdaki İngilizce sese bağlıdır.
