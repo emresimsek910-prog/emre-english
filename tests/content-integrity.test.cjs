@@ -10,6 +10,8 @@ assert.doesNotThrow(()=>new Function(script),"JavaScript sözdizimi hatası");
 assert.ok(html.includes("quizAnswered=true"),"Sınav çift yanıt engeli eksik");
 assert.ok(html.includes("quizCorrect++"),"Sınav denemesi sayacı eksik");
 assert.ok(html.includes("readAloud"),"Okuma seslendirme düğmesi eksik");
+assert.ok(html.includes("A1-0") && html.includes("renderDetailedLesson(id)"),"A1 ayrıntılı ders eksik");
+assert.ok(html.includes("bindDetailedLesson(id)"),"Ders etkileşimleri eksik");
 const levels = ["A1","A2","B1","B2","C1","C2"];
 assert.ok(html.includes("const courses={"),"Ders kataloğu eksik");
 assert.ok(html.includes("const readings={"),"Okuma kataloğu eksik");
