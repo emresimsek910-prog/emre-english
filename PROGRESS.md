@@ -1,0 +1,43 @@
+# EMRE ENGLISH — PROGRESS
+Son kaynak denetimi: 2026-12-03
+Durum: **DEVAM EDİYOR — TAMAMLANMADI**
+
+## Doğrulanmış içerik envanteri (main, 2026-12-03)
+| Seviye | Gerçek ders | Hedef ders | Gerçek özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A1 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
+| A2 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
+| B1 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
+| B2 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
+| C1 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
+| C2 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
+| **TOPLAM** | **30** | **600** | **0** | **120** | **0** | **12.000** | **6** |
+
+> Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Kaynakta 6 seviyede toplam 18 kısa gramer maddesi ve 6 genel sınav sorusu bulunmaktadır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## Mevcut teknik yetenekler
+- [x] Altı seviye seçimi
+- [x] Mevcut 30 kısa ders ve kelime listeleri
+- [x] Kısa okuma metinleri ve kelime anlamı
+- [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
+- [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
+- [x] Temel sınav görünümü
+- [ ] 600 ayrıntılı, pedagojik olarak incelenmiş ders
+- [ ] 120 özgün, tam uzunluklu kitap
+- [ ] 12.000 özgün kitap bölümü
+- [ ] Her seviyeye özgü kapsamlı gramer açıklamaları, ölçme-değerlendirme
+- [ ] Cihazlar arası senkronizasyon / kullanıcı hesabı
+- [ ] iPhone, iPad, masaüstünde gerçek cihaz testi
+- [ ] Kapsamlı otomatik uçtan uca test
+
+## Geliştirme ilkeleri
+1. Var olan içerikler silinmeden ve mevcut kayıt anahtarları korunarak ilerlenir.
+2. Gerçek sayılar sadece veriler denetlendikten sonra artırılır.
+3. Her yeni kitap özgün başlık, olay örgüsü ve gerçek metin bölümleriyle eklenir.
+4. Git işlemleri küçük, izlenebilir commit'ler halinde yapılır.
+5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
+
+## Devam noktası
+- `feature/content-integrity-and-foundations` dalında denetim/test altyapısına devam et.
+- Önce çalışma zamanı hatalarını, ilerleme sayacı/quiz mantığı gibi temelleri test et.
+- Sonraki iş: ayrı yapılandırılmış içerik modeli, somut A1 dersleri ve özgün kitap bölümleri.
