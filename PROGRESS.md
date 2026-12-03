@@ -39,6 +39,11 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 - Tarayıcı doğrulaması: `python tests/mobile-smoke.py` (Playwright ve WebKit gerekir). Bu test iPhone 13 görünümünü, klavye odağını, sözlük, sınav, okuma ve çevrim dışı açılışı sınar. Cihaz sesi yerine ses komutunun doğru parametrelerini denetler.
 
+## Sözlük büyütme ve hızlı kayıt
+- Sözlük 426’dan 903 benzersiz maddeye çıktı (703 IPA, 200 yaklaşık okunuş). A2 günlük hayat, yemek, alışveriş ve cihazlar; B1 eylem kalıpları ve bağlantı ifadeleri; B2–C2 seyahat, iş iletişimi, analiz ve ileri anlatım. Yeni 477 madde özgün Türkçe karşılık ve IPA taşır.
+- Arama artık tam eşleşmeleri öne çıkarır ve noktalama/aksan farklarını tolere eder. Sözlükten kişisel arşive tek dokunuşla kelime kaydedilebilir; var olan kayıt değişmez.
+- Bu uygulama kelime seçkisi bağımsız hazırlanmıştır; seviyeler öğretim düzeni içindir ve tek tek resmî CEFR onayı değildir.
+
 ## iPhone kurulumu (dağıtım sonrası)
 - Uygulamanın HTTPS adresini Safari’de aç. Paylaş → Ana Ekrana Ekle → Ekle. iOS gösterirse “Web Uygulaması Olarak Aç” seçili kalsın.
 - İlk açılışta internet gerekir. Uygulama dosyaları kaydedildikten sonra kitap ve dersler çevrim dışı açılabilir. Seslendirme, cihazdaki İngilizce sese bağlıdır.

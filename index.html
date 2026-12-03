@@ -53,6 +53,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 @media(min-width:600px){nav{grid-template-columns:repeat(6,1fr)}}
 .book-story{line-height:1.7;max-width:65ch}.book-actions,.book-term{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.book-term dt{font-weight:700}.book-term dd{margin:0;color:var(--muted)}.book-reader summary{cursor:pointer;color:var(--blue);padding:8px 0}.book-reader select{max-width:100%;padding:9px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px}.book-reader button:disabled{opacity:.72;cursor:default}
 @media(max-width:600px){input,select{font-size:16px}button,.book-reader select{min-height:44px}header{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}main{padding-left:max(17px,env(safe-area-inset-left));padding-right:max(17px,env(safe-area-inset-right))}footer{padding-bottom:max(18px,env(safe-area-inset-bottom))}}
+.dictionary-entry .book-actions{margin:0}.dictionary-entry [aria-disabled="true"]{opacity:.72;cursor:default}
 </style>
 </head>
 <body>
@@ -94,7 +95,7 @@ function readArray(key){
  catch(error){ console.warn("Kayıt okunamadı:",key,error); return []; }
 }
 let completed=readArray("ee_completed");
-let saved=readArray("ee_words");
+let saved=readArray("ee_words").filter(x=>x&&typeof x.w==="string"&&typeof x.m==="string"&&x.w.trim()&&x.m.trim());
 const legacyScore=Number(localStorage.getItem("ee_score"))||0;
 const quizHistory=readArray("ee_quiz_history").filter(x=>x&&levels.includes(x.level)&&Number.isInteger(x.correct)&&Number.isInteger(x.total)&&x.total>0&&x.correct>=0&&x.correct<=x.total);
 let quizRun=null;
@@ -737,7 +738,7 @@ bindDetailedLesson(id);
 function addWord(){
 let w=document.getElementById("newWord").value.trim(),m=document.getElementById("newMeaning").value.trim();
 if(!w||!m){alert("İki alanı da doldur.");return}
-if(saved.some(item=>item.w.toLocaleLowerCase("en")===w.toLocaleLowerCase("en"))){alert("Bu kelime zaten arşivinde.");return}
+if(saved.some(item=>dictionaryKey(item.w)===dictionaryKey(w))){alert("Bu kelime zaten arşivinde.");return}
 saved.push({w,m});save();renderWords();
 document.getElementById("newWord").value="";document.getElementById("newMeaning").value="";
 }
@@ -1140,6 +1141,106 @@ A1:[
 ["big","büyük","/bɪɡ/"],["small","küçük","/smɔːl/"],["good","iyi","/ɡʊd/"],["bad","kötü","/bæd/"],["happy","mutlu","/ˈhæpi/"]
 ],
 A2:[
+["clothes","giysiler","/kloʊðz/"],
+["coat","kaban; palto","/koʊt/"],
+["sweater","kazak","/ˈswetər/"],
+["trousers","pantolon (Brit.)","/ˈtraʊzərz/"],
+["jeans","kot pantolon","/dʒiːnz/"],
+["socks","çoraplar","/sɑːks/"],
+["belt","kemer","/belt/"],
+["size","beden; boyut","/saɪz/"],
+["tight","dar; sıkı","/taɪt/"],
+["loose","bol; gevşek","/luːs/"],
+["fitting room","deneme kabini","/ˈfɪtɪŋ ruːm/"],
+["price tag","fiyat etiketi","/ˈpraɪs tæɡ/"],
+["sale","satış; indirimli satış","/seɪl/"],
+["exchange","değiştirmek; değişim","/ɪksˈtʃeɪndʒ/"],
+["wallet","cüzdan","/ˈwɑːlət/"],
+["change the size","bedeni değiştirmek","/tʃeɪndʒ ðə saɪz/"],
+["too small","fazla küçük","/tuː smɔːl/"],
+["medium","orta boy; M beden","/ˈmiːdiəm/"],
+["delicious","çok lezzetli","/dɪˈlɪʃəs/"],
+["sweet","tatlı (tadı)","/swiːt/"],
+["salty","tuzlu","/ˈsɔːlti/"],
+["spicy","baharatlı; acılı","/ˈspaɪsi/"],
+["boil","kaynatmak; kaynamak","/bɔɪl/"],
+["fry","kızartmak","/fraɪ/"],
+["bake","fırında pişirmek","/beɪk/"],
+["grill","ızgarada pişirmek","/ɡrɪl/"],
+["recipe","yemek tarifi","/ˈresəpi/"],
+["slice","dilim; dilimlemek","/slaɪs/"],
+["serve","servis etmek","/sɜːrv/"],
+["vegetable","sebze","/ˈvedʒtəbəl/"],
+["chicken","tavuk; tavuk eti","/ˈtʃɪkən/"],
+["beef","sığır eti","/biːf/"],
+["rice","pirinç; pilav","/raɪs/"],
+["soup","çorba","/suːp/"],
+["meal","öğün; yemek","/miːl/"],
+["snack","atıştırmalık","/snæk/"],
+["hungry","aç","/ˈhʌŋɡri/"],
+["thirsty","susamış","/ˈθɜːrsti/"],
+["breakfast","kahvaltı","/ˈbrekfəst/"],
+["lunch","öğle yemeği","/lʌntʃ/"],
+["dinner","akşam yemeği","/ˈdɪnər/"],
+["a glass of water","bir bardak su","/ə ɡlæs əv ˈwɔːtər/"],
+["without sugar","şekersiz","/wɪˈðaʊt ˈʃʊɡər/"],
+["on the side","ayrı olarak (yemeğin yanında)","/ɑːn ðə saɪd/"],
+["share","paylaşmak","/ʃer/"],
+["cold","soğuk; nezle","/koʊld/"],
+["headache","baş ağrısı","/ˈhedeɪk/"],
+["sore throat","boğaz ağrısı","/sɔːr θroʊt/"],
+["cough","öksürük; öksürmek","/kɔːf/"],
+["fever","ateş (hastalık belirtisi)","/ˈfiːvər/"],
+["dizzy","başı dönen","/ˈdɪzi/"],
+["tired","yorgun","/ˈtaɪərd/"],
+["rest","dinlenmek; dinlenme","/rest/"],
+["pharmacy","eczane","/ˈfɑːrməsi/"],
+["dentist","diş hekimi","/ˈdentɪst/"],
+["nurse","hemşire","/nɜːrs/"],
+["dentist's appointment","diş hekimi randevusu","/ˈdentɪsts əˈpɔɪntmənt/"],
+["take a break","mola vermek","/teɪk ə breɪk/"],
+["feel better","daha iyi hissetmek","/fiːl ˈbetər/"],
+["get well soon","geçmiş olsun; çabuk iyileş","/ɡet wel suːn/"],
+["right now","şu anda; hemen","/raɪt naʊ/"],
+["this weekend","bu hafta sonu","/ðɪs ˈwiːkend/"],
+["last week","geçen hafta","/læst wiːk/"],
+["next month","gelecek ay","/nekst mʌnθ/"],
+["every other day","gün aşırı; iki günde bir","/ˈevri ˈʌðər deɪ/"],
+["ten minutes ago","on dakika önce","/ten ˈmɪnəts əˈɡoʊ/"],
+["be late for","…e geç kalmak","/bi leɪt fɔːr/"],
+["wait for","…i beklemek","/weɪt fɔːr/"],
+["get ready","hazırlanmak","/ɡet ˈredi/"],
+["wake up","uyanmak","/weɪk ˈʌp/"],
+["get dressed","giyinmek","/ɡet drest/"],
+["take a shower","duş almak","/teɪk ə ˈʃaʊər/"],
+["turn on","açmak (cihazı)","/tɜːrn ˈɑːn/"],
+["turn off","kapatmak (cihazı)","/tɜːrn ˈɔːf/"],
+["plug in","fişe takmak","/plʌɡ ˈɪn/"],
+["charger","şarj aleti","/ˈtʃɑːrdʒər/"],
+["battery","pil; batarya","/ˈbætəri/"],
+["screen","ekran","/skriːn/"],
+["keyboard","klavye","/ˈkiːbɔːrd/"],
+["touchscreen","dokunmatik ekran","/ˈtʌtʃskriːn/"],
+["sign in","oturum açmak","/saɪn ˈɪn/"],
+["sign out","oturumu kapatmak","/saɪn ˈaʊt/"],
+["password","parola; şifre","/ˈpæswɜːrd/"],
+["Wi-Fi","kablosuz ağ","/ˈwaɪfaɪ/"],
+["download","indirmek (dosya)","/ˌdaʊnˈloʊd/"],
+["upload","yüklemek (sunucuya)","/ˌʌpˈloʊd/"],
+["switch off","kapatmak (ışık veya cihaz)","/swɪtʃ ˈɔːf/"],
+["save a file","dosyayı kaydetmek","/seɪv ə faɪl/"],
+["make a copy","kopyasını çıkarmak","/meɪk ə ˈkɑːpi/"],
+["delete","silmek","/dɪˈliːt/"],
+["repair","onarmak; tamir","/rɪˈper/"],
+["broken","kırık; bozuk","/ˈbroʊkən/"],
+["fix","tamir etmek; düzeltmek","/fɪks/"],
+["I can't hear you.","Seni duyamıyorum.","/aɪ kænt hɪr juː/"],
+["It's not working.","Çalışmıyor.","/ɪts nɑːt ˈwɜːrkɪŋ/"],
+["Let me check.","Bir kontrol edeyim.","/let mi tʃek/"],
+["Could you help me?","Bana yardımcı olur musunuz?","/kəd ju help miː/"],
+["May I try it on?","Bunu üzerimde deneyebilir miyim?","/meɪ aɪ traɪ ɪt ɑːn/"],
+["Do you have a smaller size?","Daha küçük bedeni var mı?","/də ju hæv ə ˈsmɔːlər saɪz/"],
+["Could we have the bill, please?","Hesabı alabilir miyiz, lütfen?","/kəd wi hæv ðə bɪl pliːz/"],
 ["check in","giriş işlemlerini yapmak; otele kaydolmak","/tʃek ˈɪn/"],
 ["check out","çıkış işlemlerini yapmak (otelden)","/tʃek ˈaʊt/"],
 ["book a room","oda ayırtmak","/bʊk ə ruːm/"],
@@ -1217,6 +1318,144 @@ A2:[
 ["different","farklı","difrınt"],["possible","mümkün","posıbıl"],["important","önemli","importınt"],["enough","yeterli","inaf"],["although","-e rağmen","oldou"]
 ],
 B1:[
+["check whether","… olup olmadığını kontrol etmek","/tʃek ˈweðər/"],
+["figure out","çözmek; anlayıp bulmak","/ˈfɪɡjər aʊt/"],
+["work out","çözmek; işe yaramak; egzersiz yapmak","/wɜːrk aʊt/"],
+["sort out","düzene koymak; sorunu çözmek","/sɔːrt aʊt/"],
+["deal with","ele almak; başa çıkmak","/diːl wɪð/"],
+["look into","incelemek; araştırmak","/lʊk ˈɪntuː/"],
+["point out","belirtmek; dikkat çekmek","/pɔɪnt aʊt/"],
+["bring up","konuyu açmak; yetiştirmek","/brɪŋ ʌp/"],
+["come up with","aklına getirmek; fikir üretmek","/kʌm ʌp wɪð/"],
+["go over","gözden geçirmek","/ɡoʊ ˈoʊvər/"],
+["carry out","uygulamak; yerine getirmek","/ˈkæri aʊt/"],
+["follow up","takip etmek ve sonra geri dönmek","/ˈfɑːloʊ ʌp/"],
+["keep track of","…in takibini yapmak","/kiːp træk əv/"],
+["keep up with","…e yetişmek; ayak uydurmak","/kiːp ʌp wɪð/"],
+["catch up","aradaki farkı kapatmak; haberleşmek","/kætʃ ʌp/"],
+["fall behind","geride kalmak","/fɔːl bɪˈhaɪnd/"],
+["put off","ertelemek","/pʊt ɔːf/"],
+["turn down","reddetmek; sesini kısmak","/tɜːrn daʊn/"],
+["turn out","sonunda belli olmak; sonuçlanmak","/tɜːrn aʊt/"],
+["set up","kurmak; ayarlamak","/set ʌp/"],
+["show up","gelmek; ortaya çıkmak","/ʃoʊ ʌp/"],
+["give up","vazgeçmek; bırakmak","/ɡɪv ʌp/"],
+["give in","pes etmek; boyun eğmek","/ɡɪv ɪn/"],
+["hand in","teslim etmek (ödev, belge)","/hænd ɪn/"],
+["look up","sözlükten veya kaynaktan bakmak","/lʊk ʌp/"],
+["come across","rastlamak; tesadüfen bulmak","/kʌm əˈkrɔːs/"],
+["get through","tamamlamak; zor bir dönemi atlatmak","/ɡet θruː/"],
+["go through","incelemek; başından geçmek","/ɡoʊ θruː/"],
+["back up","yedeklemek; desteklemek","/bæk ʌp/"],
+["break down","arızalanmak; parçalara ayırmak","/breɪk daʊn/"],
+["run into","tesadüfen karşılaşmak; sorunla karşılaşmak","/rʌn ˈɪntuː/"],
+["take over","devralmak","/teɪk ˈoʊvər/"],
+["take part in","…e katılmak","/teɪk pɑːrt ɪn/"],
+["take notes","not almak","/teɪk noʊts/"],
+["make progress","ilerleme kaydetmek","/meɪk ˈprɑːɡres/"],
+["make an effort","çaba göstermek","/meɪk ən ˈefərt/"],
+["make a mistake","hata yapmak","/meɪk ə mɪˈsteɪk/"],
+["reach a goal","hedefe ulaşmak","/riːtʃ ə ɡoʊl/"],
+["set a goal","hedef koymak","/set ə ɡoʊl/"],
+["meet a deadline","son teslim tarihine yetişmek","/miːt ə ˈdedlaɪn/"],
+["make an appointment","randevu almak; ayarlamak","/meɪk ən əˈpɔɪntmənt/"],
+["make up your mind","kararını vermek","/meɪk ʌp jər maɪnd/"],
+["change your mind","fikrini değiştirmek","/tʃeɪndʒ jər maɪnd/"],
+["have in common","ortak noktası olmak","/hæv ɪn ˈkɑːmən/"],
+["get used to","alışmak","/ɡet ˈjuːst tə/"],
+["be used to","alışkın olmak","/bi ˈjuːst tə/"],
+["used to","eskiden … yapardı","/ˈjuːst tə/"],
+["be about to","…mek üzere olmak","/bi əˈbaʊt tə/"],
+["be likely to","…me olasılığı yüksek olmak","/bi ˈlaɪkli tə/"],
+["be worth it","buna değmek","/bi wɜːrθ ɪt/"],
+["have trouble with","… ile ilgili zorluk yaşamak","/hæv ˈtrʌbəl wɪð/"],
+["make sure","emin olmak; emin olmak için kontrol etmek","/meɪk ʃʊr/"],
+["as far as I know","bildiğim kadarıyla","/əz fɑːr əz aɪ noʊ/"],
+["in my opinion","bence; bana göre","/ɪn maɪ əˈpɪnjən/"],
+["from my point of view","benim bakış açımdan","/frəm maɪ pɔɪnt əv vjuː/"],
+["for example","örneğin","/fər ɪɡˈzæmpəl/"],
+["for instance","örneğin","/fər ˈɪnstəns/"],
+["in particular","özellikle","/ɪn pərˈtɪkjələr/"],
+["in general","genel olarak","/ɪn ˈdʒenərəl/"],
+["in other words","başka bir deyişle","/ɪn ˈʌðər wɜːrdz/"],
+["on the other hand","öte yandan","/ɑːn ði ˈʌðər hænd/"],
+["as a result","sonuç olarak","/əz ə rɪˈzʌlt/"],
+["in addition","ek olarak","/ɪn əˈdɪʃən/"],
+["at least","en azından","/æt liːst/"],
+["at most","en fazla; en çok","/æt moʊst/"],
+["at first","başta; ilk başta","/æt fɜːrst/"],
+["in the end","sonunda; nihayet","/ɪn ði end/"],
+["by the way","bu arada","/baɪ ðə weɪ/"],
+["so far","şu ana kadar","/soʊ fɑːr/"],
+["for now","şimdilik","/fər naʊ/"],
+["right away","hemen; derhal","/raɪt əˈweɪ/"],
+["little by little","azar azar; yavaş yavaş","/ˈlɪtəl baɪ ˈlɪtəl/"],
+["as usual","her zamanki gibi","/əz ˈjuːʒuəl/"],
+["even if","… olsa bile","/ˈiːvən ɪf/"],
+["even though","… olsa da; … olmasına rağmen","/ˈiːvən ðoʊ/"],
+["instead of","… yerine","/ɪnˈsted əv/"],
+["because of","… yüzünden; … nedeniyle","/bɪˈkɔːz əv/"],
+["due to","… nedeniyle","/duː tə/"],
+["as long as","…dığı sürece; koşuluyla","/əz lɔːŋ əz/"],
+["in case","… ihtimaline karşı","/ɪn keɪs/"],
+["unless","…medikçe; … olmadığı sürece","/ənˈles/"],
+["despite","…e rağmen","/dɪˈspaɪt/"],
+["according to","…e göre; …in bildirdiğine göre","/əˈkɔːrdɪŋ tə/"],
+["actually","aslında; gerçekte","/ˈæktʃuəli/"],
+["eventually","en sonunda; nihayet","/ɪˈventʃuəli/"],
+["immediately","hemen","/ɪˈmiːdiətli/"],
+["gradually","yavaş yavaş; aşamalı olarak","/ˈɡrædʒuəli/"],
+["especially","özellikle","/ɪˈspeʃəli/"],
+["instead","onun yerine","/ɪnˈsted/"],
+["perhaps","belki","/pərˈhæps/"],
+["unfortunately","ne yazık ki","/ʌnˈfɔːrtʃənətli/"],
+["fortunately","neyse ki","/ˈfɔːrtʃənətli/"],
+["regularly","düzenli olarak","/ˈreɡjələrli/"],
+["frequently","sık sık","/ˈfriːkwəntli/"],
+["hardly ever","neredeyse hiç","/ˈhɑːrdli ˈevər/"],
+["accurately","doğru biçimde","/ˈækjərətli/"],
+["at the moment","şu anda","/æt ðə ˈmoʊmənt/"],
+["on purpose","bilerek; kasten","/ɑːn ˈpɜːrpəs/"],
+["by accident","kazara; yanlışlıkla","/baɪ ˈæksədənt/"],
+["take responsibility","sorumluluk almak","/teɪk rɪˌspɑːnsəˈbɪləti/"],
+["agree on","bir konu üzerinde anlaşmak","/əˈɡriː ɑːn/"],
+["agree with","…e katılmak; aynı fikirde olmak","/əˈɡriː wɪð/"],
+["disagree","aynı fikirde olmamak","/ˌdɪsəˈɡriː/"],
+["discuss","tartışmak; görüşmek","/dɪˈskʌs/"],
+["recommend","tavsiye etmek","/ˌrekəˈmend/"],
+["request","rica etmek; istekte bulunmak; talep","/rɪˈkwest/"],
+["respond","yanıt vermek; tepki vermek","/rɪˈspɑːnd/"],
+["confirm","doğrulamak; onaylamak","/kənˈfɜːrm/"],
+["complain","şikâyet etmek","/kəmˈpleɪn/"],
+["apologize","özür dilemek","/əˈpɑːlədʒaɪz/"],
+["refuse","reddetmek","/rɪˈfjuːz/"],
+["accept","kabul etmek","/əkˈsept/"],
+["offer","teklif etmek; teklif","/ˈɔːfər/"],
+["mention","bahsetmek; değinmek","/ˈmenʃən/"],
+["notice","fark etmek; bildirim","/ˈnoʊtɪs/"],
+["realize","farkına varmak; gerçekleştirmek","/ˈriːəlaɪz/"],
+["recognize","tanımak; fark etmek","/ˈrekəɡnaɪz/"],
+["identify","tanımlamak; kimliğini belirlemek","/aɪˈdentəfaɪ/"],
+["imagine","hayal etmek","/ɪˈmædʒɪn/"],
+["assure","güvence vermek","/əˈʃʊr/"],
+["insist","ısrar etmek","/ɪnˈsɪst/"],
+["admit","itiraf etmek; kabul etmek","/ədˈmɪt/"],
+["deny","inkâr etmek; reddetmek","/dɪˈnaɪ/"],
+["remind","hatırlatmak","/rɪˈmaɪnd/"],
+["persuade","ikna etmek","/pərˈsweɪd/"],
+["warn","uyarmak","/wɔːrn/"],
+["share an opinion","görüşünü paylaşmak","/ʃer ən əˈpɪnjən/"],
+["explain the difference","farkı açıklamak","/ɪkˈspleɪn ðə ˈdɪfrəns/"],
+["make a suggestion","bir öneride bulunmak","/meɪk ə səˈdʒestʃən/"],
+["reach an agreement","anlaşmaya varmak","/riːtʃ ən əˈɡriːmənt/"],
+["I see your point.","Ne demek istediğini anlıyorum.","/aɪ siː jər pɔɪnt/"],
+["I'm not sure I agree.","Katıldığımdan emin değilim.","/aɪm nɑːt ʃʊr aɪ əˈɡriː/"],
+["Could you be more specific?","Daha açık konuşabilir misiniz?","/kəd ju bi mɔːr spəˈsɪfɪk/"],
+["Let me think about it.","Üzerinde düşüneyim.","/let mi θɪŋk əˈbaʊt ɪt/"],
+["What do you think?","Sen ne düşünüyorsun?","/wʌt də ju θɪŋk/"],
+["That makes sense.","Bu mantıklı.","/ðæt meɪks sens/"],
+["I didn't mean that.","Onu kastetmedim.","/aɪ ˈdɪdənt miːn ðæt/"],
+["I appreciate your help.","Yardımınız için teşekkür ederim.","/aɪ əˈpriːʃieɪt jər help/"],
 ["achieve","başarmak","ıçiiv"],["advice","tavsiye","ıdveys"],["afford","maddi gücü yetmek","ıford"],["avoid","kaçınmak","ıvoyd"],["behave","davranmak","biheyv"],
 ["believe","inanmak","biliiv"],["challenge","zorluk","çelınc"],["compare","karşılaştırmak","kompeır"],["consider","değerlendirmek","kınsidır"],["contain","içermek","kınteyn"],
 ["create","oluşturmak","kri eyt"],["depend","bağlı olmak","dipend"],["describe","tanımlamak","diskrayb"],["develop","geliştirmek","divelıp"],["encourage","cesaretlendirmek","inkarıc"],
@@ -1227,6 +1466,90 @@ B1:[
 ["wonder","merak etmek","vandır"],["argue","tartışmak","argyu"],["available","mevcut","ıveylıbıl"],["decision","karar","disijın"],["responsible","sorumlu","risponsıbıl"]
 ],
 B2:[
+["adequate","yeterli","/ˈædɪkwət/"],
+["adjust","ayarlamak; uyarlamak","/əˈdʒʌst/"],
+["alternative","seçenek; alternatif","/ɔlˈtɝnətɪv/"],
+["ambitious","hırslı; iddialı","/æmˈbɪʃəs/"],
+["assumption","varsayım","/əˈsʌmpʃən/"],
+["attain","ulaşmak; elde etmek","/əˈteɪn/"],
+["attendee","katılımcı; etkinliğe gelen kişi","/əˌtɛnˈdi/"],
+["authorization","yetkilendirme; resmi izin","/ˌɔθɚəˈzeɪʃən/"],
+["bias","önyargı; taraflılık","/ˈbaɪəs/"],
+["billing address","fatura adresi","/ˈbɪlɪŋ əˈdrɛs/"],
+["booking reference","rezervasyon numarası veya kodu","/ˈbʊkɪŋ ˈrɛfərəns/"],
+["breakdown","arıza; ayrıntılı döküm","/ˈbreɪkˌdaʊn/"],
+["brochure","broşür","/broʊˈʃʊr/"],
+["capacity","kapasite; yeti","/kəˈpæsəti/"],
+["carpool","aynı araçla gidip gelmek","/ˈkɑrˌpul/"],
+["carry-on","kabin bagajı","/ˈkæriˌɑn/"],
+["cautious","temkinli","/ˈkɔʃəs/"],
+["circulate","dolaşmak; dolaşıma sokmak","/ˈsɝkjəˌleɪt/"],
+["clarification","açıklama; netleştirme","/ˌklærəfəˈkeɪʃən/"],
+["clarify","açıklığa kavuşturmak","/ˈklærəˌfaɪ/"],
+["commitment","taahhüt; bağlılık","/kəˈmɪtmənt/"],
+["commute","ev ile iş arasında düzenli gidip gelmek","/kəˈmjut/"],
+["compatible","uyumlu","/kəmˈpætəbəl/"],
+["compensate","telafi etmek; tazmin etmek","/ˈkɑmpənˌseɪt/"],
+["compromise","uzlaşma; ödün","/ˈkɑmprəˌmaɪz/"],
+["concrete","somut; belirli (sıfat)","/ˈkɑnkrit/"],
+["conduct","yürütmek; yönetmek (fiil)","/kənˈdʌkt/"],
+["connecting flight","aktarmalı seyahatin sonraki uçuşu","/kəˈnɛktɪŋ flaɪt/"],
+["consensus","görüş birliği; uzlaşı","/kənˈsɛnsəs/"],
+["constraint","kısıt; sınırlama","/kənˈstreɪnt/"],
+["consult","danışmak; görüş almak","/kənˈsʌlt/"],
+["convincing","ikna edici","/kənˈvɪnsɪŋ/"],
+["coordinate","eşgüdüm sağlamak (fiil)","/koʊˈɔrdəˌneɪt/"],
+["cope with","başa çıkmak","/ˈkoʊp wɪð/"],
+["criteria","ölçütler (çoğul)","/kraɪˈtɪriə/"],
+["cross-check","başka bir kaynakla karşılaştırarak doğrulamak","/ˈkrɔsˌtʃɛk/"],
+["deduct","çıkarmak; kesinti yapmak","/dɪˈdʌkt/"],
+["delegate","yetki veya görev devretmek (fiil)","/ˈdɛləˌɡeɪt/"],
+["dependable","güvenilir","/dɪˈpɛndəbəl/"],
+["detour","alternatif güzergâh; dolambaçlı yol","/ˈdiˌtʊr/"],
+["disruption","aksama; düzenin bozulması","/dɪsˈrʌpʃən/"],
+["downtime","sistemin çalışmadığı süre; dinlenme süresi","/ˈdaʊnˌtaɪm/"],
+["eligible","uygun; gerekli koşulları sağlayan","/ˈɛlɪdʒəbəl/"],
+["emerge","ortaya çıkmak; belirmek","/ɪˈmɝdʒ/"],
+["enforce","uygulanmasını sağlamak","/ɪnˈfɔrs/"],
+["exceed","aşmak; üstüne çıkmak","/ɪkˈsid/"],
+["feedback","geri bildirim","/ˈfidˌbæk/"],
+["filter out","ayıklamak; filtreleyip dışarıda bırakmak","/ˈfɪltɚ aʊt/"],
+["forecast","öngörü; tahmin","/ˈfɔrˌkæst/"],
+["fulfill","yerine getirmek; karşılamak","/fʊlˈfɪl/"],
+["hassle","zahmet; uğraştırıcı sorun","/ˈhæsəl/"],
+["impose","dayatmak; yükümlülük getirmek","/ɪmˈpoʊz/"],
+["incentive","teşvik; özendirici etken","/ɪnˈsɛntɪv/"],
+["incorporate","dahil etmek; bütünleştirmek","/ɪnˈkɔrpəˌreɪt/"],
+["initial","ilk; başlangıçtaki","/ɪˈnɪʃəl/"],
+["interim","geçici; ara döneme ait","/ˈɪntərɪm/"],
+["itemized bill","kalem kalem yazılmış hesap veya fatura","/ˈaɪtəˌmaɪzd bɪl/"],
+["layover","aktarma sırasında bekleme süresi","/ˈleɪˌoʊvɚ/"],
+["likelihood","olasılık","/ˈlaɪkliˌhʊd/"],
+["mandatory","zorunlu","/ˈmændəˌtɔri/"],
+["negotiate","müzakere etmek; pazarlık etmek","/nɪˈɡoʊʃiˌeɪt/"],
+["noteworthy","dikkate değer","/ˈnoʊtˌwɝði/"],
+["notice period","önceden bildirim süresi","/ˈnoʊtɪs ˌpɪriəd/"],
+["obstacle","engel","/ˈɑbstəkəl/"],
+["outage","hizmet veya elektrik kesintisi","/ˈaʊtɪdʒ/"],
+["overlook","gözden kaçırmak; görmezden gelmek","/ˌoʊvɚˈlʊk/"],
+["persistent","ısrarcı; süreğen","/pɚˈsɪstənt/"],
+["plausible","makul; akla yatkın","/ˈplɔzəbəl/"],
+["prioritize","öncelik sırasına koymak","/praɪˈɔrəˌtaɪz/"],
+["proceed","devam etmek; ilerlemek","/proʊˈsid/"],
+["proof of purchase","satın alma belgesi","/ˌpruf əv ˈpɝtʃəs/"],
+["reassure","güven vermek; içini rahatlatmak","/ˌriəˈʃʊr/"],
+["reimburse","masrafını geri ödemek","/ˌriɪmˈbɝs/"],
+["resilient","dayanıklı; çabuk toparlanan","/rɪˈzɪljənt/"],
+["revise","gözden geçirmek; düzeltmek","/rɪˈvaɪz/"],
+["seating arrangement","oturma düzeni","/ˈsitɪŋ əˈreɪndʒmənt/"],
+["shortage","kıtlık; yetersizlik","/ˈʃɔrtɪdʒ/"],
+["standby","hazır bekleme; yedek durum","/ˈstændˌbaɪ/"],
+["tentative","kesinleşmemiş; geçici","/ˈtɛntətɪv/"],
+["thorough","etraflı; titiz","/ˈθɝoʊ/"],
+["transferable","devredilebilir; başka yere aktarılabilir","/trænsˈfɝəbəl/"],
+["verify","doğrulamak","/ˈvɛrəˌfaɪ/"],
+["waive","bir haktan vazgeçmek; bir ücretin alınmamasını sağlamak","/weɪv/"],
+["workaround","sorunu doğrudan çözmeden ilerlemeyi sağlayan geçici yöntem","/ˈwɝkəˌraʊnd/"],
 ["accurate","doğru, kesin","ekyırıt"],["adapt","uyum sağlamak","ıdept"],["approach","yaklaşım","ıproç"],["appropriate","uygun","ıproupriyet"],["assess","değerlendirmek","ıses"],
 ["assume","varsaymak","ısuum"],["benefit","fayda","benefit"],["circumstance","koşul","sörkımstıns"],["complex","karmaşık","kompleks"],["consequence","sonuç","konsıkuıns"],
 ["consistent","tutarlı","kınsistınt"],["contribute","katkıda bulunmak","kıntribyuut"],["controversial","tartışmalı","kontroversiyıl"],["crucial","çok önemli","kruuşıl"],["decline","azalmak, reddetmek","diklayn"],
@@ -1237,6 +1560,80 @@ B2:[
 ["strategy","strateji","streteci"],["structure","yapı","strakçır"],["tend","eğiliminde olmak","tend"],["trend","eğilim","trend"],["valid","geçerli","velid"]
 ],
 C1:[
+["abrupt","ani; keskin (değişim veya tavır)","/əˈbrʌpt/"],
+["accountability","hesap verebilirlik","/əˌkaʊntəˈbɪləti/"],
+["accumulate","birikmek; biriktirmek","/əˈkjumjəˌleɪt/"],
+["adjacent","bitişik; hemen yanında","/əˈdʒeɪsənt/"],
+["adverse","olumsuz; zararlı","/ædˈvɝs/"],
+["aftermath","olumsuz bir olayın ardından kalan sonuçlar","/ˈæftɚˌmæθ/"],
+["aggravate","kötüleştirmek; ağırlaştırmak","/ˈæɡrəˌveɪt/"],
+["albeit","… olsa da; gerçi","/ɔlˈbiɪt/"],
+["align","hizalamak; uyumlu hale getirmek","/əˈlaɪn/"],
+["amend","düzeltip değiştirmek (metin veya yasa)","/əˈmɛnd/"],
+["analogy","benzetme; benzerliğe dayalı karşılaştırma","/əˈnælədʒi/"],
+["appraisal","değerlendirme; değer biçme","/əˈpreɪzəl/"],
+["arbitrary","keyfî; belirli bir ölçüte dayanmayan","/ˈɑrbəˌtrɛri/"],
+["attribute to","bir nedene bağlamak; bir kişiye atfetmek","/əˈtrɪbjut tu/"],
+["audit","denetim; kayıtların sistemli incelenmesi","/ˈɔdɪt/"],
+["backlog","birikmiş işler; iş yığılması","/ˈbækˌlɔɡ/"],
+["bolster","güçlendirmek; desteklemek","/ˈboʊlstɚ/"],
+["brevity","kısalık; özlülük","/ˈbrɛvəti/"],
+["bypass","etrafından dolaşmak; devre dışı bırakmak","/ˈbaɪˌpæs/"],
+["cease","sona ermek; durdurmak","/sis/"],
+["chronological","zaman sırasına göre olan","/ˌkrɑnəˈlɑdʒɪkəl/"],
+["coexist","bir arada var olmak","/ˌkoʊɪɡˈzɪst/"],
+["complement","tamamlamak; iyi eşleşerek bütünlemek","/ˈkɑmpləˌmɛnt/"],
+["comprise","içermek; ...den oluşmak","/kəmˈpraɪz/"],
+["concise","kısa ve öz","/kənˈsaɪs/"],
+["concurrent","eşzamanlı","/kənˈkɝənt/"],
+["confer","görüşmek; unvan veya yetki vermek","/kənˈfɝ/"],
+["consolidate","birleştirmek; sağlamlaştırmak","/kənˈsɑləˌdeɪt/"],
+["contend","öne sürmek; mücadele etmek","/kənˈtɛnd/"],
+["contention","anlaşmazlık; tartışmada ileri sürülen görüş","/kənˈtɛnʃən/"],
+["convergence","yakınsama; aynı noktaya yaklaşma","/kənˈvɝdʒəns/"],
+["corroborate","başka kanıtlarla desteklemek","/kəˈrɑbəˌreɪt/"],
+["credibility","inandırıcılık; güvenilirlik","/ˌkrɛdəˈbɪləti/"],
+["cumulative","birikimli; birikerek artan","/ˈkjumjəˌleɪtɪv/"],
+["deem","varsaymak; … olarak kabul etmek","/dim/"],
+["defer","ertelemek; kararı bir başkasına bırakmak","/dɪˈfɝ/"],
+["definitive","kesin; son sözü söyleyen","/dɪˈfɪnətɪv/"],
+["detrimental","zarar verici","/ˌdɛtrəˈmɛntəl/"],
+["discern","ayırt etmek; farkına varmak","/dɪˈsɝn/"],
+["discretion","takdir yetkisi; ölçülülük","/dɪˈskrɛʃən/"],
+["distort","çarpıtmak; biçimini bozmak","/dɪˈstɔrt/"],
+["diverge","birbirinden ayrılmak; farklı yönlere gitmek","/daɪˈvɝdʒ/"],
+["elicit","tepki veya bilgi ortaya çıkarmak","/ɪˈlɪsɪt/"],
+["endorse","desteklediğini açıklamak; onaylamak","/ɪnˈdɔrs/"],
+["envisage","gözünde canlandırmak; tasarlamak","/ɪnˈvɪzɪdʒ/"],
+["equitable","hakkaniyetli; adil","/ˈɛkwətəbəl/"],
+["escalate","tırmanmak; sorunu üst mercie taşımak","/ˈɛskəˌleɪt/"],
+["excerpt","alıntı; seçilmiş kısa bölüm (isim)","/ˈɛkˌsɝpt/"],
+["explicit","açıkça belirtilmiş","/ɪkˈsplɪsɪt/"],
+["extrapolate","eldeki verilerden sınırların ötesine tahmin yürütmek","/ɪkˈstræpəˌleɪt/"],
+["facilitate","kolaylaştırmak; olanak sağlamak","/fəˈsɪləˌteɪt/"],
+["formulate","sistemli biçimde oluşturmak; ifade etmek","/ˈfɔrmjəˌleɪt/"],
+["foster","gelişmesini teşvik etmek; beslemek","/ˈfɔstɚ/"],
+["framework","çerçeve; düzenleyici yapı","/ˈfreɪmˌwɝk/"],
+["hindrance","engel; işin önünü kesen etken","/ˈhɪndrəns/"],
+["impartial","tarafsız","/ɪmˈpɑrʃəl/"],
+["inadvertent","kasıtsız; farkında olmadan yapılan","/ˌɪnədˈvɝtənt/"],
+["integrity","dürüstlük; bütünlük","/ɪnˈtɛɡrəti/"],
+["invalidate","geçersiz kılmak","/ɪnˈvæləˌdeɪt/"],
+["legitimate","meşru; geçerli","/ləˈdʒɪtəmət/"],
+["mainstream","ana akım; yaygın kabul gören","/ˈmeɪnˌstrim/"],
+["mitigate","etkisini azaltmak; hafifletmek","/ˈmɪtəˌɡeɪt/"],
+["narrow down","seçenekleri daraltmak","/ˌnæroʊ ˈdaʊn/"],
+["nuance","ince fark; anlam ayrıntısı","/ˈnuɑns/"],
+["offset","dengelemek; karşılamak (fiil)","/ˈɔfˌsɛt/"],
+["overhaul","kapsamlı biçimde elden geçirmek","/ˌoʊvɚˈhɔl/"],
+["precedent","emsal; örnek oluşturan önceki olay","/ˈprɛsədənt/"],
+["prerequisite","ön koşul","/priˈrɛkwəzət/"],
+["prevail","galip gelmek; yaygın olarak sürmek","/prɪˈveɪl/"],
+["redundant","gereksiz; yinelemeli","/rɪˈdʌndənt/"],
+["salient","en çok göze çarpan; belirgin","/ˈseɪliənt/"],
+["substantiate","kanıtla desteklemek; doğruluğunu göstermek","/səbˈstænʃiˌeɪt/"],
+["sustain","sürdürmek; ayakta tutmak","/səˈsteɪn/"],
+["viable","uygulanabilir; yaşayabilir","/ˈvaɪəbəl/"],
 ["abandon","terk etmek","ıbendın"],["abstract","soyut","ebstrekt"],["acknowledge","kabul etmek","ıknolic"],["advocate","savunmak","edvıkeyt"],["allocate","tahsis etmek","elıkeyt"],
 ["ambiguous","belirsiz","embigyuıs"],["anticipate","öngörmek","entisipeyt"],["articulate","açıkça ifade etmek","artikyu ley t"],["coherent","tutarlı","kouhirınt"],["compelling","ikna edici","kımpeling"],
 ["comprehensive","kapsamlı","komprihensiv"],["contemporary","çağdaş","kıntempıreri"],["contradict","çelişmek","kontrıdikt"],["convey","iletmek","kınvey"],["diminish","azalmak","dimin iş"],
@@ -1247,6 +1644,87 @@ C1:[
 ["sufficient","yeterli","sıfişınt"],["underlying","temelinde yatan","andırlaying"],["undertake","üstlenmek","andırteyk"],["validity","geçerlilik","vılidıti"],["whereas","oysa, halbuki","verez"]
 ],
 C2:[
+["abate","şiddeti azalmak; hafiflemek","/əˈbeɪt/"],
+["abdicate","tahttan çekilmek; sorumluluktan el çekmek","/ˈæbdəˌkeɪt/"],
+["abhor","nefret etmek; tiksinmek","/əbˈhɔr/"],
+["abject","çok kötü; son derece sefil","/ˈæbdʒɛkt/"],
+["abrasive","aşındırıcı; kırıcı ve sert (tavır)","/əˈbreɪsɪv/"],
+["abstain","kaçınmak; oylamada çekimser kalmak","/əbˈsteɪn/"],
+["accede","bir talebi kabul etmek; bir makama geçmek","/əkˈsid/"],
+["accolade","övgü; onur ödülü","/ˈækəˌleɪd/"],
+["accretion","katman katman birikerek büyüme","/əˈkriʃən/"],
+["acrimonious","sert ve kırıcı (tartışma)","/ˌækrəˈmoʊniəs/"],
+["admonish","uyarmak; hafifçe azarlamak","/ædˈmɑnɪʃ/"],
+["adroit","becerikli; hünerli","/əˈdrɔɪt/"],
+["affable","cana yakın; sohbeti kolay","/ˈæfəbəl/"],
+["allay","korku veya kaygıyı yatıştırmak","/əˈleɪ/"],
+["aloof","mesafeli; soğuk","/əˈluf/"],
+["analogous","benzer; kıyaslanabilir","/əˈnæləɡəs/"],
+["anathema","şiddetle reddedilen veya nefret edilen şey","/əˈnæθəmə/"],
+["anodyne","zararsız ama etkisiz; tartışmadan kaçınan","/ˈænoʊˌdaɪn/"],
+["antithetical","karşıt; taban tabana zıt","/ˌæntəˈθɛtɪkəl/"],
+["appease","yatıştırmak; gönlünü almak","/əˈpiz/"],
+["apprise","haberdar etmek; bilgilendirmek","/əˈpraɪz/"],
+["archetypal","bir türün en tipik örneği olan","/ˌɑrkəˈtaɪpəl/"],
+["ascertain","araştırıp kesin olarak belirlemek","/ˌæsɚˈteɪn/"],
+["astute","keskin kavrayışlı; zeki","/əˈstut/"],
+["audacious","gözü pek; fazlasıyla cüretkâr","/ɔˈdeɪʃəs/"],
+["austere","sade ve gösterişsiz; sert ve katı","/ɔˈstɪr/"],
+["aversion","hoşnutsuzluk; güçlü bir kaçınma duygusu","/əˈvɝʒən/"],
+["beleaguered","sorunlarla kuşatılmış; güç durumda","/bɪˈliɡɚd/"],
+["belie","gerçeği yansıtmamak; gizlemek","/bɪˈlaɪ/"],
+["blatant","göze sokacak kadar açık; bariz","/ˈbleɪtənt/"],
+["blunt","köreltmek (fiil); açık sözlü veya kör (sıfat)","/blʌnt/"],
+["brazen","yüzsüzce cüretkâr","/ˈbreɪzən/"],
+["brittle","kırılgan; kolay çatlayan","/ˈbrɪtəl/"],
+["candid","açık sözlü; içten","/ˈkændɪd/"],
+["circumspect","dikkatli; sonuçları tartarak hareket eden","/ˈsɝkəmˌspɛkt/"],
+["cogent","mantıklı ve ikna edici","/ˈkoʊdʒənt/"],
+["concede","istemeyerek kabul etmek; ödün vermek","/kənˈsid/"],
+["conflate","farklı şeyleri birbirine karıştırıp aynı saymak","/kənˈfleɪt/"],
+["confound","şaşırtıp kafasını karıştırmak; beklentiyi boşa çıkarmak","/kənˈfaʊnd/"],
+["connote","çağrıştırmak; yan anlam taşımak","/kəˈnoʊt/"],
+["conspicuous","çok belirgin; dikkat çeken","/kənˈspɪkjuəs/"],
+["construe","belli bir biçimde anlamak; yorumlamak","/kənˈstru/"],
+["contemptuous","küçümseyen; aşağılayıcı","/kənˈtɛmptʃuəs/"],
+["contrive","ustaca ayarlamak; yapmacık biçimde kurgulamak","/kənˈtraɪv/"],
+["convoluted","gereğinden karmaşık; dolambaçlı","/ˈkɑnvəˌlutɪd/"],
+["cursory","üstünkörü; hızlı ve yüzeysel","/ˈkɝsəri/"],
+["dearth","kıtlık; belirgin eksiklik","/dɝθ/"],
+["debase","değerini veya niteliğini düşürmek","/dɪˈbeɪs/"],
+["debilitate","gücünü azaltmak; zayıf düşürmek","/dɪˈbɪləˌteɪt/"],
+["decipher","çözmek; okunması güç olanı anlamlandırmak","/dɪˈsaɪfɚ/"],
+["demur","çekince belirtmek; itiraz etmek","/dɪˈmɝ/"],
+["depict","betimlemek; resmetmek","/dɪˈpɪkt/"],
+["deplore","şiddetle kınamak; çok üzücü bulmak","/dɪˈplɔr/"],
+["deride","alaya almak; küçümsemek","/dɪˈraɪd/"],
+["desultory","dağınık ve amaçsız; gelişigüzel","/ˈdɛsəlˌtɔri/"],
+["diffident","kendine güveni az; çekingen","/ˈdɪfədənt/"],
+["disavow","reddetmek; benimsemediğini ilan etmek","/ˌdɪsəˈvaʊ/"],
+["discerning","ince ayrımları görebilen; seçici","/dɪˈsɝnɪŋ/"],
+["disingenuous","içtenlikten uzak; bilerek açık sözlü olmayan","/ˌdɪsɪnˈdʒɛnjuəs/"],
+["disparate","nitelikçe farklı; birbiriyle benzeşmeyen","/ˈdɪspərət/"],
+["dissent","aykırı görüş; görüş ayrılığı","/dɪˈsɛnt/"],
+["distill","damıtmak; özü çıkarıp özetlemek","/dɪˈstɪl/"],
+["divest","elden çıkarmak; bir yetkiyi veya mülkü bırakmak","/daɪˈvɛst/"],
+["elusive","yakalanması veya tanımlanması güç","/ɪˈlusɪv/"],
+["emblematic","simgesel; bir olguyu temsil eden","/ˌɛmbləˈmætɪk/"],
+["embolden","cesaretlendirmek; yüreklendirmek","/ɛmˈboʊldən/"],
+["entrenched","kökleşmiş; değiştirilmesi güç","/ɪnˈtrɛntʃt/"],
+["erode","aşındırmak; zamanla zayıflatmak","/ɪˈroʊd/"],
+["onerous","ağır yük getiren; zahmetli","/ˈɑnərəs/"],
+["ostensibly","görünüşte; söylendiğine göre","/ɑˈstɛnsəbli/"],
+["perfunctory","öylesine yapılan; yüzeysel ve isteksiz","/pɚˈfʌŋktəri/"],
+["pernicious","yavaş ve sinsi biçimde zarar veren","/pɚˈnɪʃəs/"],
+["precarious","istikrarsız ve riskli; her an bozulabilecek","/prɪˈkɛriəs/"],
+["prescient","olacakları önceden sezebilen","/ˈprɛʃənt/"],
+["reticent","düşüncelerini paylaşmaya isteksiz; ağzı sıkı","/ˈrɛtəsənt/"],
+["spurious","asılsız; sahte","/ˈspjʊriəs/"],
+["tacit","açıkça söylenmemiş ama anlaşılmış; zımni","/ˈtæsɪt/"],
+["tractable","kolay yönetilen; çözüme elverişli","/ˈtræktəbəl/"],
+["transient","kısa süreli; geçici","/ˈtrænʃənt/"],
+["untenable","savunulamaz; sürdürülemez","/ʌnˈtɛnəbəl/"],
+["vacillate","kararından dönüp durmak; iki seçenek arasında bocalamak","/ˈvæsəˌleɪt/"],
 ["aberration","sapma","ebıreyşın"],["acquiesce","ses çıkarmadan kabul etmek","ekviyes"],["alleviate","hafifletmek","ıliiviyeyt"],["ameliorate","iyileştirmek","ımilyıreyt"],["anachronistic","çağ dışı","enakronistik"],["antithesis","karşıtlık","entitesis"],
 ["arduous","zahmetli","ardyuıs"],["assiduous","gayretli","ısidyuıs"],["benevolent","iyiliksever","bınevılent"],["cacophony","kakofoni","kekofıni"],["conundrum","çetrefilli sorun","kınandırım"],
 ["deleterious","zararlı","delıtiıriıs"],["delineate","sınırlarını belirlemek","dilineyt"],["demagogue","halkı kışkırtan kişi","demıgog"],["dichotomy","ikilik","daykotımi"],["discrepancy","tutarsızlık","diskrepınsi"],
@@ -1260,7 +1738,7 @@ C2:[
 
 let dictionaryLevel="ALL";
 let dictionarySearch="";
-const dictionaryKey=value=>value.normalize("NFKC").replace(/[’‘]/g,"'").trim().replace(/\s+/g," ").toLocaleLowerCase("en");
+const dictionaryKey=value=>value.normalize("NFKC").replace(/[’‘]/g,"'").trim().replace(/[.!?]+$/,"").trim().replace(/\s+/g," ").toLocaleLowerCase("en");
 const catalogue=(()=>{
  const unique=new Map();
  for(const [level,rows] of Object.entries(dictionary)){
@@ -1272,8 +1750,30 @@ const catalogue=(()=>{
  }
  return [...unique.values()];
 })();
-const normalizeSearch=(s,locale)=>s.toLocaleLowerCase(locale).normalize("NFD").replace(/\p{Diacritic}/gu,"").replace(/ı/g,"i").trim();
+const normalizeSearch=(s,locale)=>s.toLocaleLowerCase(locale).normalize("NFD")
+ .replace(/\p{Diacritic}/gu,"").replace(/ı/g,"i").replace(/[’‘']/g,"").replace(/[.!?]+$/,"").replace(/[\p{Pd}\s]+/gu," ").trim();
 let visibleWordCount=60;
+function matchingWords(query,filter){
+ const en=normalizeSearch(query,"en"),tr=normalizeSearch(query,"tr");
+ const results=[[],[],[],[]];
+ for(const row of catalogue){
+  if(filter!=="ALL"&&row.level!==filter)continue;
+  const w=normalizeSearch(row.w,"en"),m=normalizeSearch(row.m,"tr");
+  const rank=!en&&!tr?0:w===en?0:m===tr||m.split(/[;,]/).some(part=>part.trim()===tr)?1:w.startsWith(en)||m.startsWith(tr)?2:w.includes(en)||m.includes(tr)?3:-1;
+  if(rank>=0)results[rank].push(row);
+ }
+ return results.flat();
+}
+function isSavedWord(w){return saved.some(item=>dictionaryKey(item.w)===dictionaryKey(w))}
+function saveDictionaryWord(w){
+ const item=catalogue.find(x=>x.w===w);
+ if(!item||isSavedWord(w))return false;
+ saved.push({w:item.w,m:item.m});
+ save();return true;
+}
+function renderSavedWords(root){
+ root.querySelector("#dictionarySaved").innerHTML=saved.length?saved.map((x,i)=>`<div class="item row"><span><strong lang="en">${safe(x.w)}</strong> · ${safe(x.m)}</span><div class="book-actions"><button type="button" class="secondary" data-say="${safe(x.w)}" aria-label="${safe(x.w)} seslendir">▶</button><button type="button" class="secondary" data-remove="${i}" aria-label="${safe(x.w)} kelimesini sil">Sil</button></div></div>`).join(""):"<p class='muted'>Henüz kelime eklemedin.</p>";
+}
 function renderWords(){
  const root=document.getElementById("wordList");
  if(!root)return;
@@ -1282,7 +1782,7 @@ function renderWords(){
    <p class="muted">Telaffuz simgesi cihazındaki İngilizce sesini kullanır. /…/ işaretleri IPA, diğer okunuşlar yaklaşık Türkçe gösterimdir.</p>
    <label for="dictionarySearch">Sözlükte ara</label><input id="dictionarySearch" type="search" value="${safe(dictionarySearch)}" placeholder="İngilizce kelime veya Türkçe anlam" autocomplete="off" autocapitalize="none" spellcheck="false">
    <div id="dictionaryFilters" class="levels" aria-label="Sözlük seviyesi">${["ALL",...levels].map(lv=>`<button type="button" data-filter="${lv}">${lv==="ALL"?"Tümü":lv}</button>`).join("")}</div>
-   <p id="dictionaryCount" class="small" role="status"></p><div id="dictionaryResults"></div>
+   <p id="dictionaryCount" class="small" role="status"></p><p id="dictionaryAction" class="small" role="status"></p><div id="dictionaryResults"></div>
    <button id="dictionaryMore" type="button" class="secondary hidden">Daha fazla göster</button>
    </section><section class="item"><h3>Kişisel kelimelerin</h3><div id="dictionarySaved"></div></section>`;
   root.querySelector("#dictionarySearch").addEventListener("input",event=>{dictionarySearch=event.currentTarget.value;visibleWordCount=60;renderDictionaryResults(root)});
@@ -1293,21 +1793,30 @@ function renderWords(){
   root.querySelector("#dictionaryMore").addEventListener("click",()=>{visibleWordCount+=60;renderDictionaryResults(root)});
   root.addEventListener("click",event=>{
    const audio=event.target.closest("[data-say]");if(audio)speak(audio.dataset.say);
+   const add=event.target.closest("[data-save]");
+   if(add&&saveDictionaryWord(add.dataset.save)){
+    add.textContent="Kaydedildi";add.setAttribute("aria-disabled","true");
+    root.querySelector("#dictionaryAction").textContent=add.dataset.save+" kelime arşivine eklendi.";
+    renderSavedWords(root);
+   }
    const remove=event.target.closest("[data-remove]");if(remove)removeWord(Number(remove.dataset.remove));
   });
  }
  renderDictionaryResults(root);
- root.querySelector("#dictionarySaved").innerHTML=saved.length?saved.map((x,i)=>`<div class="item row"><span><strong lang="en">${safe(x.w)}</strong> · ${safe(x.m)}</span><button type="button" class="secondary" data-say="${safe(x.w)}" aria-label="${safe(x.w)} seslendir">▶</button><button type="button" class="secondary" data-remove="${i}" aria-label="${safe(x.w)} kelimesini sil">Sil</button></div>`).join(""):"<p class='muted'>Henüz kelime eklemedin.</p>";
+ renderSavedWords(root);
 }
 function renderDictionaryResults(root){
- const en=normalizeSearch(dictionarySearch,"en"),tr=normalizeSearch(dictionarySearch,"tr");
- const filtered=catalogue.filter(x=>(dictionaryLevel==="ALL"||x.level===dictionaryLevel)&&(normalizeSearch(x.w,"en").includes(en)||normalizeSearch(x.m,"tr").includes(tr)));
+ const filtered=matchingWords(dictionarySearch,dictionaryLevel);
+ const savedKeys=new Set(saved.map(x=>dictionaryKey(x.w)));
  const displayed=filtered.slice(0,visibleWordCount);
  root.querySelectorAll("[data-filter]").forEach(el=>{
   const active=el.dataset.filter===dictionaryLevel;el.classList.toggle("active",active);el.setAttribute("aria-pressed",String(active));
  });
  root.querySelector("#dictionaryCount").textContent=`Gösterilen: ${displayed.length} / ${filtered.length} · Sözlük: ${catalogue.length}`;
- root.querySelector("#dictionaryResults").innerHTML=displayed.map(x=>`<div class="item row"><div><strong lang="en">${safe(x.w)}</strong><div>${safe(x.m)}</div><div class="small">Telaffuz: ${safe(x.p)} · ${x.level}</div></div><button type="button" class="secondary" data-say="${safe(x.w)}" aria-label="${safe(x.w)} seslendir">▶</button></div>`).join("")||'<p class="muted">Bu aramaya uygun kelime yok.</p>';
+ root.querySelector("#dictionaryResults").innerHTML=displayed.map(x=>{
+  const already=savedKeys.has(dictionaryKey(x.w));
+  return `<div class="item row dictionary-entry"><div><strong lang="en">${safe(x.w)}</strong><div>${safe(x.m)}</div><div class="small">Telaffuz: ${safe(x.p)} · ${x.level}</div></div><div class="book-actions"><button type="button" class="secondary" data-say="${safe(x.w)}" aria-label="${safe(x.w)} seslendir">▶</button><button type="button" class="secondary" data-save="${safe(x.w)}" ${already?'aria-disabled="true"':''}>${already?"Kaydedildi":"Kaydet"}</button></div></div>`;
+ }).join("")||'<p class="muted">Bu aramaya uygun kelime yok.</p>';
  root.querySelector("#dictionaryMore").classList.toggle("hidden",displayed.length>=filtered.length);
 }
 function removeWord(index){if(!Number.isInteger(index)||index<0||index>=saved.length)return;saved.splice(index,1);save();renderWords()}

@@ -127,10 +127,10 @@ for(const icon of [...manifest.icons,{src:"./icon-180.png",sizes:"180x180"}]){
 console.log("PASS: Ana Ekrana Ekle manifesti, üç PNG simgesi ve çevrim dışı önbellek dosyası doğrulandı.");
 
 const bank=vm.runInContext("catalogue",app);
-assert.ok(bank.length>=426);
+assert.ok(bank.length>=903);
 assert.equal(new Set(bank.map(x=>x.w.toLowerCase())).size,bank.length);
 assert.ok(bank.every(x=>x.w.trim()&&x.m.trim()&&x.p.trim()&&levels.includes(x.level)));
-assert.ok(bank.filter(x=>x.p.startsWith("/")&&x.p.endsWith("/")).length>=226);
+assert.ok(bank.filter(x=>x.p.startsWith("/")&&x.p.endsWith("/")).length>=703);
 const quizBank=vm.runInContext("questionsByLevel",app);
 const allPrompts=new Set();
 for(const lv of levels){
@@ -160,3 +160,20 @@ vm.runInContext('show("quiz")',app);
 assert.match(root.innerHTML,/C2 · SORU 1\/3/);
 assert.match(root.innerHTML,/amendment/);
 console.log("PASS: "+bank.length+" benzersiz sözlük maddesi; A1–C2 sınavlar, tek cevap, deneme ve seviyeye göre kalıcı ilerleme.");
+
+assert.equal(vm.runInContext('matchingWords("look up","B1")[0].w',app),"look up");
+assert.equal(vm.runInContext('matchingWords("i cant hear you","A2")[0].w',app),"I can't hear you.");
+assert.equal(vm.runInContext('matchingWords("bas agrisi","A2")[0].w',app),"headache");
+assert.equal(vm.runInContext('matchingWords("look up","A2").length',app),0);
+assert.equal(vm.runInContext('saveDictionaryWord("look up")',app),true);
+assert.equal(vm.runInContext('saveDictionaryWord("look up")',app),false);
+assert.equal(vm.runInContext('saveDictionaryWord("not a catalogue entry")',app),false);
+assert.deepEqual(JSON.parse(state.get("ee_words")),[{w:"look up",m:"sözlükten veya kaynaktan bakmak"}]);
+app=runApp();assert.equal(vm.runInContext('isSavedWord("  LOOK UP ")',app),true);
+console.log("PASS: tam eşleşmeyi öne çıkarma, noktalama ve Türkçe arama; filtre, kişisel arşive tek kayıt ve kalıcılık.");
+
+const rawWords=vm.runInContext("Object.values(dictionary).flat().map(row=>dictionaryKey(row[0]))",app);
+assert.equal(new Set(rawWords).size,rawWords.length,"Kaynakta aynı İngilizce başlık iki kez bulunmamalı");
+for(const [lv,word] of [["B2","workaround"],["C1","corroborate"],["C2","abate"]]){
+ assert.equal(vm.runInContext("matchingWords("+JSON.stringify(word)+","+JSON.stringify(lv)+")[0].w",app),word);
+}
