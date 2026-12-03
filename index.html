@@ -476,6 +476,7 @@ const lessonDetails={
 };
 Object.assign(lessonDetails,{
   "A1-1": {
+    "slowPractice": {"title":"Yavaş tekrar: “are” ne işe yarar?","rule":"Hazır olma gibi bir durumu anlatırken I ile am, you ile are kullanılır. Türkçede bu anlam çoğu zaman ekle verilir: Hazır + sın. Evet/hayır sorusunda are başa, you arkasına gelir: You are → Are you?","examples":[["I am ready.","Hazırım.","/aɪ æm ˈredi/"],["You are ready.","Hazırsın.","/juː ɑːr ˈredi/"],["Are you ready?","Hazır mısın?","/ɑːr juː ˈredi/"]],"question":"“Hazır mısın?” hangisi?","options":["You are ready.","Are you ready?","I am ready."],"correct":1,"explanation":"Soru için are, you’dan önce gelir: Are + you + ready? You are ready. ise “Hazırsın.” anlamında bir bildirimdir."},
     "objective": "Adını, yaşadığın yeri ve nereli olduğunu söyle.",
     "explanation": "My name is ifadesi adını, I am from ise geldiğin yeri belirtir. Where are you from? sorusu kökeni sorar; Where do you live? yaşadığın yeri sorar. Nice to meet you ilk tanışmada kullanılır.",
     "grammar": "I am, you are, he/she is. My ve your isimden önce gelir: my name, your name.",
@@ -488,7 +489,7 @@ Object.assign(lessonDetails,{
       [
         "Ben",
         "I'm Ben. Nice to meet you.",
-        "Ben Ben. Tanıştığımıza memnun oldum."
+        "Benim adım Ben. Tanıştığımıza memnun oldum."
       ],
       [
         "Ada",
@@ -752,15 +753,39 @@ Object.assign(lessonDetails,{
     }
   }
 });
+function renderSlowPractice(p){
+ if(!p)return "";
+ return `<section class="item slow-practice" aria-labelledby="slowPracticeTitle"><h3 id="slowPracticeTitle">${safe(p.title)}</h3><p>${safe(p.rule)}</p><p class="small">Önce yavaş dinle, ardından cümleyi sesli tekrar et. IPA, İngilizce seslerin yazımıdır; cihaz sesinin konuşma biçimi değişebilir.</p>
+ ${p.examples.map(([en,tr,ipa],i)=>`<div class="item row"><div><strong lang="en">${safe(en)}</strong><div>${safe(tr)}</div><div class="small">IPA: ${safe(ipa)}</div></div><button type="button" class="secondary" data-slow-audio="${i}" aria-label="${safe(en)} Yavaş dinle">▶ Yavaş dinle</button></div>`).join("")}
+ <h4>${safe(p.question)}</h4>
+ ${p.options.map((option,i)=>`<button type="button" class="answer" data-slow-option="${i}" lang="en" aria-pressed="false">${safe(option)}</button>`).join("")}
+ <p id="slowPracticeFeedback" class="muted" role="status"></p></section>`;
+}
+function bindSlowPractice(root,p){
+ if(!root||!p)return;
+ root.querySelectorAll("[data-slow-audio]").forEach(button=>button.addEventListener("click",()=>speak(p.examples[Number(button.dataset.slowAudio)][0],.65)));
+ const options=root.querySelectorAll("[data-slow-option]");
+ options.forEach(button=>button.addEventListener("click",()=>{
+  const right=Number(button.dataset.slowOption)===p.correct;
+  options.forEach(other=>{
+   const chosen=other===button;
+   other.setAttribute("aria-pressed",String(chosen));
+   other.classList.toggle("correct",chosen&&right);
+   other.classList.toggle("wrong",chosen&&!right);
+  });
+  root.querySelector("#slowPracticeFeedback").textContent=(right?"Doğru! ":"Bir daha dene. ")+p.explanation;
+ }));
+}
 function renderDetailedLesson(id){
  const d=lessonDetails[id];
  if(!d)return "";
  const rows=d.dialogue.map(line=>`<div class="item"><strong>${safe(line[0])}: ${safe(line[1])}</strong><div class="small">${safe(line[2])}</div></div>`).join("");
  const words=d.vocabulary.map(w=>`<div class="item"><strong>${safe(w[0])} — ${safe(w[1])}</strong><div>${safe(w[2])}</div><div class="small">${safe(w[3])}</div></div>`).join("");
- return `<section class="panel"><h3>Bu derste öğreneceklerin</h3><p>${safe(d.objective)}</p><h3>Konunun ayrıntılı anlatımı</h3><p class="muted">${safe(d.explanation)}</p><h3>Dil bilgisi notu</h3><p>${safe(d.grammar)}</p><h3>Günlük konuşma · Türkçe çevirili</h3>${rows}<button class="secondary" id="dialogueAudio">▶ Diyaloğu dinle</button><h3>Kelime ve örnek cümleler</h3>${words}<h3>Alıştırma</h3><p>${safe(d.practice.question)}</p>${d.practice.options.map((opt,i)=>`<button class="answer lesson-option" data-option="${i}">${safe(opt)}</button>`).join("")}<p id="lessonFeedback" aria-live="polite" class="muted"></p></section>`;
+ return `<section class="panel"><h3>Bu derste öğreneceklerin</h3><p>${safe(d.objective)}</p><h3>Konunun ayrıntılı anlatımı</h3><p class="muted">${safe(d.explanation)}</p><h3>Dil bilgisi notu</h3><p>${safe(d.grammar)}</p>${renderSlowPractice(d.slowPractice)}<h3>Günlük konuşma · Türkçe çevirili</h3>${rows}<button class="secondary" id="dialogueAudio">▶ Diyaloğu dinle</button><h3>Kelime ve örnek cümleler</h3>${words}<h3>Alıştırma</h3><p>${safe(d.practice.question)}</p>${d.practice.options.map((opt,i)=>`<button class="answer lesson-option" data-option="${i}">${safe(opt)}</button>`).join("")}<p id="lessonFeedback" aria-live="polite" class="muted"></p></section>`;
 }
 function bindDetailedLesson(id){
  const d=lessonDetails[id];if(!d)return;
+ if(d.slowPractice)bindSlowPractice(document.querySelector(".slow-practice"),d.slowPractice);
  document.getElementById("dialogueAudio").addEventListener("click",()=>speak(d.dialogue.map(row=>row[1]).join(" ")));
  document.querySelectorAll(".lesson-option").forEach(button=>button.addEventListener("click",()=>{
   const index=Number(button.dataset.option);
@@ -783,9 +808,9 @@ document.getElementById("newWord").value="";document.getElementById("newMeaning"
 
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function translateWord(w,m){document.getElementById("translation").textContent=w+" = "+m}
-function speak(t){
+function speak(t,rate=.88){
 if(!("speechSynthesis" in window)){alert("Bu tarayıcı seslendirmeyi desteklemiyor.");return}
-speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.88;speechSynthesis.speak(u);
+speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate;speechSynthesis.speak(u);
 }
 
 function startQuiz(){

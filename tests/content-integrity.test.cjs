@@ -226,3 +226,31 @@ assert.equal(state.get("ee_score"),"9");
 app=runApp();assert.equal(vm.runInContext('buildProgressBackup().words.length',app),2);
 assert.equal(vm.runInContext('mergeQuizBackups([{level:"A1",correct:1,total:3}],[{level:"A1",correct:1,total:3},{level:"A1",correct:1,total:3}]).length',app),2);
 console.log("PASS: ilerleme yedeği doğrulaması, birleştirme, aynı dosyayı yeniden yükleme ve yazma hatasında geri alma.");
+
+const slow=vm.runInContext('lessonDetails["A1-1"].slowPractice',app);
+assert.deepEqual(plain(slow.examples),[
+ ["I am ready.","Hazırım.","/aɪ æm ˈredi/"],
+ ["You are ready.","Hazırsın.","/juː ɑːr ˈredi/"],
+ ["Are you ready?","Hazır mısın?","/ɑːr juː ˈredi/"]
+]);
+assert.equal(slow.options[slow.correct],"Are you ready?");
+assert.match(slow.rule,/I ile am, you ile are/);
+assert.match(slow.explanation,/are, you’dan önce/);
+assert.match(vm.runInContext('lessonDetails["A1-1"].dialogue[1][2]',app),/^Benim adım Ben\./);
+assert.match(vm.runInContext('renderDetailedLesson("A1-1")',app),/data-slow-audio="2"/);
+assert.doesNotMatch(vm.runInContext('renderDetailedLesson("A1-2")',app),/data-slow-audio/);
+const cardAudio=[0,1,2].map(i=>element({slowAudio:String(i)}));
+const cardChoices=[0,1,2].map(i=>Object.assign(element({slowOption:String(i)}),{pressed:null,setAttribute(k,v){if(k==="aria-pressed")this.pressed=v}}));
+const cardFeedback={textContent:""};
+app.practiceRoot={querySelectorAll:s=>s==="[data-slow-audio]"?cardAudio:cardChoices,querySelector:()=>cardFeedback};
+vm.runInContext(`globalThis.speechSynthesis={cancel(){},speak(u){globalThis.utterance=u}};
+globalThis.window={speechSynthesis};globalThis.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};
+bindSlowPractice(practiceRoot,lessonDetails["A1-1"].slowPractice)`,app);
+for(const [i,btn] of cardAudio.entries()){
+ btn.events.click();
+ assert.equal(app.utterance.text,slow.examples[i][0]);assert.equal(app.utterance.rate,.65);assert.equal(app.utterance.lang,"en-US");
+}
+cardChoices[0].events.click();assert.match(cardFeedback.textContent,/Bir daha dene/);assert.equal(cardChoices[0].pressed,"true");
+cardChoices[1].events.click();assert.match(cardFeedback.textContent,/Doğru/);assert.equal(cardChoices[0].pressed,"false");
+vm.runInContext('speak("bag")',app);assert.equal(app.utterance.rate,.88);
+console.log("PASS: A1 “are” kartı, üç yavaş ses, gerekçeli soru ve sözlüğün değişmeyen hızı.");

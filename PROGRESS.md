@@ -54,6 +54,10 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 - Dosya cihazda okunur. Dersler, kişisel kelimeler, kitap bölümleri ve sınav sonuçları birleşir; mevcut bir kelimenin Türkçe anlamı değiştirilmez.
 - Sınavlarda yeni denemeler kimlikle ayrılır. Eski tarih ve kimlik bilgisi olmayan özdeş sonuçlar iki kez sayılmasın diye her sonuç için görülen daha yüksek tekrar sayısı korunur.
 
+## A1 başlangıç: “are” kartı
+- Kendini tanıtma dersine I am / You are / Are you karşılaştırması, üç kısa İngilizce cümle, Türkçe anlam ve IPA eklendi. Her örnek ayrı yavaş seslendirilebilir; sözlük ses hızı değişmedi.
+- Soru sırasını ölçen kısa alıştırma gerekçeli geri bildirim verir. Tanışma örneğindeki “I'm Ben” çevirisi düzeltildi.
+
 ## iPhone kurulumu (dağıtım sonrası)
 - Uygulamanın HTTPS adresini Safari’de aç. Paylaş → Ana Ekrana Ekle → Ekle. iOS gösterirse “Web Uygulaması Olarak Aç” seçili kalsın.
 - İlk açılışta internet gerekir. Uygulama dosyaları kaydedildikten sonra kitap ve dersler çevrim dışı açılabilir. Seslendirme, cihazdaki İngilizce sese bağlıdır.
