@@ -46,6 +46,7 @@ input{width:100%;background:#101827;color:white;border:1px solid var(--line);pad
 .answer.wrong{border-color:#e58a8a;background:#4a2d39}
 footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 .hidden{display:none}
+button{min-height:44px}details summary{cursor:pointer;padding:12px 0}button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media(min-width:600px){nav{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
@@ -67,6 +68,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
   <button onclick="show('lessons')">📚 Dersler</button>
   <button onclick="show('words')">📖 Kelimeler</button>
   <button onclick="show('reading')">🌍 Okuma</button>
+  <button onclick="show('books')">📕 Kitaplar</button>
   <button onclick="show('grammar')">✍️ Dil bilgisi</button>
   <button onclick="show('speaking')">🎧 Telaffuz</button>
   <button onclick="show('quiz')">📝 Sınav</button>
@@ -98,7 +100,12 @@ A1:[
 ["Introductions","Kendini tanıtma","I am ... means Ben ...im. My name is ... means Benim adım ...","My name is","Benim adım","My name is Emma."],
 ["Daily life","Günlük hayat","I wake up early. I eat breakfast. I go to school.","wake up","uyanmak","I wake up at seven."],
 ["Family","Aile","Mother means anne. Father means baba. Sister means kız kardeş.","family","aile","My family is happy."],
-["Food","Yiyecekler","I like apples. I drink water. I eat bread.","water","su","I drink water every day."]
+["Food","Yiyecekler","I like apples. I drink water. I eat bread.","water","su","I drink water every day."],
+["Numbers and prices","Sayılar ve fiyatlar","0 zero, 1 one, 2 two, 3 three, 4 four, 5 five, 6 six, 7 seven, 8 eight, 9 nine, 10 ten.","price","fiyat","What is the price?"],
+["Telling the time","Saatler ve randevular","What time is it? şu anki saati sorar.","clock","saat","Look at the clock."],
+["At a clothes shop","Giyim mağazasında","Bir ürünü gösterirken this shirt (bu gömlek), that coat (şu mont) diyebilirsin.","shirt","gömlek","This shirt is white."],
+["Asking for directions","Yol tarifi sorma","Yabancı birine soru sormaya Excuse me ile başlamak naziktir.","straight","düz","Go straight."],
+["My home","Evim ve odalar","There is a table in the kitchen mutfakta bir masa var demektir.","kitchen","mutfak","The kitchen is small."]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -200,6 +207,7 @@ c.innerHTML=`<div class="panel"><span class="tag">${level} READING</span><h2>${s
 c.querySelector("#readAloud").addEventListener("click",()=>speak(r.text));
 c.querySelectorAll("[data-translation]").forEach(el=>{const set=()=>document.getElementById("translation").textContent=el.dataset.translation;el.addEventListener("click",set);el.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();set()}})});
 }
+if(page==="books"){renderBooks();}
 if(page==="grammar"){
 c.innerHTML=`<div class="panel"><h2>${level} Dil bilgisi</h2>${grammar[level].map(x=>`<div class="item"><strong>${x[0]}</strong><p>${x[1]}</p><p class="muted">${x[2]}</p></div>`).join("")}</div>`;
 }
@@ -208,7 +216,7 @@ c.innerHTML=`<div class="panel"><h2>Dinle ve tekrar et</h2><p class="muted">İng
 }
 if(page==="quiz"){currentQuestion=0;quizCorrect=0;quizAnswered=false;quizQuestion()}
 if(page==="progress"){
-c.innerHTML=`<div class="panel"><h2>Öğrenme ilerlemem</h2><div class="item row"><span>Tamamlanan ders</span><strong>${completed.length}</strong></div><div class="item row"><span>Kaydedilen kelime</span><strong>${saved.length}</strong></div><div class="item row"><span>Doğru sınav cevabı</span><strong>${score}</strong></div><p class="muted">İlerlemen şu anda bu cihazın tarayıcısında saklanır.</p></div>`;
+c.innerHTML=`<div class="panel"><h2>Öğrenme ilerlemem</h2><div class="item row"><span>Tamamlanan ders</span><strong>${completed.length}</strong></div><div class="item row"><span>Okunan kitap bölümü</span><strong>${books.flatMap(b=>b.chapters).filter(ch=>completedChapters.includes(ch.id)).length}</strong></div><div class="item row"><span>Kaydedilen kelime</span><strong>${saved.length}</strong></div><div class="item row"><span>Doğru sınav cevabı</span><strong>${score}</strong></div><p class="muted">İlerlemen şu anda bu cihazın tarayıcısında saklanır.</p></div>`;
 }
 if(page==="about"){
 c.innerHTML=`<div class="panel"><h2>EMRE ENGLISH</h2><p>Bu uygulama kişisel İngilizce öğrenme yolculuğun için hazırlanıyor.</p><p class="muted">A1, A2, B1, B2, C1 ve C2 seviyeleri. Dersler, kelimeler, okuma, dil bilgisi, dinleme ve sınavlar.</p><p class="muted">Sürüm 2.0 · Kişisel kullanım</p></div>`;
@@ -520,22 +528,860 @@ Object.assign(lessonDetails,{
     }
   }
 });
+// A1 third package: append-only IDs preserve existing progress.
+Object.assign(lessonDetails,{
+  "A1-5": {
+    "objective": "Sıfırdan yüze kadar temel sayıları tanı, fiyatı sor ve ödeme sırasında miktarı söyle.",
+    "explanation": "0 zero, 1 one, 2 two, 3 three, 4 four, 5 five, 6 six, 7 seven, 8 eight, 9 nine, 10 ten. 11 eleven ve 12 twelve ayrı öğrenilir. 13 thirteen, 14 fourteen, 15 fifteen, 16 sixteen, 17 seventeen, 18 eighteen, 19 nineteen. Onluklar: twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety. 21 twenty-one; 45 forty-five. 100 one hundred. Fiyatı öğrenmek için How much is it? diye sor. Telefon numarasındaki rakamlar genellikle tek tek söylenir.",
+    "grammar": "Tekil nesne için How much is this?; çoğul için How much are these? kullan. It is five pounds. / They are five pounds. Para birimi birden fazla olduğunda pound gibi sayılabilir isim çoğul olur: two pounds.",
+    "dialogue": [
+      [
+        "Customer",
+        "How much is this notebook?",
+        "Bu defter ne kadar?"
+      ],
+      [
+        "Cashier",
+        "It is four pounds fifty.",
+        "Dört sterlin elli peni."
+      ],
+      [
+        "Customer",
+        "And these pens?",
+        "Peki bu kalemler?"
+      ],
+      [
+        "Cashier",
+        "They are two pounds each.",
+        "Her biri iki sterlin."
+      ],
+      [
+        "Customer",
+        "One notebook and two pens, please.",
+        "Bir defter ve iki kalem lütfen."
+      ],
+      [
+        "Cashier",
+        "That is eight pounds fifty.",
+        "Toplam sekiz sterlin elli peni."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "price",
+        "fiyat",
+        "What is the price?",
+        "Fiyat nedir?",
+        "/praɪs/"
+      ],
+      [
+        "twenty",
+        "yirmi",
+        "I have twenty pounds.",
+        "Yirmi sterlinim var.",
+        "/ˈtwenti/"
+      ],
+      [
+        "thirty",
+        "otuz",
+        "There are thirty chairs.",
+        "Otuz sandalye var.",
+        "/ˈθɜːrti/"
+      ],
+      [
+        "forty",
+        "kırk",
+        "The bag is forty pounds.",
+        "Çanta kırk sterlin.",
+        "/ˈfɔːrti/"
+      ],
+      [
+        "each",
+        "her biri",
+        "They cost two pounds each.",
+        "Her biri iki sterlin.",
+        "/iːtʃ/"
+      ],
+      [
+        "hundred",
+        "yüz",
+        "There are one hundred pages.",
+        "Yüz sayfa var.",
+        "/ˈhʌndrəd/"
+      ]
+    ],
+    "practice": {
+      "question": "Bu çanta ne kadar? nasıl sorulur?",
+      "options": [
+        "How many is this bag?",
+        "How much is this bag?",
+        "How old is this bag?"
+      ],
+      "correct": 1,
+      "explanation": "How much fiyat sorar. How many sayılabilen nesnelerin adedini, how old yaşı sorar."
+    },
+    "extra": [
+      {
+        "question": "45 sayısının İngilizcesi hangisi?",
+        "options": [
+          "fourteen-five",
+          "fifty-four",
+          "forty-five"
+        ],
+        "correct": 2,
+        "explanation": "Forty kırk, five beştir; forty-five kırk beştir."
+      },
+      {
+        "question": "These shoes ___ thirty pounds.",
+        "options": [
+          "are",
+          "is",
+          "am"
+        ],
+        "correct": 0,
+        "explanation": "These shoes çoğul olduğundan are kullanılır."
+      }
+    ],
+    "task": "Bir mağazada üç ürün seçtiğini düşün. Her ürünün fiyatını İngilizce yaz, ardından toplamını söyle."
+  },
+  "A1-6": {
+    "objective": "Saati sor, tam ve yarım saatleri söyle ve bir buluşma ayarla.",
+    "explanation": "What time is it? şu anki saati sorar. It's seven o'clock tam yedidir. It's half past seven yedi buçuktur. It's a quarter past seven yediyi çeyrek geçiyor; a quarter to eight sekize çeyrek var. Sayıları doğrudan kullanmak da doğaldır: seven fifteen, seven thirty. a.m. gece yarısından öğlene kadar, p.m. öğlenden gece yarısına kadar kullanılır; noon öğlen, midnight gece yarısıdır.",
+    "grammar": "Saatten önce at: at nine. Günden önce on: on Monday. Günün bölümlerinde in the morning, in the afternoon, in the evening; ancak at night kullanılır. What time does the class start? sorusunda does nedeniyle start yalın kalır.",
+    "dialogue": [
+      [
+        "Mia",
+        "What time does the class start?",
+        "Ders saat kaçta başlıyor?"
+      ],
+      [
+        "Omar",
+        "At half past nine.",
+        "Dokuz buçukta."
+      ],
+      [
+        "Mia",
+        "Is it on Tuesday?",
+        "Salı günü mü?"
+      ],
+      [
+        "Omar",
+        "No, on Monday.",
+        "Hayır, pazartesi günü."
+      ],
+      [
+        "Mia",
+        "Can we meet at nine?",
+        "Dokuzda buluşabilir miyiz?"
+      ],
+      [
+        "Omar",
+        "Yes. See you then.",
+        "Evet. O zaman görüşürüz."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "clock",
+        "saat",
+        "Look at the clock.",
+        "Saate bak.",
+        "/klɑːk/"
+      ],
+      [
+        "quarter",
+        "çeyrek",
+        "It is a quarter past six.",
+        "Saat altıyı çeyrek geçiyor.",
+        "/ˈkwɔːrtər/"
+      ],
+      [
+        "half",
+        "yarım",
+        "It is half past ten.",
+        "Saat on buçuk.",
+        "/hæf/"
+      ],
+      [
+        "noon",
+        "öğle vakti",
+        "We eat at noon.",
+        "Öğlen yemek yeriz.",
+        "/nuːn/"
+      ],
+      [
+        "Monday",
+        "pazartesi",
+        "I work on Monday.",
+        "Pazartesi çalışırım.",
+        "/ˈmʌndeɪ/"
+      ],
+      [
+        "meet",
+        "buluşmak",
+        "Let's meet at five.",
+        "Beşte buluşalım.",
+        "/miːt/"
+      ]
+    ],
+    "practice": {
+      "question": "Saat 08.45 için doğru ifade hangisi?",
+      "options": [
+        "a quarter past eight",
+        "half past eight",
+        "a quarter to nine"
+      ],
+      "correct": 2,
+      "explanation": "Sekizi kırk beş geçerken dokuza on beş dakika kalır: a quarter to nine."
+    },
+    "extra": [
+      {
+        "question": "I start work ___ eight.",
+        "options": [
+          "on",
+          "at",
+          "in"
+        ],
+        "correct": 1,
+        "explanation": "Belirli saatlerden önce at kullanılır."
+      },
+      {
+        "question": "What time does the shop ___?",
+        "options": [
+          "open",
+          "opens",
+          "opening"
+        ],
+        "correct": 0,
+        "explanation": "Does ile soru kurulduğunda asıl fiil yalın olur."
+      }
+    ],
+    "task": "Yarın yapacağın üç işi saatleriyle İngilizce yaz. Birini half past kullanarak söyle."
+  },
+  "A1-7": {
+    "objective": "Kıyafet seçerken renk, beden, fiyat ve deneme kabini hakkında basit sorular sor.",
+    "explanation": "Bir ürünü gösterirken this shirt (bu gömlek), that coat (şu mont) diyebilirsin. Birden fazla üründe these shoes (bu ayakkabılar), those trousers (şu pantolonlar) kullanılır. Do you have this in blue? başka renk, Do you have a small? küçük beden istemek için kullanılır. Can I try it on? tekil kıyafeti denemek için; Can I try them on? çoğul kıyafeti denemek içindir.",
+    "grammar": "Renk ve beden belirten sıfatlar İngilizcede genellikle isimden önce gelir: a blue shirt, small shoes. Trousers çoğul biçimdedir: These trousers are too long. Too + sıfat gereğinden fazla anlamı verir: too small.",
+    "dialogue": [
+      [
+        "Shop assistant",
+        "Can I help you?",
+        "Yardımcı olabilir miyim?"
+      ],
+      [
+        "Customer",
+        "Yes, I need a white shirt.",
+        "Evet, beyaz bir gömleğe ihtiyacım var."
+      ],
+      [
+        "Shop assistant",
+        "What size do you need?",
+        "Hangi bedene ihtiyacınız var?"
+      ],
+      [
+        "Customer",
+        "Small, please. Can I try it on?",
+        "Küçük beden, lütfen. Deneyebilir miyim?"
+      ],
+      [
+        "Shop assistant",
+        "Of course. The fitting room is over there.",
+        "Elbette. Deneme kabini şurada."
+      ],
+      [
+        "Customer",
+        "It fits well. I'll take it.",
+        "Üzerime iyi oturdu. Bunu alacağım."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "shirt",
+        "gömlek",
+        "This shirt is white.",
+        "Bu gömlek beyaz.",
+        "/ʃɜːrt/"
+      ],
+      [
+        "size",
+        "beden",
+        "What size is it?",
+        "Hangi beden?",
+        "/saɪz/"
+      ],
+      [
+        "trousers",
+        "pantolon",
+        "These trousers are black.",
+        "Bu pantolon siyah.",
+        "/ˈtraʊzərz/"
+      ],
+      [
+        "fitting room",
+        "deneme kabini",
+        "Where is the fitting room?",
+        "Deneme kabini nerede?",
+        "/ˈfɪtɪŋ ruːm/"
+      ],
+      [
+        "fit",
+        "üzerine olmak",
+        "The jacket fits well.",
+        "Ceket üzerime iyi oturuyor.",
+        "/fɪt/"
+      ],
+      [
+        "cheap",
+        "ucuz",
+        "This coat is cheap.",
+        "Bu mont ucuz.",
+        "/tʃiːp/"
+      ]
+    ],
+    "practice": {
+      "question": "Bu ayakkabıları deneyebilir miyim?",
+      "options": [
+        "Can I try them on?",
+        "Can I try it on?",
+        "Do you try me?"
+      ],
+      "correct": 0,
+      "explanation": "Shoes çoğuldur; them nesne zamiri kullanılır."
+    },
+    "extra": [
+      {
+        "question": "___ trousers are too long. (Bu pantolon)",
+        "options": [
+          "This",
+          "These",
+          "It"
+        ],
+        "correct": 1,
+        "explanation": "Trousers çoğul bir isimdir; yakın nesnelerde these kullanılır."
+      },
+      {
+        "question": "A blue shirt ifadesinde blue nerededir?",
+        "options": [
+          "İsimden sonra",
+          "Fiilden sonra olmak zorunda",
+          "İsimden önce"
+        ],
+        "correct": 2,
+        "explanation": "İngilizcede bu tür sıfatlar genellikle niteledikleri isimden önce gelir."
+      }
+    ],
+    "task": "Bir gömlek ve ayakkabı satın almak için dört satırlık kendi diyaloğunu yaz; beden, renk ve fiyat sor."
+  },
+  "A1-8": {
+    "objective": "Yakındaki bir yeri sor ve temel yön tariflerini anlayarak hedefe ulaş.",
+    "explanation": "Yabancı birine soru sormaya Excuse me ile başlamak naziktir. Where is the station? istasyonun yerini sorar. Go straight ahead düz git, turn left sola dön, turn right sağa dön demektir. Next to bitişiğinde, opposite karşısında, between iki yer arasında anlamına gelir. Is it far? uzaklığını sorar. It's a five-minute walk yürüyerek beş dakika demektir.",
+    "grammar": "Emir cümlelerinde fiil yalın kullanılır: Turn right. Olumsuz emir Don't turn left. Yer edatları isimden önce gelir: next to the bank. Tekil belirli bir yer için Where is the...? kullanılır.",
+    "dialogue": [
+      [
+        "Visitor",
+        "Excuse me. Where is the library?",
+        "Affedersiniz. Kütüphane nerede?"
+      ],
+      [
+        "Resident",
+        "Go straight ahead and turn left.",
+        "Düz gidin ve sola dönün."
+      ],
+      [
+        "Visitor",
+        "Is it far?",
+        "Uzak mı?"
+      ],
+      [
+        "Resident",
+        "No. It is next to the post office.",
+        "Hayır. Postanenin yanında."
+      ],
+      [
+        "Visitor",
+        "On the left?",
+        "Sol tarafta mı?"
+      ],
+      [
+        "Resident",
+        "Yes, opposite the park.",
+        "Evet, parkın karşısında."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "straight",
+        "düz",
+        "Go straight.",
+        "Düz git.",
+        "/streɪt/"
+      ],
+      [
+        "left",
+        "sol",
+        "Turn left here.",
+        "Burada sola dön.",
+        "/left/"
+      ],
+      [
+        "right",
+        "sağ",
+        "The bank is on the right.",
+        "Banka sağ tarafta.",
+        "/raɪt/"
+      ],
+      [
+        "opposite",
+        "karşısında",
+        "The cafe is opposite the park.",
+        "Kafe parkın karşısında.",
+        "/ˈɑːpəzət/"
+      ],
+      [
+        "between",
+        "arasında",
+        "It is between two shops.",
+        "İki dükkânın arasında.",
+        "/bɪˈtwiːn/"
+      ],
+      [
+        "library",
+        "kütüphane",
+        "The library is open.",
+        "Kütüphane açık.",
+        "/ˈlaɪbreri/"
+      ]
+    ],
+    "practice": {
+      "question": "Postanenin yanında demek için hangisi kullanılır?",
+      "options": [
+        "between the post office",
+        "next to the post office",
+        "turn the post office"
+      ],
+      "correct": 1,
+      "explanation": "Next to bir nesnenin veya yerin hemen yanında olmayı ifade eder."
+    },
+    "extra": [
+      {
+        "question": "___ right at the bank.",
+        "options": [
+          "Turning",
+          "Turns",
+          "Turn"
+        ],
+        "correct": 2,
+        "explanation": "Yol tarifinde emir cümlesi yalın fiille başlar."
+      },
+      {
+        "question": "Don't go straight. ne demektir?",
+        "options": [
+          "Düz gitme.",
+          "Düz git.",
+          "Sağa dönme."
+        ],
+        "correct": 0,
+        "explanation": "Don't + yalın fiil olumsuz emir kurar."
+      }
+    ],
+    "task": "Evinden yakınındaki bir dükkâna İngilizce üç adımlı yol tarifi yaz."
+  },
+  "A1-9": {
+    "objective": "Evin odalarını, eşyaları ve konumlarını there is/are ile tarif et.",
+    "explanation": "There is a table in the kitchen mutfakta bir masa var demektir. There are two chairs iki sandalye var demektir. Eşyanın konumunu in (içinde), on (üstünde), under (altında), next to (yanında) ile anlat. Is there a bathroom? banyo var mı diye sorar. Are there any windows? pencere olup olmadığını sorar. A house bina, a home yaşadığın yuva anlamında kullanılır.",
+    "grammar": "There is tekil ve sayılamayan isimlerle; there are çoğul isimlerle kullanılır. Olumsuzlar: there isn't a sofa, there aren't any chairs. Soru yaparken is/are başa gelir. Olumlu çoğulda some, soru ve olumsuzda genellikle any kullanılır.",
+    "dialogue": [
+      [
+        "Ella",
+        "Is your flat big?",
+        "Dairen büyük mü?"
+      ],
+      [
+        "Deniz",
+        "No, but it is comfortable.",
+        "Hayır, ama rahat."
+      ],
+      [
+        "Ella",
+        "How many rooms are there?",
+        "Kaç oda var?"
+      ],
+      [
+        "Deniz",
+        "There are two bedrooms and a living room.",
+        "İki yatak odası ve bir salon var."
+      ],
+      [
+        "Ella",
+        "Is there a desk in your room?",
+        "Odanda çalışma masası var mı?"
+      ],
+      [
+        "Deniz",
+        "Yes, next to the window.",
+        "Evet, pencerenin yanında."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "kitchen",
+        "mutfak",
+        "The kitchen is small.",
+        "Mutfak küçük.",
+        "/ˈkɪtʃən/"
+      ],
+      [
+        "bedroom",
+        "yatak odası",
+        "There is a bed in the bedroom.",
+        "Yatak odasında bir yatak var.",
+        "/ˈbedruːm/"
+      ],
+      [
+        "living room",
+        "oturma odası",
+        "We sit in the living room.",
+        "Salonda otururuz.",
+        "/ˈlɪvɪŋ ruːm/"
+      ],
+      [
+        "desk",
+        "çalışma masası",
+        "My book is on the desk.",
+        "Kitabım çalışma masasında.",
+        "/desk/"
+      ],
+      [
+        "under",
+        "altında",
+        "The bag is under the chair.",
+        "Çanta sandalyenin altında.",
+        "/ˈʌndər/"
+      ],
+      [
+        "window",
+        "pencere",
+        "Open the window, please.",
+        "Pencereyi aç lütfen.",
+        "/ˈwɪndoʊ/"
+      ]
+    ],
+    "practice": {
+      "question": "There ___ two chairs in the kitchen.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct": 2,
+      "explanation": "Two chairs çoğul olduğundan there are kullanılır."
+    },
+    "extra": [
+      {
+        "question": "Odanın içinde bir masa var mı?",
+        "options": [
+          "Is there a desk in the room?",
+          "Are there a desk in the room?",
+          "There is a desk in the room."
+        ],
+        "correct": 0,
+        "explanation": "Tekil desk ile Is there...? soru biçimi kullanılır."
+      },
+      {
+        "question": "There aren't ___ windows.",
+        "options": [
+          "a",
+          "any",
+          "an"
+        ],
+        "correct": 1,
+        "explanation": "Olumsuz çoğul cümlede any uygundur."
+      }
+    ],
+    "task": "Odanı beş cümleyle tarif et. There is, there are, under ve next to ifadelerini kullan."
+  }
+});
+const books=[
+  {
+    "id": "A1-blue-door",
+    "level": "A1",
+    "title": "The Library with the Blue Door",
+    "trTitle": "Mavi Kapılı Kütüphane",
+    "targetChapters": 100,
+    "chapters": [
+      {
+        "id": "A1-blue-door-1",
+        "title": "The Blue Door",
+        "trTitle": "Mavi Kapı",
+        "en": "Lina is new in a small town. She lives in a flat with her brother, Adam. On Monday morning, Lina walks to the main street. She wants to find a place to read. There is a small library between a bakery and a flower shop. The library has a blue door. Lina opens the door and says hello. A woman at the desk smiles. Her name is Rose. She gives Lina a library card. Lina puts the card in her bag. She is happy. Now she has a quiet place to study.",
+        "tr": "Lina küçük bir kasabada yenidir. Erkek kardeşi Adam ile bir dairede yaşar. Pazartesi sabahı Lina ana caddeye yürür. Kitap okuyabileceği bir yer bulmak ister. Bir fırın ile çiçekçi arasında küçük bir kütüphane vardır. Kütüphanenin mavi bir kapısı vardır. Lina kapıyı açar ve merhaba der. Masadaki kadın gülümser. Adı Rose'dur. Lina'ya bir kütüphane kartı verir. Lina kartı çantasına koyar. Mutludur. Artık ders çalışmak için sessiz bir yeri vardır.",
+        "words": [
+          [
+            "town",
+            "kasaba"
+          ],
+          [
+            "bakery",
+            "fırın"
+          ],
+          [
+            "library card",
+            "kütüphane kartı"
+          ],
+          [
+            "quiet",
+            "sessiz"
+          ],
+          [
+            "between",
+            "arasında"
+          ]
+        ],
+        "questions": [
+          {
+            "question": "Where is the library?",
+            "options": [
+              "Next to a school.",
+              "Between a bakery and a flower shop.",
+              "Inside Lina's flat."
+            ],
+            "correct": 1,
+            "explanation": "Metinde kütüphane fırın ile çiçekçi arasındadır."
+          },
+          {
+            "question": "What does Rose give Lina?",
+            "options": [
+              "A library card.",
+              "A flower.",
+              "A blue bag."
+            ],
+            "correct": 0,
+            "explanation": "Rose, Lina'ya bir kütüphane kartı verir."
+          }
+        ]
+      },
+      {
+        "id": "A1-blue-door-2",
+        "title": "A Book for Adam",
+        "trTitle": "Adam İçin Bir Kitap",
+        "en": "The next day, Lina goes to the library again. Adam is at home. He likes birds, so Lina looks for a book about birds. Rose shows her a shelf near the window. Lina finds a small green book. There are pictures of many birds inside. She reads the first page. The words are easy, but one word is new to her. Rose helps her with the word. Lina takes the book to the desk and uses her card. She walks home with the book. Adam makes tea, and they look at the pictures together.",
+        "tr": "Ertesi gün Lina tekrar kütüphaneye gider. Adam evdedir. Kuşları sever, bu yüzden Lina kuşlar hakkında bir kitap arar. Rose ona pencerenin yakınındaki bir rafı gösterir. Lina küçük yeşil bir kitap bulur. İçinde birçok kuşun resmi vardır. İlk sayfayı okur. Kelimeler kolaydır, ancak bir kelime onun için yenidir. Rose o kelime konusunda ona yardım eder. Lina kitabı masaya götürür ve kartını kullanır. Kitapla eve yürür. Adam çay yapar ve resimlere birlikte bakarlar.",
+        "words": [
+          [
+            "shelf",
+            "raf"
+          ],
+          [
+            "bird",
+            "kuş"
+          ],
+          [
+            "picture",
+            "resim"
+          ],
+          [
+            "page",
+            "sayfa"
+          ],
+          [
+            "together",
+            "birlikte"
+          ]
+        ],
+        "questions": [
+          {
+            "question": "Why does Lina choose a book about birds?",
+            "options": [
+              "Rose asks her to.",
+              "She works at a zoo.",
+              "Adam likes birds."
+            ],
+            "correct": 2,
+            "explanation": "Adam kuşları sevdiği için Lina bu kitabı seçer."
+          },
+          {
+            "question": "Where is the shelf?",
+            "options": [
+              "Near the window.",
+              "Behind the bakery.",
+              "In Adam's room."
+            ],
+            "correct": 0,
+            "explanation": "Rose pencerenin yakınındaki rafı gösterir."
+          }
+        ]
+      },
+      {
+        "id": "A1-blue-door-3",
+        "title": "The Missing Card",
+        "trTitle": "Kayıp Kart",
+        "en": "On Thursday, Lina is ready to go out. She wants to return the green book. She opens her bag, but her library card is not there. She looks on the kitchen table and under the sofa. Adam helps her. They find a bus ticket and an old pen, but no card. Then Adam sees something blue inside the green book. It is the card! Lina laughs. She puts it in a small pocket in her bag. At the library, she returns the book and tells Rose about the card. Rose gives her a friendly smile.",
+        "tr": "Perşembe günü Lina dışarı çıkmaya hazırdır. Yeşil kitabı iade etmek ister. Çantasını açar ama kütüphane kartı orada değildir. Mutfak masasının üzerine ve kanepenin altına bakar. Adam ona yardım eder. Bir otobüs bileti ve eski bir kalem bulurlar ama kartı bulamazlar. Sonra Adam yeşil kitabın içinde mavi bir şey görür. Bu karttır! Lina güler. Kartı çantasındaki küçük bir cebe koyar. Kütüphanede kitabı iade eder ve Rose'a kartı anlatır. Rose ona dostça gülümser.",
+        "words": [
+          [
+            "return",
+            "iade etmek"
+          ],
+          [
+            "pocket",
+            "cep"
+          ],
+          [
+            "missing",
+            "kayıp"
+          ],
+          [
+            "ticket",
+            "bilet"
+          ],
+          [
+            "laugh",
+            "gülmek"
+          ]
+        ],
+        "questions": [
+          {
+            "question": "Where is the card?",
+            "options": [
+              "Under the sofa.",
+              "Inside the green book.",
+              "On the bus."
+            ],
+            "correct": 1,
+            "explanation": "Adam kartı yeşil kitabın içinde bulur."
+          },
+          {
+            "question": "What does Lina do with the book at the library?",
+            "options": [
+              "She buys it.",
+              "She loses it.",
+              "She returns it."
+            ],
+            "correct": 2,
+            "explanation": "Lina ödünç aldığı kitabı kütüphaneye iade eder."
+          }
+        ]
+      },
+      {
+        "id": "A1-blue-door-4",
+        "title": "A Saturday Club",
+        "trTitle": "Cumartesi Kulübü",
+        "en": "Rose has a new sign on her desk. It says, 'English Club, Saturday at ten.' Lina can read English, but she is shy when she speaks. Rose tells her that the club is for beginners. On Saturday, Lina arrives at ten. Four people sit around a table. They say their names and talk about their homes. A man named Paul asks Lina about her favourite place in town. Lina says, 'This library.' Everyone smiles. She asks Paul a question too. After the meeting, Lina writes five new words in her notebook. She wants to come again next week.",
+        "tr": "Rose'un masasında yeni bir tabela vardır. Üzerinde 'İngilizce Kulübü, Cumartesi saat onda' yazar. Lina İngilizce okuyabilir ama konuşurken utangaçtır. Rose ona kulübün yeni başlayanlar için olduğunu söyler. Cumartesi Lina saat onda gelir. Dört kişi bir masanın çevresinde oturur. Adlarını söyler ve evleri hakkında konuşurlar. Paul adlı bir adam Lina'ya kasabada en sevdiği yeri sorar. Lina, 'Bu kütüphane,' der. Herkes gülümser. O da Paul'a bir soru sorar. Toplantıdan sonra Lina defterine beş yeni kelime yazar. Gelecek hafta yeniden gelmek ister.",
+        "words": [
+          [
+            "sign",
+            "tabela"
+          ],
+          [
+            "beginner",
+            "yeni başlayan"
+          ],
+          [
+            "shy",
+            "utangaç"
+          ],
+          [
+            "favourite",
+            "en sevilen"
+          ],
+          [
+            "meeting",
+            "toplantı"
+          ]
+        ],
+        "questions": [
+          {
+            "question": "When does the English club meet?",
+            "options": [
+              "Saturday at ten.",
+              "Monday at nine.",
+              "Thursday at five."
+            ],
+            "correct": 0,
+            "explanation": "Tabelada cumartesi saat on yazıyor."
+          },
+          {
+            "question": "What is Lina's favourite place in town?",
+            "options": [
+              "The bakery.",
+              "The bus station.",
+              "The library."
+            ],
+            "correct": 2,
+            "explanation": "Paul sorunca Lina kütüphaneyi seçer."
+          }
+        ]
+      }
+    ]
+  }
+];
+let completedChapters=readArray('ee_completed_chapters');
 function renderDetailedLesson(id){
  const d=lessonDetails[id];
  if(!d)return "";
  const rows=d.dialogue.map(line=>`<div class="item"><strong>${safe(line[0])}: ${safe(line[1])}</strong><div class="small">${safe(line[2])}</div></div>`).join("");
- const words=d.vocabulary.map(w=>`<div class="item"><strong>${safe(w[0])} — ${safe(w[1])}</strong><div>${safe(w[2])}</div><div class="small">${safe(w[3])}</div></div>`).join("");
- return `<section class="panel"><h3>Bu derste öğreneceklerin</h3><p>${safe(d.objective)}</p><h3>Konunun ayrıntılı anlatımı</h3><p class="muted">${safe(d.explanation)}</p><h3>Dil bilgisi notu</h3><p>${safe(d.grammar)}</p><h3>Günlük konuşma · Türkçe çevirili</h3>${rows}<button class="secondary" id="dialogueAudio">▶ Diyaloğu dinle</button><h3>Kelime ve örnek cümleler</h3>${words}<h3>Alıştırma</h3><p>${safe(d.practice.question)}</p>${d.practice.options.map((opt,i)=>`<button class="answer lesson-option" data-option="${i}">${safe(opt)}</button>`).join("")}<p id="lessonFeedback" aria-live="polite" class="muted"></p></section>`;
+ const words=d.vocabulary.map(w=>`<div class="item"><strong>${safe(w[0])} — ${safe(w[1])}</strong><div>${safe(w[2])}</div><div class="small">${safe(w[3])}</div>${w[4]?`<div class="small">IPA (Amerikan): ${safe(w[4])}</div>`:""}<button class="secondary" data-vocab="${safe(w[0])}">▶ Dinle</button></div>`).join("");
+ return `<section class="panel"><h3>Bu derste öğreneceklerin</h3><p>${safe(d.objective)}</p><h3>Konunun ayrıntılı anlatımı</h3><p class="muted">${safe(d.explanation)}</p><h3>Dil bilgisi notu</h3><p>${safe(d.grammar)}</p><h3>Günlük konuşma · Türkçe çevirili</h3>${rows}<button class="secondary" id="dialogueAudio">▶ Diyaloğu dinle</button><h3>Kelime ve örnek cümleler</h3>${words}<h3>Alıştırma</h3><p>${safe(d.practice.question)}</p>${d.practice.options.map((opt,i)=>`<button class="answer lesson-option" data-option="${i}">${safe(opt)}</button>`).join("")}<p id="lessonFeedback" aria-live="polite" class="muted"></p>${(d.extra||[]).map((q,i)=>renderPractice(q,i)).join("")}${d.task?`<h3>Konuşma ve yazma görevi</h3><p>${safe(d.task)}</p>`:""}</section>`;
 }
 function bindDetailedLesson(id){
  const d=lessonDetails[id];if(!d)return;
  document.getElementById("dialogueAudio").addEventListener("click",()=>speak(d.dialogue.map(row=>row[1]).join(" ")));
+ bindPractice(d.extra||[]);
+ document.querySelectorAll("[data-vocab]").forEach(button=>button.addEventListener("click",()=>speak(button.dataset.vocab)));
  document.querySelectorAll(".lesson-option").forEach(button=>button.addEventListener("click",()=>{
   const index=Number(button.dataset.option);
   document.querySelectorAll(".lesson-option").forEach(item=>{item.disabled=true;item.classList.toggle("correct",Number(item.dataset.option)===d.practice.correct);item.classList.toggle("wrong",item===button&&index!==d.practice.correct)});
   document.getElementById("lessonFeedback").textContent=(index===d.practice.correct?"Doğru. ":"Tekrar gözden geçir. ")+d.practice.explanation;
  }));
 }
+
+function renderPractice(q,i){
+ return `<div class="item" data-practice="${i}"><p>${safe(q.question)}</p>${q.options.map((opt,j)=>`<button class="answer" data-choice="${j}">${safe(opt)}</button>`).join("")}<p class="muted" role="status" aria-live="polite"></p></div>`;
+}
+function bindPractice(questions){
+ document.querySelectorAll("[data-practice]").forEach(group=>{
+  const q=questions[Number(group.dataset.practice)];
+  if(!q)return;
+  group.querySelectorAll("[data-choice]").forEach(btn=>btn.addEventListener("click",()=>{
+   if(btn.disabled)return;
+   const selected=Number(btn.dataset.choice);
+   group.querySelectorAll("[data-choice]").forEach(item=>{
+    item.disabled=true;
+    item.classList.toggle("correct",Number(item.dataset.choice)===q.correct);
+    item.classList.toggle("wrong",item===btn&&selected!==q.correct);
+   });
+   group.querySelector('[role="status"]').textContent=(selected===q.correct?"Doğru! ":"Yanlış. ")+"Doğru cevap: "+q.options[q.correct]+". "+q.explanation;
+  }));
+ });
+}
+function renderBooks(){
+ const available=books.filter(b=>b.level===level);
+ const c=document.getElementById("content");
+ c.innerHTML=`<section class="panel"><h2>${safe(level)} · Özgün okuma kitapları</h2><p class="muted">Kitaplar yayımlanmış gerçek bölümlerden oluşur. Devam eden kitaplarda hedef bölüm sayısı ayrıca gösterilir.</p>${available.length?available.map((b)=>`<div class="item"><h3>${safe(b.title)}</h3><p>${safe(b.trTitle)}</p><p class="muted">${b.chapters.length}/${b.targetChapters} bölüm yayımlandı · ${b.chapters.filter(ch=>completedChapters.includes(ch.id)).length} okundu</p>${b.chapters.map((ch,i)=>`<div class="item row"><span>${i+1}. ${safe(ch.title)}<span class="small"> — ${safe(ch.trTitle)} ${completedChapters.includes(ch.id)?"✓":""}</span></span><button class="secondary" data-book="${safe(b.id)}" data-chapter="${i}">Oku</button></div>`).join("")}</div>`).join(""):"<p>Bu seviyede henüz özgün kitap yayımlanmadı.</p>"}</section>`;
+ c.querySelectorAll("[data-book]").forEach(btn=>btn.addEventListener("click",()=>showBookChapter(btn.dataset.book,Number(btn.dataset.chapter))));
+}
+function showBookChapter(bookId,index){
+ const b=books.find(x=>x.id===bookId);
+ const ch=b?.chapters[index];
+ if(!ch){renderBooks();return;}
+ const c=document.getElementById("content");
+ c.innerHTML=`<section class="panel"><span class="tag">${safe(b.level)} · ${index+1}/${b.chapters.length}</span><h2>${safe(ch.title)}</h2><p class="muted">${safe(ch.trTitle)}</p><button class="secondary" id="chapterAudio">▶ İngilizce dinle</button><p class="story" lang="en">${safe(ch.en)}</p><details><summary>Türkçe çeviri</summary><p class="story" lang="tr">${safe(ch.tr)}</p></details><h3>Yeni kelimeler</h3>${ch.words.map(w=>`<div class="item row"><span>${safe(w[0])} — ${safe(w[1])}</span><button class="secondary" data-vocab="${safe(w[0])}">▶ Dinle</button></div>`).join("")}<h3>Okuduğunu anlama</h3>${ch.questions.map((q,i)=>renderPractice(q,i)).join("")}<p><button class="primary" id="chapterDone">${completedChapters.includes(ch.id)?"Okundu ✓":"Bölümü tamamla"}</button></p><p class="row"><button class="secondary" id="chapterBack">Kitap listesi</button>${index+1<b.chapters.length?'<button class="secondary" id="chapterNext">Sonraki bölüm</button>':""}</p></section>`;
+ c.querySelector("#chapterAudio").addEventListener("click",()=>speak(ch.en));
+ c.querySelectorAll("[data-vocab]").forEach(btn=>btn.addEventListener("click",()=>speak(btn.dataset.vocab)));
+ bindPractice(ch.questions);
+ c.querySelector("#chapterDone").addEventListener("click",()=>{
+  if(!completedChapters.includes(ch.id)){
+   const next=[...completedChapters,ch.id];
+   try{localStorage.setItem("ee_completed_chapters",JSON.stringify(next));completedChapters=next;}
+   catch(error){alert("İlerleme kaydedilemedi. Tarayıcı depolamasını kontrol et.");return;}
+  }
+  c.querySelector("#chapterDone").textContent="Okundu ✓";
+ });
+ c.querySelector("#chapterBack").addEventListener("click",renderBooks);
+ c.querySelector("#chapterNext")?.addEventListener("click",()=>showBookChapter(bookId,index+1));
+}
+
 function lesson(l,i){
 let x=courses[l][i],id=l+"-"+i;
 document.getElementById("content").innerHTML=`<div class="panel"><span class="tag">${l} LESSON</span><h2>${x[0]}</h2><p class="muted">${x[1]}</p><p>${x[2]}</p><div class="panel"><h3>${x[3]}</h3><p>${x[4]}</p><p class="muted">Örnek: ${x[5]}</p><button class="secondary" onclick="speak(${JSON.stringify(x[3]).replace(/"/g,'&quot;')})">▶ Telaffuzu dinle</button></div>${renderDetailedLesson(id)}<button class="primary" onclick="done('${id}')">Dersi tamamla</button><button class="secondary" onclick="show('lessons')">Derslere dön</button></div>`;
