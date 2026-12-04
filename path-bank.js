@@ -1,0 +1,1005 @@
+/* EMRE ENGLISH: özgün öğrenme yolu içerikleri. */
+globalThis.EE_PATH_BANK = {
+  "A1": [
+    {
+      "id": "A1-path-1",
+      "title": "Merhaba, ben Emre",
+      "goal": "Selam ver, adını söyle ve birine nasıl olduğunu sor.",
+      "example": [
+        "Hi! My name is Emre. Nice to meet you.",
+        "Merhaba! Benim adım Emre. Tanıştığımıza memnun oldum."
+      ],
+      "exercises": [
+        {
+          "kind": "choose",
+          "question": "Biriyle ilk kez karşılaştın. “Tanıştığımıza memnun oldum” de.",
+          "options": [
+            "Good night.",
+            "See you yesterday.",
+            "Nice to meet you."
+          ],
+          "correct": 2,
+          "explanation": "Nice to meet you ilk tanışmada kullanılır. Good night gece ayrılırken söylenir."
+        },
+        {
+          "kind": "meaning",
+          "question": "“My name is Ada.” ne demek?",
+          "options": [
+            "Benim adım Ada.",
+            "Onun adı Ada.",
+            "Ada’nın adı ne?"
+          ],
+          "correct": 0,
+          "explanation": "My benim demektir. My name is ile kendini tanıtırsın."
+        },
+        {
+          "kind": "reply",
+          "question": "“How are you?” sorusuna uygun yanıtı seç.",
+          "options": [
+            "I’m from Ankara.",
+            "I’m fine, thanks.",
+            "I am a pencil."
+          ],
+          "correct": 1,
+          "explanation": "How are you nasıl olduğunu sorar. I’m fine, thanks iyiyim, teşekkürler demektir."
+        },
+        {
+          "kind": "complete",
+          "question": "Kendini tanıt: Hello! I ___ Emre.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "correct": 2,
+          "explanation": "I ile am kullanılır. Kısaca I’m diyebilirsin."
+        }
+      ]
+    },
+    {
+      "id": "A1-path-2",
+      "title": "Ailem ve günlük hayat",
+      "goal": "Bir aile üyesini tanıt ve günlük bir alışkanlığını anlat.",
+      "example": [
+        "My sister makes breakfast at seven.",
+        "Kız kardeşim saat yedide kahvaltı hazırlar."
+      ],
+      "exercises": [
+        {
+          "kind": "complete",
+          "question": "My father ___ tea every morning.",
+          "options": [
+            "drinks",
+            "drink",
+            "drinking"
+          ],
+          "correct": 0,
+          "explanation": "My father, he gibi tekil bir öznedir; geniş zamanda drink fiili -s alır."
+        },
+        {
+          "kind": "meaning",
+          "question": "“I go home after school.” ne demek?",
+          "options": [
+            "Okuldan önce eve giderim.",
+            "Okuldan sonra eve giderim.",
+            "Evden okula giderim."
+          ],
+          "correct": 1,
+          "explanation": "After sonra demektir. Go home eve gitmek; go to school okula gitmek."
+        },
+        {
+          "kind": "choose",
+          "question": "“Bu benim kız kardeşim” cümlesini seç.",
+          "options": [
+            "These are my sisters.",
+            "This is your sister.",
+            "This is my sister."
+          ],
+          "correct": 2,
+          "explanation": "This tek bir yakındaki kişiyi, my konuşanın aile bağını belirtir."
+        },
+        {
+          "kind": "reply",
+          "question": "“What time do you get up?” sorusuna saat yedi diye yanıt ver.",
+          "options": [
+            "At seven.",
+            "On Monday.",
+            "With my brother."
+          ],
+          "correct": 0,
+          "explanation": "What time saat sorar. Saatten önce at kullanılır."
+        }
+      ]
+    },
+    {
+      "id": "A1-path-3",
+      "title": "Bir şey rica et",
+      "goal": "Bir içecek iste, miktarı belirt ve teşekkür et.",
+      "example": [
+        "Can I have two cups of tea, please?",
+        "İki fincan çay alabilir miyim lütfen?"
+      ],
+      "exercises": [
+        {
+          "kind": "choose",
+          "question": "Bir bardak suyu nazikçe iste.",
+          "options": [
+            "Can you be a glass of water?",
+            "Can I have a glass of water, please?",
+            "Where is your glass of water?"
+          ],
+          "correct": 1,
+          "explanation": "Can I have…? bir şey istemek için kullanılan kalıptır."
+        },
+        {
+          "kind": "complete",
+          "question": "I’d like ___ sandwich, please.",
+          "options": [
+            "an",
+            "two",
+            "a"
+          ],
+          "correct": 2,
+          "explanation": "Sandwich tekil ve ünsüz sesle başlar: a sandwich. Two ile sandwiches gerekir."
+        },
+        {
+          "kind": "meaning",
+          "question": "“That’s all, thank you.” sipariş sonunda ne demek?",
+          "options": [
+            "Hepsi bu, teşekkür ederim.",
+            "Hepsini istiyorum, teşekkür ederim.",
+            "Henüz karar vermedim."
+          ],
+          "correct": 0,
+          "explanation": "That’s all, daha fazla sipariş vermeyeceğini bildirir."
+        },
+        {
+          "kind": "reply",
+          "question": "“Would you like milk in your tea?” Süt istemediğini kibarca söyle.",
+          "options": [
+            "Yes, please.",
+            "No, thank you.",
+            "You’re welcome."
+          ],
+          "correct": 1,
+          "explanation": "Teklifi reddederken No, thank you. kullanabilirsin."
+        }
+      ]
+    }
+  ],
+  "A2": [
+    {
+      "id": "A2-path-1",
+      "title": "Hafta sonunu planla",
+      "goal": "Geçen hafta yaptığın bir şeyi ve gelecek hafta sonu için niyetini ayırt et.",
+      "example": [
+        "We stayed in last weekend, but we’re going out this Saturday.",
+        "Geçen hafta sonu evde kaldık, ama bu cumartesi dışarı çıkıyoruz."
+      ],
+      "exercises": [
+        {
+          "kind": "complete",
+          "question": "We’re ___ to visit the museum on Saturday.",
+          "options": [
+            "going",
+            "go",
+            "went"
+          ],
+          "correct": 0,
+          "explanation": "We’re going to + yalın fiil, önceden düşünülen bir planı anlatır."
+        },
+        {
+          "kind": "meaning",
+          "question": "“I’d rather go in the morning.” ne demek?",
+          "options": [
+            "Dün sabah gittim.",
+            "Sabah gitmeyi tercih ederim.",
+            "Sabah gitmem gerekiyor."
+          ],
+          "correct": 1,
+          "explanation": "Would rather + yalın fiil tercih anlatır; gereklilik bildirmez."
+        },
+        {
+          "kind": "reply",
+          "question": "“What did you do last weekend?” sorusuna geçmişte yaptığın bir şeyi söyle.",
+          "options": [
+            "We’re going to visit a museum.",
+            "We usually visit museums.",
+            "We visited a museum."
+          ],
+          "correct": 2,
+          "explanation": "Did ve last weekend geçmişi işaret eder. Visited bitmiş bir ziyareti anlatır."
+        },
+        {
+          "kind": "choose",
+          "question": "“Hava iyiyse dışarıda yemek yeriz.” cümlesini seç.",
+          "options": [
+            "If the weather is good, we’ll eat outside.",
+            "If the weather was good, we ate outside yesterday.",
+            "We’ll eat inside even if the weather is good."
+          ],
+          "correct": 0,
+          "explanation": "Olası gelecek koşulu present simple ile, sonuç will ile kurulur."
+        }
+      ]
+    },
+    {
+      "id": "A2-path-2",
+      "title": "Menüden seç",
+      "goal": "Menüde iki seçeneği karşılaştır ve nazikçe sipariş ver.",
+      "example": [
+        "The soup is cheaper than the salad, but I’d like the salad.",
+        "Çorba salatadan daha ucuz ama ben salata istiyorum."
+      ],
+      "exercises": [
+        {
+          "kind": "complete",
+          "question": "The chicken is ___ expensive than the soup.",
+          "options": [
+            "most",
+            "more",
+            "much"
+          ],
+          "correct": 1,
+          "explanation": "Uzun sıfatlarda iki şeyi karşılaştırırken more + sıfat + than kullanılır."
+        },
+        {
+          "kind": "meaning",
+          "question": "“Which dish is less spicy?” ne soruyor?",
+          "options": [
+            "Hangi yemek en acılı?",
+            "Hangi yemek daha sıcak?",
+            "Hangi yemek daha az acılı?"
+          ],
+          "correct": 2,
+          "explanation": "Less spicy iki seçenek arasında acının daha düşük olduğunu sorar; spicy ısı değil baharatla ilgilidir."
+        },
+        {
+          "kind": "reply",
+          "question": "“Are you ready to order?” sorusuna çorba isteyerek yanıt ver.",
+          "options": [
+            "Yes. Could I have the soup, please?",
+            "Yes. I don’t eat soup.",
+            "No, I ordered yesterday."
+          ],
+          "correct": 0,
+          "explanation": "Could I have ile nazikçe sipariş verirsin; ready to order siparişe hazır olmayı sorar."
+        },
+        {
+          "kind": "choose",
+          "question": "Hesabı ancak yemeğin sonunda iste.",
+          "options": [
+            "Could we have the menu first?",
+            "Could we have the bill, please?",
+            "Would you like our bill?"
+          ],
+          "correct": 1,
+          "explanation": "Bill ödenecek hesaptır. Menu yemek listesidir."
+        }
+      ]
+    },
+    {
+      "id": "A2-path-3",
+      "title": "Yolda bir aksilik",
+      "goal": "Gecikmeyi açıkla ve bir sonraki bağlantıyı sor.",
+      "example": [
+        "We missed our train, so we took a bus.",
+        "Trenimizi kaçırdık, bu yüzden otobüse bindik."
+      ],
+      "exercises": [
+        {
+          "kind": "complete",
+          "question": "I ___ my bus this morning. (Otobüsümü kaçırdım.)",
+          "options": [
+            "lost",
+            "left",
+            "missed"
+          ],
+          "correct": 2,
+          "explanation": "Bir taşıta yetişemediğinde miss kullanılır. Lose kaybetmek, leave ayrılmak demek."
+        },
+        {
+          "kind": "reply",
+          "question": "Tren iptal edildi. Bir sonraki trenin saatini sor.",
+          "options": [
+            "What time is the next train?",
+            "What time was the last train?",
+            "Where did you buy that train?"
+          ],
+          "correct": 0,
+          "explanation": "Next train bir sonraki seferi sorar; last train önceki veya son seferi belirtir."
+        },
+        {
+          "kind": "meaning",
+          "question": "“The bus is running ten minutes late.” ne demek?",
+          "options": [
+            "Otobüs on dakika önce kalktı.",
+            "Otobüs on dakika gecikiyor.",
+            "Otobüs yolculuğu on dakika sürüyor."
+          ],
+          "correct": 1,
+          "explanation": "Running late, programın gerisinde olmak anlamına gelir; yolculuğun süresini vermez."
+        },
+        {
+          "kind": "choose",
+          "question": "Gecikmenin sonucunu bağla: “Tren gecikti, bu yüzden taksi tuttuk.”",
+          "options": [
+            "The train was late because we took a taxi.",
+            "The train was late, but we were early for it.",
+            "The train was late, so we took a taxi."
+          ],
+          "correct": 2,
+          "explanation": "So sonuç bildirir. Because ile taksiye binmek yanlışlıkla gecikmenin nedeni oluyor."
+        }
+      ]
+    }
+  ],
+  "B1": [
+    {
+      "id": "B1-path-1",
+      "title": "Deneyimini anlat, görüşünü savun",
+      "goal": "Önce bir deneyim paylaş, ardından görüşünü somut bir gerekçeyle destekle.",
+      "example": [
+        "I’ve tried both methods. I prefer the second because it saves time.",
+        "İki yöntemi de denedim. İkincisini tercih ediyorum, çünkü zaman kazandırıyor."
+      ],
+      "exercises": [
+        {
+          "kind": "choose",
+          "question": "“Hiç yurt dışında çalıştın mı?” cümlesini seç.",
+          "options": [
+            "Have you worked abroad last year?",
+            "Have you ever worked abroad?",
+            "Did you never worked abroad?"
+          ],
+          "correct": 1,
+          "explanation": "Belirli bir zaman verilmeden deneyim soruluyorsa have you ever + past participle kullanılır."
+        },
+        {
+          "kind": "complete",
+          "question": "I’ve visited Izmir twice. I ___ there most recently in April.",
+          "options": [
+            "have gone",
+            "going",
+            "went"
+          ],
+          "correct": 2,
+          "explanation": "In April bitmiş belirli bir zamanı gösterdiği için went uygundur."
+        },
+        {
+          "kind": "reply",
+          "question": "“Why do you prefer short meetings?” sorusuna bir gerekçe sun.",
+          "options": [
+            "Because a clear agenda helps us make decisions faster.",
+            "I prefer them, and that is my opinion.",
+            "I went to a meeting on Monday."
+          ],
+          "correct": 0,
+          "explanation": "Why sorusuna because ile neden ver. Somut bir sonuç, görüşü destekler."
+        },
+        {
+          "kind": "meaning",
+          "question": "“I’m not convinced it will help.” ne ima ediyor?",
+          "options": [
+            "İşe yaramayacağını kanıtladım.",
+            "İşe yarayacağına ikna olmuş değilim.",
+            "Bunun işe yarayacağından eminim."
+          ],
+          "correct": 1,
+          "explanation": "Not convinced şüpheyi anlatır; tersinin kesin olduğunu söylemez."
+        }
+      ]
+    },
+    {
+      "id": "B1-path-2",
+      "title": "Geri bildirimi eyleme dönüştür",
+      "goal": "Saygılı geri bildirim ver, bir düzeltme öner ve ne zaman tamamlanacağını sor.",
+      "example": [
+        "Your opening is clear. Could you add an example to the conclusion?",
+        "Girişin açık. Sonuç bölümüne bir örnek ekleyebilir misin?"
+      ],
+      "exercises": [
+        {
+          "kind": "reply",
+          "question": "Arkadaşının denemesi açık ama bir örnek eksik. Yararlı yorum hangisi?",
+          "options": [
+            "This is bad. Start again.",
+            "Your example explains the point well.",
+            "Your point is clear. An example would make it easier to follow."
+          ],
+          "correct": 2,
+          "explanation": "İyi geri bildirim belirli bir gözlem ve uygulanabilir öneri içerir."
+        },
+        {
+          "kind": "complete",
+          "question": "Let’s meet tomorrow to go ___ the notes together.",
+          "options": [
+            "over",
+            "off",
+            "behind"
+          ],
+          "correct": 0,
+          "explanation": "Go over bir metni veya notları gözden geçirmek ve incelemek demektir."
+        },
+        {
+          "kind": "meaning",
+          "question": "“Could you be more specific?” ne anlama gelir?",
+          "options": [
+            "Daha kısa sürede bitirir misin?",
+            "Daha somut ayrıntı verebilir misin?",
+            "Daha yüksek sesle konuşur musun?"
+          ],
+          "correct": 1,
+          "explanation": "Specific, genel kalmak yerine belirli bir ayrıntı vermek anlamına gelir."
+        },
+        {
+          "kind": "choose",
+          "question": "İki kişinin sırayla birbirine yardım ettiğini söyle.",
+          "options": [
+            "They help themselves.",
+            "They are helped only by the teacher.",
+            "They help each other."
+          ],
+          "correct": 2,
+          "explanation": "Each other karşılıklı eylem bildirir. Themselves, eylemi yapanların kişinin kendi kendine yaptığı eylemi anlatır."
+        }
+      ]
+    },
+    {
+      "id": "B1-path-3",
+      "title": "Dijital bir sorunu tarif et",
+      "goal": "Bir uygulama sorununu net biçimde anlat ve yardım talep et.",
+      "example": [
+        "The calendar works on my laptop, but it doesn’t sync to my phone.",
+        "Takvim dizüstü bilgisayarımda çalışıyor ama telefonumla eşitlenmiyor."
+      ],
+      "exercises": [
+        {
+          "kind": "meaning",
+          "question": "“The file won’t open.” ne demek?",
+          "options": [
+            "Dosya açılmıyor.",
+            "Dosyayı açmayacağım.",
+            "Dosya çok büyük."
+          ],
+          "correct": 0,
+          "explanation": "Won’t burada bir cihaz veya dosyanın beklenen işi yapmamasını anlatır; boyutunu belirtmez."
+        },
+        {
+          "kind": "complete",
+          "question": "The update allows users ___ their work offline.",
+          "options": [
+            "save",
+            "to save",
+            "saving"
+          ],
+          "correct": 1,
+          "explanation": "Allow + kişi + to + fiil kullanılır: allows users to save."
+        },
+        {
+          "kind": "reply",
+          "question": "“What happened after you clicked Save?” Sorunu tarif et.",
+          "options": [
+            "I like the new design.",
+            "Where can I buy the app?",
+            "An error message appeared, and my draft disappeared."
+          ],
+          "correct": 2,
+          "explanation": "Soruda bir adımın ardından ne olduğu soruluyor. Hata mesajı ve kaybolan taslak somut ayrıntılardır."
+        },
+        {
+          "kind": "choose",
+          "question": "Gerçek bildirim ile çıkarımı ayıran cümle hangisi?",
+          "options": [
+            "The app closed twice. I think the update may be related.",
+            "The new update definitely caused every issue.",
+            "The app is the worst one ever."
+          ],
+          "correct": 0,
+          "explanation": "İlk cümle gözlemi söyleyip sonraki cümlede nedeni olasılık olarak bildirir."
+        }
+      ]
+    }
+  ],
+  "B2": [
+    {
+      "id": "B2-path-1",
+      "title": "İş yerinde enerji önerisi",
+      "goal": "Önerinin etkisini koşula bağla, maliyet ve zaman dengesini açıkla.",
+      "example": [
+        "If we replace the old lights, we could cut energy use without changing working hours.",
+        "Eski lambaları değiştirirsek çalışma saatlerini değiştirmeden enerji tüketimini azaltabiliriz."
+      ],
+      "exercises": [
+        {
+          "kind": "complete",
+          "question": "If the test ___ successful, we’ll extend the project.",
+          "options": [
+            "will be",
+            "would be",
+            "is"
+          ],
+          "correct": 2,
+          "explanation": "Gerçekçi bir gelecek koşulu için if bölümünde present simple kullanılır."
+        },
+        {
+          "kind": "meaning",
+          "question": "“We might have to postpone the rollout.” ne bildirir?",
+          "options": [
+            "Uygulamayı ertelememiz gerekebilir.",
+            "Uygulamayı kesinlikle iptal ettik.",
+            "Uygulama zamanından önce başladı."
+          ],
+          "correct": 0,
+          "explanation": "Might have to olası bir zorunluluğu anlatır; kesin karar veya iptal değildir."
+        },
+        {
+          "kind": "reply",
+          "question": "“What’s the drawback of changing all the lights at once?” sorusuna bir sakınca belirt.",
+          "options": [
+            "The savings would begin sooner.",
+            "The initial cost would be higher.",
+            "We can measure the savings later."
+          ],
+          "correct": 1,
+          "explanation": "Drawback olumsuz yönü sorar. Başlangıç maliyetinin yükselmesi bu seçeneğin sakıncasıdır."
+        },
+        {
+          "kind": "choose",
+          "question": "Pilotu büyütme kararının henüz verilmediğini vurgula.",
+          "options": [
+            "Savings prove the rollout will happen automatically.",
+            "The pilot won’t be reviewed again.",
+            "The pilot produced savings, but expansion still depends on funding."
+          ],
+          "correct": 2,
+          "explanation": "İlk seçenek gerçekleşmiş sonucu, gelecekteki koşula bağlı karardan ayırır."
+        }
+      ]
+    },
+    {
+      "id": "B2-path-2",
+      "title": "Haberi kültürel bağlamıyla oku",
+      "goal": "Bir iddiayı kaynağına bağla ve genelleme yapmadan karşılaştır.",
+      "example": [
+        "The article describes one region, whereas the survey covers several communities.",
+        "Makale bir bölgeyi anlatırken anket birkaç topluluğu kapsıyor."
+      ],
+      "exercises": [
+        {
+          "kind": "choose",
+          "question": "Kaynağa atıf yap ve kesinlik iddiasında bulunma.",
+          "options": [
+            "The local paper reported that the ceremony had been canceled.",
+            "Everyone knows the ceremony was canceled on purpose.",
+            "The ceremony was canceled, unquestionably."
+          ],
+          "correct": 0,
+          "explanation": "Reported that atfı açıkça gösterir; haberin doğruluğunu garanti etmez."
+        },
+        {
+          "kind": "meaning",
+          "question": "“The custom is common in some settings.” ne demek?",
+          "options": [
+            "Bu gelenek her yerde zorunlu.",
+            "Bu gelenek bazı ortamlarda yaygın.",
+            "Bu geleneği hiç kimse uygulamıyor."
+          ],
+          "correct": 1,
+          "explanation": "Some settings, genellemeyi belirli ortamlarda geçerli olacak şekilde sınırlar."
+        },
+        {
+          "kind": "complete",
+          "question": "The documentary follows two families, ___ the report draws on a larger survey.",
+          "options": [
+            "therefore",
+            "because of",
+            "whereas"
+          ],
+          "correct": 2,
+          "explanation": "Whereas iki farklı kapsamı karşılaştırır. Therefore bir sonuç bildirir."
+        },
+        {
+          "kind": "reply",
+          "question": "“Do these two interviews prove that all residents agree?” sorusuna doğru yanıtı seç.",
+          "options": [
+            "No. They illustrate two views but cannot represent everyone.",
+            "Yes. Two people always represent an entire town.",
+            "No. Interviews can never reveal any useful views."
+          ],
+          "correct": 0,
+          "explanation": "Örnekler görüşleri gösterebilir; bu onları temsil gücü yüksek kanıt yapmaz."
+        }
+      ]
+    },
+    {
+      "id": "B2-path-3",
+      "title": "Bir arızaya çözüm öner",
+      "goal": "Geçici çözüm ve kalıcı çözüm arasında tercihini gerekçelendir.",
+      "example": [
+        "A temporary workaround would restore access while we investigate the cause.",
+        "Geçici bir çözüm, nedeni araştırırken erişimi geri getirebilir."
+      ],
+      "exercises": [
+        {
+          "kind": "meaning",
+          "question": "“We’ve narrowed the problem down to one step.” ne demek?",
+          "options": [
+            "Sorunu tümüyle ortadan kaldırdık.",
+            "Problemin kaynağını tek bir adıma kadar daralttık.",
+            "Sorunu görmezden geldik."
+          ],
+          "correct": 1,
+          "explanation": "Narrow down seçenek alanını daraltmaktır; henüz tam çözüm olduğunu söylemez."
+        },
+        {
+          "kind": "complete",
+          "question": "The workaround will help ___ we find a permanent fix.",
+          "options": [
+            "despite",
+            "therefore",
+            "while"
+          ],
+          "correct": 2,
+          "explanation": "While, kalıcı çözüm aranırken geçici çözümün aynı dönemde işe yarayacağını belirtir."
+        },
+        {
+          "kind": "reply",
+          "question": "“Which option is safer if we can’t interrupt service today?”",
+          "options": [
+            "Let’s test the change separately before replacing the system.",
+            "Let’s replace everything during the busiest hour.",
+            "Let’s remove the backup to save time."
+          ],
+          "correct": 0,
+          "explanation": "Ayrı test, hizmeti kesmeden yeni seçeneği denemeye olanak verir."
+        },
+        {
+          "kind": "choose",
+          "question": "Henüz doğrulanmamış bir açıklamayı temkinli ifade et.",
+          "options": [
+            "The settings undoubtedly caused every failure.",
+            "One possible explanation is a mismatch between the two settings.",
+            "There is no need to check the settings."
+          ],
+          "correct": 1,
+          "explanation": "Possible, açıklamanın doğrulanmış neden değil bir olasılık olduğunu gösterir."
+        }
+      ]
+    }
+  ],
+  "C1": [
+    {
+      "id": "C1-path-1",
+      "title": "İddiayı kanıta göre tart",
+      "goal": "Akademik bir iddiayı kanıtın kapsamıyla sınırla ve değerlendirme ölçütü belirt.",
+      "example": [
+        "The findings are consistent with the hypothesis, but they do not confirm it.",
+        "Bulgular hipotezle uyumlu, ancak hipotezi doğrulamıyor."
+      ],
+      "exercises": [
+        {
+          "kind": "choose",
+          "question": "Sınırlı bir gözlemsel çalışmanın sonucunu hangisi ölçülü sunar?",
+          "options": [
+            "Within this sample, the results suggest a link.",
+            "The study establishes a universal cause.",
+            "No further investigation is necessary."
+          ],
+          "correct": 0,
+          "explanation": "Within this sample kapsamı sınırlar; suggest bir ilişkinin olası olduğunu gösterir."
+        },
+        {
+          "kind": "meaning",
+          "question": "“This does not preclude an alternative explanation.” ne demek?",
+          "options": [
+            "Bu, başka açıklamaları geçersiz kılar.",
+            "Bu, başka bir açıklamayı dışlamaz.",
+            "Bu, bir açıklamayı kesinleştirir."
+          ],
+          "correct": 1,
+          "explanation": "Preclude bir olasılığı dışlamak demektir. Does not olumsuzluğu onu açık bırakır."
+        },
+        {
+          "kind": "complete",
+          "question": "The evidence is compatible ___ two competing explanations.",
+          "options": [
+            "to",
+            "at",
+            "with"
+          ],
+          "correct": 2,
+          "explanation": "Compatible with, iki şeyin birbiriyle bağdaşmasını anlatan yerleşik edatlı kullanımdır."
+        },
+        {
+          "kind": "reply",
+          "question": "Örneklemin tek bir şehirden geldiğini söyleyerek bir sınırlama ekle.",
+          "options": [
+            "The result may not generalize beyond the city studied.",
+            "This proves everyone outside the city behaves differently.",
+            "The city clearly invalidates the entire result."
+          ],
+          "correct": 0,
+          "explanation": "Sınırlı örneklem genellenebilirliği kısıtlar; sonucu doğrudan geçersiz kılmaz."
+        }
+      ]
+    },
+    {
+      "id": "C1-path-2",
+      "title": "Benzer kavramları ayır",
+      "goal": "Araştırma önerisinde olasılık, uygulanabilirlik ve tercih edilirliği birbirine karıştırma.",
+      "example": [
+        "The survey is feasible, although it may not capture every relevant factor.",
+        "Anket yapılabilir, ancak ilgili her etkeni kapsamayabilir."
+      ],
+      "exercises": [
+        {
+          "kind": "meaning",
+          "question": "“The option is feasible but not necessarily desirable.” ne anlama gelir?",
+          "options": [
+            "Seçenek uygulanamaz ama herkes onu istiyor.",
+            "Seçenek uygulanabilir ama tercih edilir olmak zorunda değil.",
+            "Seçenek hem zorunlu hem kusursuz."
+          ],
+          "correct": 1,
+          "explanation": "Feasible uygulanabilirliği, desirable ise istenir olmayı değerlendirir."
+        },
+        {
+          "kind": "complete",
+          "question": "One possible confounder is age; we should account ___ it in the analysis.",
+          "options": [
+            "on",
+            "out",
+            "for"
+          ],
+          "correct": 2,
+          "explanation": "Account for bu bağlamda bir etkeni hesaba katmak demektir."
+        },
+        {
+          "kind": "reply",
+          "question": "“Does the association establish causation?” sorusuna karşılık ver.",
+          "options": [
+            "No. The variables may both depend on another factor.",
+            "Yes. Any correlation proves the direction of an effect.",
+            "No. An association means the variables are completely unrelated."
+          ],
+          "correct": 0,
+          "explanation": "Bağlantı varsa üçüncü bir etken hâlâ mümkün; ilişkinin yönü veya nedeni tek başına bilinmez."
+        },
+        {
+          "kind": "choose",
+          "question": "Bir çalışmanın zayıflığını belirtirken yararını da koru.",
+          "options": [
+            "Because it has a limitation, the study has no value at all.",
+            "Despite its limitations, the study provides a useful starting point.",
+            "Its usefulness proves it has no limitations."
+          ],
+          "correct": 1,
+          "explanation": "Despite karşıtlığı korur; bir çalışma hem yararlı hem sınırlı olabilir."
+        }
+      ]
+    },
+    {
+      "id": "C1-path-3",
+      "title": "Net ve ölçülü iş iletişimi",
+      "goal": "Bir kararı, bağlamı ve teslim tarihini anlaşılır bir mesajla ilet.",
+      "example": [
+        "Could you send a revised draft by Thursday so we can review it together?",
+        "Birlikte inceleyebilmemiz için güncellenmiş taslağı en geç perşembe gönderir misin?"
+      ],
+      "exercises": [
+        {
+          "kind": "meaning",
+          "question": "“I’ll follow up if anything remains unresolved.” ne demek?",
+          "options": [
+            "Henüz sorun çıkmadan tüm işi devredeceğim.",
+            "Hiçbir konuyu yeniden ele almayacağım.",
+            "Çözülmemiş bir konu kalırsa onunla tekrar ilgileneceğim."
+          ],
+          "correct": 2,
+          "explanation": "Follow up, bir konunun sonucunu daha sonra yeniden kontrol etmektir."
+        },
+        {
+          "kind": "complete",
+          "question": "Please let me know ___ the new deadline poses a problem.",
+          "options": [
+            "if",
+            "despite",
+            "therefore"
+          ],
+          "correct": 0,
+          "explanation": "If, yeni son tarihin sorun olup olmadığını bildirmeyi isteyen dolaylı soru kurar."
+        },
+        {
+          "kind": "choose",
+          "question": "Sorumlu kişiyi ve zamanı tek anlamlı belirten cümleyi seç.",
+          "options": [
+            "Could he send it to him later?",
+            "Could Deniz send the figures to Mert by noon?",
+            "Could the figures be shared at some point?"
+          ],
+          "correct": 1,
+          "explanation": "İsimler ve by noon ifadesi kimden kime, ne zaman sorularını yanıtlar."
+        },
+        {
+          "kind": "reply",
+          "question": "Bir öneriye önce katıldığın yönü belirt, sonra çekinceni dile getir.",
+          "options": [
+            "The format is perfect because I don’t like it.",
+            "I have no concerns. We should reject the idea immediately.",
+            "The short format works well; I’m concerned, though, that we may miss key context."
+          ],
+          "correct": 2,
+          "explanation": "Though, ilk olumlu değerlendirmeyi silmeden bir çekince ekler."
+        }
+      ]
+    }
+  ],
+  "C2": [
+    {
+      "id": "C2-path-1",
+      "title": "Örtük anlamı tart",
+      "goal": "Ölçülü övgüyü, doğrudan onayı ve dolaylı eleştiriyi ayırt et.",
+      "example": [
+        "The recommendation is not without merit, although its timing remains questionable.",
+        "Önerinin işe yarar yanı var, ancak zamanlaması hâlâ tartışmalı."
+      ],
+      "exercises": [
+        {
+          "kind": "meaning",
+          "question": "“The draft is not entirely unhelpful.” ne ima ediyor?",
+          "options": [
+            "Taslağın hiç yararı olmadığı kesin.",
+            "Taslak bir ölçüde yararlı, ama bu güçlü bir övgü değil.",
+            "Taslağın kusursuz olduğu açık."
+          ],
+          "correct": 1,
+          "explanation": "Çift olumsuzluk sınırlı ve ölçülü bir olumlu değerlendirme yaratır."
+        },
+        {
+          "kind": "choose",
+          "question": "Neden-sonuç varsayımında kesinlik iddiasını abartmayan ifade hangisi?",
+          "options": [
+            "More funding will inevitably solve all obstacles.",
+            "Funding is irrelevant even if cost is the main obstacle.",
+            "If cost is the main obstacle, additional funding might make a difference."
+          ],
+          "correct": 2,
+          "explanation": "If öncülü sınırlar, might sonucu olasılık olarak sunar."
+        },
+        {
+          "kind": "complete",
+          "question": "The decision is open to challenge, ___ its rationale was not fully explained.",
+          "options": [
+            "insofar as",
+            "in spite of",
+            "whenever possible"
+          ],
+          "correct": 0,
+          "explanation": "Insofar as burada kararın hangi bakımdan veya ne ölçüde tartışılabilir olduğunu açıklar."
+        },
+        {
+          "kind": "reply",
+          "question": "“Are you rejecting the proposal altogether?” Tam reddetmediğini, yalnızca kapsamına itiraz ettiğini belirt.",
+          "options": [
+            "Yes. I support it without reservation.",
+            "Not altogether. My objection concerns its scope rather than its aim.",
+            "No. I reject every single element."
+          ],
+          "correct": 1,
+          "explanation": "Rather than iki yönü ayırır. Not altogether tümden reddetmediğini açıkça belirtir."
+        }
+      ]
+    },
+    {
+      "id": "C2-path-2",
+      "title": "Retorik odak ve kesin ifade",
+      "goal": "Karşıtlık vurgusunu çöz ve gönderimi aynı anlama gelecek biçimde netleştir.",
+      "example": [
+        "The objection was directed less at the aim than at the procedure.",
+        "İtiraz amaca değil, daha çok izlenen usule yönelikti."
+      ],
+      "exercises": [
+        {
+          "kind": "choose",
+          "question": "Metinde teleskobu gözlemci kullanıyor. Hangisi tek anlamlı?",
+          "options": [
+            "The observer saw the engineer who was holding the telescope.",
+            "The observer saw the engineer with the telescope.",
+            "Using the telescope, the observer saw the engineer."
+          ],
+          "correct": 2,
+          "explanation": "Using the telescope öbeği ana cümlenin öznesi olan observer’a bağlanır."
+        },
+        {
+          "kind": "meaning",
+          "question": "“The proposal is ambitious rather than impractical.” yazar ne diyor?",
+          "options": [
+            "Öneriyi uygulanamaz diye değil, iddialı diye niteliyor.",
+            "Önerinin yalnızca uygulanamaz olduğunu söylüyor.",
+            "İddialı olan her öneriyi reddediyor."
+          ],
+          "correct": 0,
+          "explanation": "X rather than Y, konuşanın X nitelemesini Y yerine tercih ettiğini gösterir."
+        },
+        {
+          "kind": "complete",
+          "question": "The criticism concerns not so much the outcome ___ the process.",
+          "options": [
+            "than",
+            "as",
+            "that"
+          ],
+          "correct": 1,
+          "explanation": "Not so much X as Y kalıbı odağı ikinci öğeye taşır. Burada as kullanılır."
+        },
+        {
+          "kind": "reply",
+          "question": "Editör “Seda told Ece she would present” cümlesini netleştirmeni istiyor. Sunacak kişi Ece.",
+          "options": [
+            "Seda told Ece that she would present to them.",
+            "Seda told her that she would do it.",
+            "Seda told Ece that Ece would give the presentation."
+          ],
+          "correct": 2,
+          "explanation": "Ece adını yinelemek, she zamirinin kime gönderme yaptığına ilişkin belirsizliği kaldırır."
+        }
+      ]
+    },
+    {
+      "id": "C2-path-3",
+      "title": "Bir metni bağlamıyla yorumla",
+      "goal": "Sözün düz anlamını, yazarın tavrını ve yorum çıkarımını ayrı tut.",
+      "example": [
+        "After listing three failures, she calls the result “less than ideal.”",
+        "Üç başarısızlığı sıraladıktan sonra sonucu “pek de ideal değil” diye niteliyor."
+      ],
+      "exercises": [
+        {
+          "kind": "meaning",
+          "question": "Bu bağlamda “less than ideal” büyük olasılıkla ne yapıyor?",
+          "options": [
+            "Ağır eleştiriyi ölçülü sözlerle aktarıyor.",
+            "Üç başarısızlığı inkâr ediyor.",
+            "Başarıyı koşulsuz kutluyor."
+          ],
+          "correct": 0,
+          "explanation": "Öncesindeki ciddi örnekler, nazik ifadenin bir hafifletme olduğunu düşündürür."
+        },
+        {
+          "kind": "complete",
+          "question": "One reading is plausible, but the passage does not ___ it conclusively.",
+          "options": [
+            "imagine",
+            "establish",
+            "avoid"
+          ],
+          "correct": 1,
+          "explanation": "Establish conclusively kesin olarak ortaya koymak anlamına gelir. Metin bir yorumu destekleyebilir ama kanıtlamayabilir."
+        },
+        {
+          "kind": "choose",
+          "question": "Gözlem ile yorumu birbirinden ayıran cümleyi seç.",
+          "options": [
+            "The narrator is definitely lying every time.",
+            "Changing a subject always proves guilt.",
+            "The narrator changes the subject twice; this may signal discomfort."
+          ],
+          "correct": 2,
+          "explanation": "İlk bölüm kontrol edilebilir bir ayrıntı, may signal ile başlayan bölüm temkinli çıkarımdır."
+        },
+        {
+          "kind": "reply",
+          "question": "“Can we be certain the remark is ironic?” Metin birden fazla yoruma açıksa ne dersin?",
+          "options": [
+            "Not certain. The contrast supports irony, but a literal reading remains possible.",
+            "Yes. Every understated remark must be ironic.",
+            "No. The contrast proves the author is never ironic."
+          ],
+          "correct": 0,
+          "explanation": "İroniyi destekleyen kanıt, başka bir yorumu mutlaka dışlamaz."
+        }
+      ]
+    }
+  ]
+};

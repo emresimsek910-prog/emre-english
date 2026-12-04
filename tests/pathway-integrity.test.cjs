@@ -1,0 +1,74 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const vm=require("node:vm");
+require("../path-bank.js");require("../pathway.js");
+const bank=globalThis.EE_PATH_BANK,model=globalThis.EEPath;
+const lvls=["A1","A2","B1","B2","C1","C2"],keys=new Set(),questions=new Set();
+for(const lv of lvls){
+ const units=model.allUnits(lv);
+ assert.equal(units.length,3);assert.deepEqual(units.flatMap(u=>u.lessons),[0,1,2,3,4]);
+ for(const [i,u] of units.entries()){
+  assert.equal(u.id,lv+"-path-"+(i+1));assert.ok(!keys.has(u.id));keys.add(u.id);
+  assert.match(u.title,/\S/);assert.ok(u.goal.length>18);
+  assert.ok(u.example.length===2&&u.example.every(x=>x.length>5));
+  assert.equal(u.exercises.length,4);
+  assert.ok(new Set(u.exercises.map(q=>q.kind)).size>=3);
+  for(const q of u.exercises){
+   assert.match(q.question,/\S/);assert.ok(!questions.has(q.question));questions.add(q.question);
+   assert.equal(q.options.length,3);assert.equal(new Set(q.options).size,3);
+   assert.ok(Number.isInteger(q.correct)&&q.options[q.correct]&&q.explanation.length>15);
+  }
+ }
+}
+assert.equal(keys.size,18);assert.equal(questions.size,72);
+const u=model.allUnits("A1")[0];
+const legacy=["A1-0","A2-4","C2-9","A1-0"];
+assert.equal(model.assess("A1",legacy,{}).units[0].lessonCount,1);
+assert.equal(model.assess("A1",legacy,{}).next.index,1);
+assert.equal(model.assess("A2",legacy,{}).next.index,0);
+const manualA1=model.normalize({last:{A1:{kind:"lesson",index:4},A2:{kind:"practice",id:u.id}}});
+assert.equal(model.assess("A1",legacy,manualA1).next.index,4);
+assert.equal(manualA1.last.A2,undefined);
+const dirty=model.normalize({drafts:{[u.id]:[99],bad:[0]},best:{[u.id]:99},last:{A1:{kind:"lesson",index:9}}});
+assert.deepEqual(dirty,{drafts:{},best:{},last:{}});
+let state=model.normalize({});
+for(let i=0;i<4;i++){
+ const result=model.answer("A1",u.id,i,u.exercises[i].correct,bank,state);
+ state=result.state;
+ assert.equal(result.finished,i===3);assert.equal(result.score,i+1);
+ if(i<3){
+  assert.equal(model.answer("A1",u.id,i,0,bank,state),null);
+  assert.equal(model.assess("A1",legacy,state).next.kind,"practice");
+  assert.equal(state.drafts[u.id].length,i+1);
+ }
+}
+assert.equal(state.drafts[u.id],undefined);assert.equal(state.best[u.id],4);
+assert.equal(model.assess("A1",["A1-0","A1-1"],state).complete,1);
+assert.equal(model.assess("A1",["A1-0","A1-1"],state).next.index,2);
+assert.equal(model.assess("A1",["A1-0"],state).complete,0);
+const zero=model.normalize({best:{[u.id]:0}});
+assert.equal(model.assess("A1",["A1-0","A1-1"],zero).complete,1);
+const saved=model.merge(state,{drafts:{[u.id]:[1]},best:{[u.id]:2},last:{A1:{kind:"practice",id:u.id}}});
+assert.equal(saved.best[u.id],4);assert.deepEqual(saved.drafts[u.id],[1]);
+assert.deepEqual(model.merge(saved,saved),saved);
+for(const asset of ["./path-bank.js?v=9","./pathway.js?v=9"])assert.ok(fs.readFileSync("sw.js","utf8").includes(asset));
+const html=fs.readFileSync("index.html","utf8");
+const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const m=new Map([["ee_completed",'["A1-0","A2-4"]'],[model.storageKey,JSON.stringify(state)]]);
+const el=()=>({textContent:"",innerHTML:"",querySelector:()=>null,querySelectorAll:()=>[]});
+const nodes={};
+const c=vm.createContext({console,document:{getElementById:id=>(nodes[id]||=(el()))},localStorage:{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)}});
+for(const file of ["path-bank.js","pathway.js","reader.js","exam-bank.js"])vm.runInContext(fs.readFileSync(file,"utf8"),c);
+vm.runInContext(script,c);
+const run=x=>vm.runInContext(x,c);
+assert.equal(run('buildProgressBackup().path.best["A1-path-1"]'),4);
+assert.equal(run('EEPath.getSummary("A1",completed).units[0].lessonCount'),1);
+assert.equal(run('EEReader.books.length'),6);
+assert.equal(run('Object.values(EE_EXAM_BANK).flat().map(s=>s.questions.length).reduce((a,b)=>a+b,0)'),1500);
+assert.equal(run('typeof mergeProgressBackup(parseProgressBackup(JSON.stringify({...buildProgressBackup(),path:undefined})))'),"object");
+assert.equal(run('EEPath.current().best["A1-path-1"]'),4,"Legacy import cannot erase pathway history");
+run('mergeProgressBackup(parseProgressBackup(JSON.stringify({...buildProgressBackup(),path:{best:{"A2-path-1":3}}})))');
+assert.equal(run('EEPath.current().best["A2-path-1"]'),3);assert.equal(run('EEPath.current().best["A1-path-1"]'),4);
+assert.throws(()=>run('parseProgressBackup(JSON.stringify({...buildProgressBackup(),path:[]}))'),/öğrenme yolu/);
+console.log("PASS: 18 units, 72 unique mini-practice questions, old lesson progression, level/resume, completion, safe backup merge and 1500 exam questions.");

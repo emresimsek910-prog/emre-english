@@ -103,3 +103,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 - Altı yeni özgün, üç bölümlük mini kitap ve 12 özgün kısa metin A1–C2 düzeylerine yayıldı. Eski bir kitap, üç bölümü ve altı kısa okuma korundu: 7 kitap, 21 bölüm, 18 kısa metin.
 - Aynı renk ve alt çizgi, çevrilen eşleşmeleri gösterir. Dokunma, Enter veya Boşluk eşleşmeyi seçer. Yeni metinlerde her satırın tam çevirisi ayrı açılabilir; eski kitabın paragraf kimlikleri ve okuma ilerlemesi korundu.
 - Düzey sıralamasında [Avrupa Konseyi CEFR betimleyicileri](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search), konu seçkisinde [MEB İngilizce öğretim programının](https://mufredat.meb.gov.tr/Programlar.aspx?PID=1993) gündelik ve toplumsal temaları yol gösterdi. Metinler özgündür; bunlar resmî düzey onayı değildir.
+
+## A1–C2 öğrenme yolu
+- A1’den C2’ye her seviyede 3 ünite: toplam 18 ünite, mevcut 30 ders ve 72 yeni açıklamalı mini soru. Bu sorular 60 sınav bölümü ve 1.500 soruya ek olarak ayrı bir etkinliktir.
+- Her ünite kısa amaç, iki dilli örnek, bir veya iki ders, kısa alıştırma ve isteğe bağlı konu sınavı içerir. Ünite, ders adımları ve alıştırması tamamlanınca işaretlenir; puan erişimi kilitlemez. Tamamlanan dersler eski yerel kayıtlardan gelir.
+- Önerilen adım ve yarım alıştırmalar bu cihazda saklanır. Öğrenme yolu kayıtları isteğe bağlı v1 yedek alanına eklenir; eski yedekler değişmeden aktarılabilir.

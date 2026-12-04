@@ -99,6 +99,8 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script src="./exam-bank.js?v=8"></script>
 <script src="./reader.js?v=8"></script>
+<script src="./path-bank.js?v=9"></script>
+<script src="./pathway.js?v=9"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
 const storedLevel=localStorage.getItem("ee_level");
@@ -388,19 +390,39 @@ function renderLevels(){
 document.getElementById("levels").innerHTML=levels.map(x=>`<button class="${x===level?'active':''}" onclick="setLevel('${x}')">${x}</button>`).join("");
 document.getElementById("currentLevel").textContent="Seçili seviye: "+level;
 }
-function setLevel(x){level=x;save();renderLevels();show("home")}
+let currentView="home";
+function setLevel(x){
+ if(!levels.includes(x))return;
+ const inPath=currentView==="lessons"||currentView==="pathPractice";
+ level=x;save();renderLevels();show(inPath?"lessons":"home",{focus:inPath});
+}
+function pathContext(){
+ return {level,completed,lessons:courses[level],examIds:new Set(examSections(level).map(s=>s.id)),
+  onPath:()=>show("lessons",{focus:true}),onLesson:i=>lesson(level,i,true),
+  onPractice:id=>{currentView="pathPractice";EEPath.renderPractice(document.getElementById("content"),pathContext(),id)},
+  onExam:id=>{currentView="quiz";startQuiz(id)},onLevel:lv=>setLevel(lv)};
+}
+function resumeCourse(){
+ if(globalThis.EEPath?.has(level))EEPath.resume(pathContext());
+ else show("lessons");
+}
 function done(id){
 if(!completed.includes(id))completed.push(id);
-save();alert("Tebrikler! Ders tamamlandı.");show("lessons");
+save();
+if(globalThis.EEPath?.has(level)){show("lessons",{message:"Ders tamamlandı. Sonraki adıma hazırsın.",focus:true});return}
+alert("Tebrikler! Ders tamamlandı.");show("lessons");
 }
-function show(page){
+function show(page,options={}){
+currentView=page;
 const c=document.getElementById("content");
 if(page==="home"){
 let count=courses[level].filter((_,i)=>completed.includes(level+"-"+i)).length;
 let total=courses[level].length;
-c.innerHTML=`<div class="panel"><h2>Merhaba!</h2><p class="muted">Bugün ${level} seviyesinde çalışmaya devam edebilirsin.</p><div class="row"><strong>${level} tamamlanan ders</strong><strong>${count}/${total}</strong></div><div class="progress"><div style="width:${Math.min(count/Math.max(total,1)*100,100)}%"></div></div><button class="primary" onclick="show('lessons')">Derslere devam et</button></div><div class="panel"><h2>Günün kelimesi</h2><h3>Learning</h3><p class="muted">Öğrenme</p><p>Learning English takes practice.</p></div>`;
+const route=globalThis.EEPath?.has(level)?EEPath.getSummary(level,completed):null;
+c.innerHTML=`<div class="panel"><h2>Merhaba!</h2><p class="muted">Bugün ${level} seviyesinde çalışmaya devam edebilirsin.</p><div class="row"><strong>${level} tamamlanan ders</strong><strong>${count}/${total}</strong></div><div class="progress"><div style="width:${Math.min(count/Math.max(total,1)*100,100)}%"></div></div><button class="primary" onclick="resumeCourse()">${route?safe(EEPath.resumeLabel(route.next,courses[level])):"Derslere devam et"}</button> ${route?`<button class="secondary" onclick="show('lessons',{focus:true})">Öğrenme yolunu gör</button>`:""}</div><div class="panel"><h2>Günün kelimesi</h2><h3>Learning</h3><p class="muted">Öğrenme</p><p>Learning English takes practice.</p></div>`;
 }
 if(page==="lessons"){
+if(globalThis.EEPath?.has(level)){EEPath.render(c,pathContext(),options);return;}
 c.innerHTML=`<div class="panel"><h2>${level} Dersleri</h2><p class="muted">Her dersi tamamladığında ilerlemen kaydedilir.</p>${courses[level].map((x,i)=>{let id=level+"-"+i;return `<div class="item"><div class="row"><strong>${i+1}. ${x[0]}</strong><span class="tag">${completed.includes(id)?"TAMAMLANDI":"DERS"}</span></div><div class="small">${x[1]}</div><button class="secondary" style="margin-top:10px" onclick="lesson('${level}',${i})">Dersi aç</button></div>`}).join("")}</div>`;
 }
 if(page==="words"){
@@ -845,10 +867,13 @@ function bindDetailedLesson(id){
   document.getElementById("lessonFeedback").textContent=(index===d.practice.correct?"Doğru. ":"Tekrar gözden geçir. ")+d.practice.explanation;
  }));
 }
-function lesson(l,i){
-let x=courses[l][i],id=l+"-"+i;
-document.getElementById("content").innerHTML=`<div class="panel"><span class="tag">${l} LESSON</span><h2>${x[0]}</h2><p class="muted">${x[1]}</p><p>${x[2]}</p><div class="panel"><h3>${x[3]}</h3><p>${x[4]}</p><p class="muted">Örnek: ${x[5]}</p><button class="secondary" onclick="speak(${JSON.stringify(x[3]).replace(/"/g,'&quot;')})">▶ Telaffuzu dinle</button></div>${renderDetailedLesson(id)}<button class="primary" onclick="done('${id}')">Dersi tamamla</button><button class="secondary" onclick="show('lessons')">Derslere dön</button></div>`;
+function lesson(l,i,fromPath=false){
+let x=courses[l]?.[i],id=l+"-"+i;
+if(!x)return;
+if(globalThis.EEPath?.has(l))EEPath.recordLesson(l,i);
+document.getElementById("content").innerHTML=`<div class="panel"><span class="tag">${l} LESSON</span><h2 id="lessonHeading" tabindex="-1" lang="en">${x[0]}</h2><p class="muted">${x[1]}</p><p>${x[2]}</p><div class="panel"><h3>${x[3]}</h3><p>${x[4]}</p><p class="muted">Örnek: ${x[5]}</p><button class="secondary" onclick="speak(${JSON.stringify(x[3]).replace(/"/g,'&quot;')})">▶ Telaffuzu dinle</button></div>${renderDetailedLesson(id)}<button class="primary" onclick="done('${id}')">Dersi tamamla</button><button class="secondary" onclick="show('lessons',{focus:true})">Derslere dön</button></div>`;
 bindDetailedLesson(id);
+if(fromPath)document.getElementById("lessonHeading")?.focus();
 }
 function addWord(){
 let w=document.getElementById("newWord").value.trim(),m=document.getElementById("newMeaning").value.trim();
@@ -960,7 +985,7 @@ function showProgress(c){
  const best=attempts.reduce((current,x)=>!current||x.correct/x.total>current.correct/current.total?x:current,null);
  const count=courses[level].filter((_,i)=>completed.includes(level+"-"+i)).length;
  c.innerHTML=`<div class="panel"><h2>${level} öğrenme ilerlemem</h2><div class="item row"><span>Tamamlanan ders</span><strong>${count}/${courses[level].length}</strong></div><div class="item row"><span>Kaydedilen kelime (tüm seviyeler)</span><strong>${saved.length}</strong></div><div class="item row"><span>Tamamlanan sınav</span><strong>${attempts.length}</strong></div><div class="item row"><span>Son sınav</span><strong>${last?last.correct+"/"+last.total:"—"}</strong></div><div class="item row"><span>En iyi sınav</span><strong>${best?best.correct+"/"+best.total:"—"}</strong></div>${legacyScore>0?`<p class="muted">Önceki sürümde biriken doğru cevaplar (seviyesiz): ${legacyScore}</p>`:""}<p class="muted">İlerlemen bu uygulamada yerel tutulur; başka bir tarayıcıya veya Ana Ekran uygulamasına otomatik taşınmayabilir.</p></div>
- <section class="panel"><h2>İlerleme yedeği</h2><p class="muted">Dersleri, kişisel kelimeleri, okunan bölümleri ve sınav sonuçlarını dosyaya kaydet. Dosyayı diğer tarayıcıda ya da Ana Ekran uygulamasında seçip birleştir. Mevcut kayıtları silmez; dosya sunucuya yüklenmez.</p>
+ <section class="panel"><h2>İlerleme yedeği</h2><p class="muted">Dersleri, kişisel kelimeleri, okunan bölümleri, sınav sonuçlarını ve öğrenme yolunu dosyaya kaydet. Dosyayı diğer tarayıcıda ya da Ana Ekran uygulamasında seçip birleştir. Mevcut kayıtları silmez; dosya sunucuya yüklenmez.</p>
  <button id="progressExport" type="button" class="primary">Yedeği indir</button>
  <label for="progressImport">Yedek JSON dosyası seç</label><input id="progressImport" type="file" accept="application/json,.json">
  <button id="progressApply" type="button" class="secondary" disabled>Yedeği birleştir</button>
@@ -984,7 +1009,7 @@ function buildProgressBackup(){
   words:saved.filter(validSavedItem).map(x=>({w:x.w,m:x.m})),
   chapters:readChapters.filter(validChapterId),
   quizzes:quizHistory.filter(validQuizRecord).map(copyQuizRecord),
-  legacyScore:validLegacyScore(legacyScore)?legacyScore:0};
+  legacyScore:validLegacyScore(legacyScore)?legacyScore:0,...(globalThis.EEPath?.has(level)?{path:EEPath.current()}:{})};
 }
 function parseProgressBackup(text){
  let data;
@@ -996,8 +1021,11 @@ function parseProgressBackup(text){
     !Array.isArray(data.quizzes)||!data.quizzes.every(validQuizRecord)||!validLegacyScore(data.legacyScore)){
   throw new Error("Yedek dosyasındaki ilerleme veya kelime kayıtları geçerli değil.");
  }
+ if(data.path!==undefined&&(!data.path||typeof data.path!=="object"||Array.isArray(data.path))){
+  throw new Error("Yedek dosyasındaki öğrenme yolu kaydı geçerli değil.");
+ }
  return {completed:data.completed.slice(),words:data.words.map(x=>({w:x.w,m:x.m})),
-  chapters:data.chapters.slice(),quizzes:data.quizzes.map(copyQuizRecord),legacyScore:data.legacyScore};
+  chapters:data.chapters.slice(),quizzes:data.quizzes.map(copyQuizRecord),legacyScore:data.legacyScore,...(data.path!==undefined&&globalThis.EEPath?.has(level)?{path:EEPath.normalize(data.path)}:{})};
 }
 function mergeQuizBackups(local,other){
  const modern=new Map(),localLegacy=[],otherLegacy=[];
@@ -1034,6 +1062,7 @@ function mergeProgressBackup(data){
   ["ee_read_chapters",JSON.stringify(chapters)],["ee_quiz_history",JSON.stringify(history)],
   ["ee_score",String(legacy)]
  ];
+ if(data.path!==undefined&&globalThis.EEPath?.has(level))deltas.push([EEPath.storageKey,JSON.stringify(EEPath.merge(local.path,data.path))]);
  const written=[];
  try{
   for(const [key,next] of deltas){
@@ -1047,6 +1076,7 @@ function mergeProgressBackup(data){
   throw new Error("Yedek saklanamadı. Tarayıcı depolama alanını kontrol et.");
  }
  completed=complete;saved=savedWords;readChapters=chapters;quizHistory=history;legacyScore=legacy;
+ if(data.path!==undefined)globalThis.EEPath?.refresh();
  return {completed:complete.length-local.completed.length,words:savedWords.length-local.words.length,
   chapters:chapters.length-local.chapters.length,quizzes:history.length-local.quizzes.length};
 }
