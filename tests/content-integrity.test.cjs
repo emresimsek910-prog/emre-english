@@ -7,8 +7,6 @@ const progress = fs.readFileSync("PROGRESS.md", "utf8");
 const script=html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
 assert.ok(script,"Uygulama JavaScript bölümü eksik");
 assert.doesNotThrow(()=>new Function(script),"JavaScript sözdizimi hatası");
-assert.ok(html.includes("quizAnswered=true"),"Sınav çift yanıt engeli eksik");
-assert.ok(html.includes("quizCorrect++"),"Sınav denemesi sayacı eksik");
 assert.ok(html.includes("readAloud"),"Okuma seslendirme düğmesi eksik");
 assert.ok(html.includes("A1-0") && html.includes("renderDetailedLesson(id)"),"A1 ayrıntılı ders eksik");
 assert.ok(html.includes("bindDetailedLesson(id)"),"Ders etkileşimleri eksik");
@@ -21,29 +19,26 @@ assert.ok(html.includes('localStorage.setItem("ee_completed"'),"İlerleme kaydı
 const courses = html.split("const courses={")[1].split("\n};")[0];
 const readings = html.split("const readings={")[1].split("\n};")[0];
 const grammar = html.split("const grammar={")[1].split("\n};")[0];
-const bookCount = 0; // Mevcut kaynakta kitap veri modeli bulunmuyor; kitap sayısı açıkça sıfır.
 let totalLessons=0;
 for(const level of levels) {
  const section = courses.match(new RegExp('(?:^|\\n)'+level+':\\[([\\s\\S]*?)\\n\\]',"m"));
  assert.ok(section,level+" için ders bölümü eksik");
  const lessonCount = (section[1].match(/^\[/gm)||[]).length;
- assert.equal(lessonCount,5,level+" envanterini yeniden ölç ve PROGRESS.md'yi güncelle");
+ assert.ok(lessonCount>=5,level+" seviye dersleri eksilmiş");
  totalLessons+=lessonCount;
  assert.ok(readings.includes(level+':{title:'),level+" okuma eksik");
  assert.ok(grammar.includes(level+':[['),level+" gramer eksik");
 }
-assert.equal(totalLessons,30);
-assert.equal(bookCount,0);
-assert.ok(progress.includes("**30**") && progress.includes("**12.000**"));
+assert.ok(totalLessons>=30);
+assert.ok(progress.includes("**12.000**"));
 assert.ok(progress.includes("TAMAMLANMADI"));
-console.log("PASS: 6 seviye, 30 ders, 6 kısa okuma, 0 kitap, 0 kitap bölümü; ilerleme ve seslendirme kaynakları bulundu.");
 
 const vm=require("node:vm");
 const context=vm.createContext({localStorage:{getItem:()=>null},console});
 const definitions=script.slice(0,script.indexOf("function renderDetailedLesson(id)"));
 vm.runInContext(definitions,context);
 const details=vm.runInContext("lessonDetails",context);
-assert.equal(Object.keys(details).length,5);
+assert.ok(Object.keys(details).length>=5);
 for(let i=0;i<5;i++){
  const d=details["A1-"+i];
  assert.ok(d.objective.length>20 && d.explanation.length>100 && d.grammar.length>40);
@@ -51,4 +46,213 @@ for(let i=0;i<5;i++){
  assert.ok(d.vocabulary.length>=5 && d.vocabulary.every(r=>r.length===4 && r.every(Boolean)));
  assert.ok(d.practice.options[d.practice.correct] && d.practice.explanation.length>20);
 }
-assert.equal(new Set(Object.values(details).map(d=>d.explanation)).size,5);
+assert.equal(new Set(Object.values(details).map(d=>d.explanation)).size,Object.keys(details).length);
+
+const state=new Map();
+function element(dataset={}){
+ return {dataset,events:{},textContent:"",innerHTML:"",classList:{add(){},remove(){},toggle(){}},options:[{textContent:""},{textContent:""},{textContent:""}],focus(){this.focused=true},addEventListener(name,callback){this.events[name]=callback}};
+}
+const ids=new Map();
+const node=id=>{if(!ids.has(id))ids.set(id,element());return ids.get(id)};
+const entry=element({book:"0"});
+const options=[0,1,2].map(i=>element({bookAnswer:String(i)}));
+const root=node("content");
+root.querySelectorAll=selector=>selector==="[data-book]"?[entry]:selector==="[data-book-answer]"||selector===".answer"?options:[];
+root.querySelector=selector=>selector==="[data-book]"?entry:selector==="#readAloud"?node("readAloud"):null;
+let blockedWrite=null;
+function runApp(){
+ const app=vm.createContext({document:{getElementById:node},localStorage:{getItem:k=>state.get(k)??null,setItem:(k,v)=>{if(k===blockedWrite)throw new Error("quota");state.set(k,String(v))},removeItem:k=>state.delete(k)},console});
+ vm.runInContext(fs.readFileSync("reader.js","utf8"),app);
+ vm.runInContext(script,app);
+ return app;
+}
+let app=runApp();
+const catalog=vm.runInContext("books",app);
+assert.ok(catalog.length>=1);
+const bookKeys=new Set(), chapterKeys=new Set(), chapterTexts=new Set();
+const validId=k=>typeof k==="string"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(k);
+for(const book of catalog){
+ assert.ok(validId(book.id)&&levels.includes(book.level)&&book.title&&book.titleTr&&book.summary);
+ assert.ok(!bookKeys.has(book.id));bookKeys.add(book.id);
+ assert.ok(book.chapters.length>=1);
+ for(const ch of book.chapters){
+  assert.ok(validId(ch.id)&&ch.title&&ch.titleTr);
+  const key=book.id+"/"+ch.id;
+  assert.ok(!chapterKeys.has(key));chapterKeys.add(key);
+  assert.ok(ch.paragraphs.length>=2&&ch.paragraphs.every(p=>p.length===2&&p.every(t=>t.trim().length>15)));
+  const reading=ch.paragraphs.map(p=>p[0]).join(" ");
+  assert.ok(!chapterTexts.has(reading));chapterTexts.add(reading);
+  assert.ok(ch.words.length>=3&&ch.words.every(p=>p.length===2&&p.every(t=>t.trim())));
+  assert.ok(ch.question.prompt&&ch.question.options.length>=2&&Number.isInteger(ch.question.answer)&&ch.question.options[ch.question.answer]&&ch.question.why);
+ }
+}
+for(const level of levels){
+ const fields=progress.split("\n").find(line=>line.startsWith("| "+level+" |"))?.split("|").map(s=>s.trim());
+ assert.ok(fields,level+" ilerleme tablosunda bulunamadı");
+ assert.equal(Number(fields[2]),vm.runInContext("courses["+JSON.stringify(level)+"].length",app));
+ assert.equal(Number(fields[4]),catalog.filter(b=>b.level===level).length);
+ assert.equal(Number(fields[6]),catalog.filter(b=>b.level===level).reduce((n,b)=>n+b.chapters.length,0));
+ assert.equal(Number(fields[8]),1+vm.runInContext("EEReader.shorts.filter(x=>x.level==="+JSON.stringify(level)+").length",app));
+}
+const nav=html.match(/<button onclick="(show\('books'\))">/);
+assert.ok(nav,"Kitaplık ana menüden açılmalı");
+const showLibrary=()=>vm.runInContext(nav[1],app);
+showLibrary();assert.match(root.innerHTML,/The Blue Bag/);
+entry.events.click();assert.match(root.innerHTML,/At the Station/);assert.match(root.innerHTML,/Türkçe çeviriyi göster/);
+assert.equal(node("bookChapterHeading").focused,true);
+options[1].events.click();assert.match(node("bookFeedback").textContent,/Tekrar dene/);
+options[0].events.click();assert.match(node("bookFeedback").textContent,/Doğru!/);
+node("bookRead").events.click();node("bookRead").events.click();
+assert.deepEqual(JSON.parse(state.get("ee_read_chapters")),["a1-blue-bag/station"]);
+app=runApp();showLibrary();assert.match(root.innerHTML,/Okunan bölüm: 1\//);
+entry.events.click();assert.match(root.innerHTML,/At the Desk/);
+node("bookNext").events.click();assert.match(root.innerHTML,/On the Train/);
+node("bookBack").events.click();assert.equal(entry.focused,true);
+vm.runInContext('setLevel("A2")',app);showLibrary();
+assert.doesNotMatch(root.innerHTML,/The Blue Bag/);
+vm.runInContext('{ const keep=globalThis.EEReader; globalThis.EEReader=null; try{show("reading")} finally{globalThis.EEReader=keep} }',app);
+assert.match(root.innerHTML,/readAloud/);
+console.log("PASS: 6 seviye, "+totalLessons+" ders, "+catalog.length+" kitap, "+chapterKeys.size+" bölüm; kitaplık, soru, okuma ilerlemesi ve eski okuma çalışıyor.");
+
+const manifest=JSON.parse(fs.readFileSync("manifest.webmanifest","utf8"));
+assert.equal(manifest.display,"standalone");
+assert.equal(manifest.start_url,"./");assert.equal(manifest.scope,"./");
+assert.match(html,/<link rel="apple-touch-icon" href="\.\/icon-180\.png">/);
+assert.match(html,/serviceWorker\.register\("\.\/sw\.js"\)/);
+const sw=fs.readFileSync("sw.js","utf8");
+assert.doesNotThrow(()=>new Function(sw));
+for(const icon of [...manifest.icons,{src:"./icon-180.png",sizes:"180x180"}]){
+ const png=fs.readFileSync(icon.src.replace(/^\.\//,""));
+ assert.equal(png.subarray(1,4).toString(),"PNG");
+ assert.equal(png.readUInt32BE(16)+"x"+png.readUInt32BE(20),icon.sizes);
+ assert.ok(sw.includes(icon.src));
+}
+console.log("PASS: Ana Ekrana Ekle manifesti, üç PNG simgesi ve çevrim dışı önbellek dosyası doğrulandı.");
+
+const bank=vm.runInContext("catalogue",app);
+assert.ok(bank.length>=903);
+assert.equal(new Set(bank.map(x=>x.w.toLowerCase())).size,bank.length);
+assert.ok(bank.every(x=>x.w.trim()&&x.m.trim()&&x.p.trim()&&levels.includes(x.level)));
+assert.ok(bank.every(x=>/^\/[^/]+\/$/.test(x.p)),"Tüm sözlük maddeleri IPA göstermeli");
+assert.match(html,/1993-2015 Carnegie Mellon University/);
+const quizBank=vm.runInContext("questionsByLevel",app);
+const allPrompts=new Set();
+for(const lv of levels){
+ assert.ok(quizBank[lv].length>=3);
+ for(const [prompt,options,answer,why] of quizBank[lv]){
+  assert.ok(prompt&&options[answer]&&why.length>15&&!allPrompts.has(prompt));allPrompts.add(prompt);
+ }
+}
+state.set("ee_score","7");
+app=runApp();
+vm.runInContext('setLevel("A1");show("quiz");startQuiz();nextQuizQuestion()',app);
+assert.match(root.innerHTML,/A1 · SORU 1\/3/);
+assert.doesNotMatch(root.innerHTML,/amendment|engineer|Yesterday/);
+vm.runInContext('answer(1);answer(0);nextQuizQuestion();answer(1);nextQuizQuestion()',app);
+assert.match(root.innerHTML,/A1 · SORU 3\/3/);
+assert.equal(state.has("ee_quiz_history"),false);
+vm.runInContext('answer(0);nextQuizQuestion();nextQuizQuestion()',app);
+assert.match(root.innerHTML,/2\/3 doğru/);
+const initialQuiz=JSON.parse(state.get("ee_quiz_history"));
+assert.deepEqual(initialQuiz.map(({level,correct,total})=>({level,correct,total})),[{level:"A1",correct:2,total:3}]);
+assert.ok(initialQuiz[0].id&&Number.isSafeInteger(initialQuiz[0].at));
+app=runApp();
+vm.runInContext('show("progress")',app);
+assert.match(root.innerHTML,/Son sınav<\/span><strong>2\/3/);
+assert.match(root.innerHTML,/seviyesiz\): 7/);
+vm.runInContext('setLevel("C2");show("progress")',app);
+assert.match(root.innerHTML,/Son sınav<\/span><strong>—/);
+vm.runInContext('show("quiz");startQuiz()',app);
+assert.match(root.innerHTML,/C2 · SORU 1\/3/);
+assert.match(root.innerHTML,/amendment/);
+console.log("PASS: "+bank.length+" benzersiz sözlük maddesi; A1–C2 sınavlar, tek cevap, deneme ve seviyeye göre kalıcı ilerleme.");
+
+assert.equal(vm.runInContext('matchingWords("look up","B1")[0].w',app),"look up");
+assert.equal(vm.runInContext('matchingWords("i cant hear you","A2")[0].w',app),"I can't hear you.");
+assert.equal(vm.runInContext('matchingWords("bas agrisi","A2")[0].w',app),"headache");
+assert.equal(vm.runInContext('matchingWords("look up","A2").length',app),0);
+assert.equal(vm.runInContext('saveDictionaryWord("look up")',app),true);
+assert.equal(vm.runInContext('saveDictionaryWord("look up")',app),false);
+assert.equal(vm.runInContext('saveDictionaryWord("not a catalogue entry")',app),false);
+assert.deepEqual(JSON.parse(state.get("ee_words")),[{w:"look up",m:"sözlükten veya kaynaktan bakmak"}]);
+app=runApp();assert.equal(vm.runInContext('isSavedWord("  LOOK UP ")',app),true);
+console.log("PASS: tam eşleşmeyi öne çıkarma, noktalama ve Türkçe arama; filtre, kişisel arşive tek kayıt ve kalıcılık.");
+
+const rawWords=vm.runInContext("Object.values(dictionary).flat().map(row=>dictionaryKey(row[0]))",app);
+assert.equal(new Set(rawWords).size,rawWords.length,"Kaynakta aynı İngilizce başlık iki kez bulunmamalı");
+for(const [lv,word] of [["B2","workaround"],["C1","corroborate"],["C2","abate"]]){
+ assert.equal(vm.runInContext("matchingWords("+JSON.stringify(word)+","+JSON.stringify(lv)+")[0].w",app),word);
+}
+
+for(const [w,level,pronunciation] of [
+ ["increase","B1","/ɪnˈkriːs/"], ["impact","B2","/ˈɪmpækt/"], ["appropriate","B2","/əˈproʊpriət/"],
+ ["abstract","C1","/ˈæbstrækt/"], ["elaborate","C1","/ɪˈlæbəreɪt/"], ["undertake","C1","/ˌʌndərˈteɪk/"],
+ ["juxtapose","C2","/ˌdʒʌkstəˈpoʊz/"]
+]){
+ assert.equal(bank.find(row=>row.w===w&&row.level===level)?.p,pronunciation);
+}
+console.log("PASS: tüm sözlükte IPA, seçilen anlamla uyumlu vurgu ve kaynak/lisans notu.");
+
+const snap=JSON.parse(JSON.stringify(vm.runInContext('buildProgressBackup()',app)));
+assert.equal(snap.version,1);assert.equal(snap.format,"emre-english-progress");
+const dataBefore=new Map(state);
+function loadPackage(b,apply=true){
+ const call="parseProgressBackup("+JSON.stringify(JSON.stringify(b))+")";
+ return vm.runInContext(apply?"mergeProgressBackup("+call+")":call,app);
+}
+for(const bad of [
+ {...snap,version:2}, {...snap,words:[{w:"invalid",m:42}]},
+ {...snap,completed:["Z9-1"]},{...snap,chapters:["../not-a-chapter"]},
+ {...snap,quizzes:[{level:"A1",correct:4,total:3}]},{...snap,legacyScore:-1}
+]){
+ assert.throws(()=>loadPackage(bad),/yedeği değil|kayıtları geçerli değil/);
+ assert.deepEqual(state,dataBefore,"Geçersiz yedek yazma yapmamalı");
+}
+assert.throws(()=>vm.runInContext('parseProgressBackup("not JSON")',app),/geçerli JSON/);
+const incoming={...snap,
+ completed:["A1-0","A1-0","B1-1"],words:[{w:"LOOK UP",m:"değiştirilmemeli"},{w:"different",m:"başka"}],
+ chapters:["a1-blue-bag/station","a1-blue-bag/desk"],
+ quizzes:[...snap.quizzes,{level:"A1",correct:3,total:3,id:"backup-test",at:snap.quizzes[0].at+1}],
+ legacyScore:9};
+blockedWrite="ee_read_chapters";
+assert.throws(()=>loadPackage(incoming),/Yedek saklanamadı/);
+assert.deepEqual(state,dataBefore,"Yazma sorunu önceki değerleri geri yüklemeli");
+blockedWrite=null;
+const plain=o=>JSON.parse(JSON.stringify(o));
+assert.deepEqual(plain(loadPackage(incoming)),{completed:2,words:1,chapters:1,quizzes:1});
+assert.deepEqual(plain(loadPackage(incoming)),{completed:0,words:0,chapters:0,quizzes:0});
+assert.deepEqual(JSON.parse(state.get("ee_words")),[{w:"look up",m:"sözlükten veya kaynaktan bakmak"},{w:"different",m:"başka"}]);
+assert.deepEqual(JSON.parse(state.get("ee_read_chapters")),["a1-blue-bag/station","a1-blue-bag/desk"]);
+assert.equal(JSON.parse(state.get("ee_quiz_history")).length,2);
+assert.equal(state.get("ee_score"),"9");
+app=runApp();assert.equal(vm.runInContext('buildProgressBackup().words.length',app),2);
+assert.equal(vm.runInContext('mergeQuizBackups([{level:"A1",correct:1,total:3}],[{level:"A1",correct:1,total:3},{level:"A1",correct:1,total:3}]).length',app),2);
+console.log("PASS: ilerleme yedeği doğrulaması, birleştirme, aynı dosyayı yeniden yükleme ve yazma hatasında geri alma.");
+
+const slow=vm.runInContext('lessonDetails["A1-1"].slowPractice',app);
+assert.deepEqual(plain(slow.examples),[
+ ["I am ready.","Hazırım.","/aɪ æm ˈredi/"],
+ ["You are ready.","Hazırsın.","/juː ɑːr ˈredi/"],
+ ["Are you ready?","Hazır mısın?","/ɑːr juː ˈredi/"]
+]);
+assert.equal(slow.options[slow.correct],"Are you ready?");
+assert.match(slow.rule,/I ile am, you ile are/);
+assert.match(slow.explanation,/are, you’dan önce/);
+assert.match(vm.runInContext('lessonDetails["A1-1"].dialogue[1][2]',app),/^Benim adım Ben\./);
+assert.match(vm.runInContext('renderDetailedLesson("A1-1")',app),/data-slow-audio="2"/);
+assert.doesNotMatch(vm.runInContext('renderDetailedLesson("A1-2")',app),/data-slow-audio/);
+const cardAudio=[0,1,2].map(i=>element({slowAudio:String(i)}));
+const cardChoices=[0,1,2].map(i=>Object.assign(element({slowOption:String(i)}),{pressed:null,setAttribute(k,v){if(k==="aria-pressed")this.pressed=v}}));
+const cardFeedback={textContent:""};
+app.practiceRoot={querySelectorAll:s=>s==="[data-slow-audio]"?cardAudio:cardChoices,querySelector:()=>cardFeedback};
+vm.runInContext(`globalThis.speechSynthesis={cancel(){},speak(u){globalThis.utterance=u}};
+globalThis.window={speechSynthesis};globalThis.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};
+bindSlowPractice(practiceRoot,lessonDetails["A1-1"].slowPractice)`,app);
+for(const [i,btn] of cardAudio.entries()){
+ btn.events.click();
+ assert.equal(app.utterance.text,slow.examples[i][0]);assert.equal(app.utterance.rate,.65);assert.equal(app.utterance.lang,"en-US");
+}
+cardChoices[0].events.click();assert.match(cardFeedback.textContent,/Bir daha dene/);assert.equal(cardChoices[0].pressed,"true");
+cardChoices[1].events.click();assert.match(cardFeedback.textContent,/Doğru/);assert.equal(cardChoices[0].pressed,"false");
+vm.runInContext('speak("bag")',app);assert.equal(app.utterance.rate,.88);
+console.log("PASS: A1 “are” kartı, üç yavaş ses, gerekçeli soru ve sözlüğün değişmeyen hızı.");

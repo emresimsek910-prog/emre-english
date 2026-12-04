@@ -1,19 +1,19 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-03
+Son kaynak denetimi: 2026-12-04 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
-## Doğrulanmış içerik envanteri (bu dal, 2026-12-03)
+## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Gerçek özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
-| A2 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
-| B1 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
-| B2 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
-| C1 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
-| C2 | 5 | 100 | 0 | 20 | 0 | 2000 | 1 |
-| **TOPLAM** | **30** | **600** | **0** | **120** | **0** | **12.000** | **6** |
+| A1 | 5 | 100 | 2 | 20 | 6 | 2000 | 3 |
+| A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
+| B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
+| B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
+| C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
+| C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
+| **TOPLAM** | **30** | **600** | **7** | **120** | **21** | **12.000** | **18** |
 
-> Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Kaynakta 6 seviyede toplam 18 kısa gramer maddesi ve 6 genel sınav sorusu bulunmaktadır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+> Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
 
 ## Bu geliştirme dalında eklenenler
 - [x] A1/0 Selamlaşma: elle yazılmış ayrıntılı anlatım, dil bilgisi, 5 satırlık Türkçe çevirili özgün diyalog, 5 açıklamalı kelime ve cevap açıklamalı alıştırma (30 dersin 1'i genişletildi; ek ders sayısı **0**).
@@ -26,6 +26,50 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 - Ayrıntılı ders: A1 5/100; diğer seviyeler 0/100; toplam 5/600. Mevcut 30 dersin 25'i henüz kısa.
 - Yeni ders, kitap ve bölüm sayısı bu pakette sıfırdır.
 - Mobil yakınlaştırma kısıtı kaldırıldı; gerçek cihaz testi bekliyor.
+
+## A1 kitaplık paketi
+- **The Blue Bag / Mavi Çanta:** 3 bölümlük, tamamlanmış özgün mini kitap; 369 İngilizce kelime, Türkçe karşılıklar, 12 kelime veya ifade ve 3 açıklamalı okuma sorusu.
+- Kitaplık seçilen seviyeye göre filtrelenir. Bölüm seçimi, İngilizce seslendirme ve cihazda saklanan bölüm ilerlemesi vardır. Eski 6 bağımsız kısa metin Okuma menüsünde kalır.
+- İçerik, [Avrupa Konseyi CEFR tanımlayıcılarındaki](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search) kısa, tanıdık gündelik metinler hedefi gözetilerek yazıldı. Resmî bir seviye onayı değildir.
+
+## iPhone sözlük ve sınav düzeltmeleri
+- Arama sırasında sözlük alanı artık yeniden oluşturulmaz; klavye odağı korunur. Türkçe karakterli veya karaktersiz arama, seviye filtresi ve cihazın İngilizce sesini kullanan telaffuz düğmesi eklendi.
+- Yeni sözlük girdileri Türkçe karşılık ve IPA taşır; ağırlık ev, okul, saatler, ulaşım, otel, alışveriş ve günlük konuşmadadır. [İngilizce telaffuz ve IPA başvuru kaynağı](https://dictionary.cambridge.org/us/pronunciation/). Ses dosyası kopyalanmadı; düğmeler cihazın mevcut sesini kullanır. Eski yaklaşık okunuşlar IPA olarak etiketlenmez; kelime sayısı arayüzde gerçek, benzersiz veri üzerinden hesaplanır.
+- A1–C2 için üçer farklı, açıklamalı soru. Tamamlanan sınavlar seviyeye göre saklanır; yarım denemeler sayılmaz. Önceki seviyesiz toplam korunur ve ayrı gösterilir.
+
+- Tarayıcı doğrulaması: `python tests/mobile-smoke.py` (Playwright ve WebKit gerekir). Bu test iPhone 13 görünümünü, klavye odağını, sözlük, sınav, okuma ve çevrim dışı açılışı sınar. Cihaz sesi yerine ses komutunun doğru parametrelerini denetler.
+
+## Sözlük büyütme ve hızlı kayıt
+- Sözlük 426’dan 903 benzersiz maddeye çıktı (bu aşamada 703 IPA, 200 yaklaşık okunuş). A2 günlük hayat, yemek, alışveriş ve cihazlar; B1 eylem kalıpları ve bağlantı ifadeleri; B2–C2 seyahat, iş iletişimi, analiz ve ileri anlatım. Yeni 477 madde özgün Türkçe karşılık ve IPA taşır.
+- Arama artık tam eşleşmeleri öne çıkarır ve noktalama/aksan farklarını tolere eder. Sözlükten kişisel arşive tek dokunuşla kelime kaydedilebilir; var olan kayıt değişmez.
+- Bu uygulama kelime seçkisi bağımsız hazırlanmıştır; seviyeler öğretim düzeni içindir ve tek tek resmî CEFR onayı değildir.
+
+## Sözlük telaffuz denetimi
+- Kalan 200 eski yaklaşık okunuş, kelimeler ve Türkçe karşılıklar değiştirilmeden Amerikan İngilizcesi için IPA ile değiştirildi. 903 maddenin tamamı artık IPA gösteriyor.
+- 200 sözcük [CMUdict](https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690) ses dizileri üzerinden denetlendi. Birleştirmeler ve sözcük türüne bağlı vurgu elle gözden geçirildi. “Undertake” ve “juxtapose” için [Cambridge telaffuzları](https://dictionary.cambridge.org/us/pronunciation/) ek kontrol olarak kullanıldı.
+- Hiçbir ses kaydı eklenmedi; cihazın İngilizce sesi kullanılır ve aksan/çevrim dışı uygunluk değişebilir. Yerel ilerleme cihazlar arasında eşitlenmez. CMUdict lisansı uygulamanın Hakkında bölümünde.
+
+## Cihazlar arasında ilerleme yedeği
+- İlerleme → Yedeği indir. Diğer tarayıcıda veya iPhone Ana Ekran uygulamasında İlerleme → Yedek JSON dosyası seç → dosya incelemesinden sonra Yedeği birleştir.
+- Dosya cihazda okunur. Dersler, kişisel kelimeler, kitap bölümleri ve sınav sonuçları birleşir; mevcut bir kelimenin Türkçe anlamı değiştirilmez.
+- Sınavlarda yeni denemeler kimlikle ayrılır. Eski tarih ve kimlik bilgisi olmayan özdeş sonuçlar iki kez sayılmasın diye her sonuç için görülen daha yüksek tekrar sayısı korunur.
+
+## A1 başlangıç: “are” kartı
+- Kendini tanıtma dersine I am / You are / Are you karşılaştırması, üç kısa İngilizce cümle, Türkçe anlam ve IPA eklendi. Her örnek ayrı yavaş seslendirilebilir; sözlük ses hızı değişmedi.
+- Soru sırasını ölçen kısa alıştırma gerekçeli geri bildirim verir. Tanışma örneğindeki “I'm Ben” çevirisi düzeltildi.
+
+## Kitaplık, telaffuz ve sınav paketi
+- Ders kataloğundaki 30 dersin her biri hedef, iki dilli diyalog, bağlamlı örnekler ve gerekçeli alıştırma içerir. Konuşma örnekleri normal ve yavaş dinlenebilir.
+- Sıfatlar ve zamirler, seviye başına iki çalışma kartıyla ayrı bir bölüm oluşturur. Önceki dil bilgisi notları silinmedi. Telaffuz bölümündeki 18 karşılaştırmalı çalışma ve sözlükteki 936 madde IPA ve cihaz sesiyle çalışır.
+- A1–C2 seviyelerinin her birinde 10 ayrı 25 soruluk sınav: toplam 60 bölüm ve 1.500 soru. Sınavın yarım kalan yanıtları bu tarayıcıda saklanır; tamamlanan sonuçlar yedeğe eklenir. Sonuç ekranı yanlışları ve çözüm açıklamalarını gösterir.
+- [MEB ortaokul İngilizce programı](https://tymm.meb.gov.tr/ogretim-programlari/ingilizce-dersi-temel-egitim/8) ve [OGM lise İngilizce rehberi](https://ogmmateryal.eba.gov.tr/panel/upload/etkilesimli/kitap/liseye-hosgeldin/ingilizce/files/basic-html/page11.html) tema başvurularıdır. Özgün uygulama içeriği MEB yayını, alıntısı veya onayı değildir.
+- Kitaplıkta 7 özgün kısa kitap ve 21 bölüm; ayrı Okuma menüsünde 18 kısa metin var. Okuma ve çeviri yolları eski ilerlemeyi korur.
+- Kelime ve ifade çevirisinin her zaman birebir olmadığı yerlerde doğal Türkçe için parçalar birlikte eşlenir. CEFR seviyelendirmesi öğretim amaçlıdır; resmî değerlendirme değildir.
+
+## iPhone kurulumu (dağıtım sonrası)
+- Uygulamanın HTTPS adresini Safari’de aç. Paylaş → Ana Ekrana Ekle → Ekle. iOS gösterirse “Web Uygulaması Olarak Aç” seçili kalsın.
+- İlk açılışta internet gerekir. Uygulama dosyaları kaydedildikten sonra kitap ve dersler çevrim dışı açılabilir. Seslendirme, cihazdaki İngilizce sese bağlıdır.
+- Tarayıcı otomasyonunda iPhone 13 profili kullanılır; fiziksel iPhone testi ayrı bir adımdır.
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
@@ -51,5 +95,16 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Devam noktası
 - A1-5 ile başlayarak 95 yeni A1 dersi ekle; mevcut kimlikleri koru.
-- Kitap veri modeli ve ilk özgün A1 kitabının gerçek bölümlerini ekle; tamamlanmamış kitapları ayrı say.
+- A1 kitaplığını özgün mini kitaplarla genişlet; tamamlanmamış kitapları ayrı say.
 - A1 tamamlanmadan A2 içerik üretimine geçme.
+
+
+## İki dilli okuma kütüphanesi
+- Altı yeni özgün, üç bölümlük mini kitap ve 12 özgün kısa metin A1–C2 düzeylerine yayıldı. Eski bir kitap, üç bölümü ve altı kısa okuma korundu: 7 kitap, 21 bölüm, 18 kısa metin.
+- Aynı renk ve alt çizgi, çevrilen eşleşmeleri gösterir. Dokunma, Enter veya Boşluk eşleşmeyi seçer. Yeni metinlerde her satırın tam çevirisi ayrı açılabilir; eski kitabın paragraf kimlikleri ve okuma ilerlemesi korundu.
+- Düzey sıralamasında [Avrupa Konseyi CEFR betimleyicileri](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search), konu seçkisinde [MEB İngilizce öğretim programının](https://mufredat.meb.gov.tr/Programlar.aspx?PID=1993) gündelik ve toplumsal temaları yol gösterdi. Metinler özgündür; bunlar resmî düzey onayı değildir.
+
+## A1–C2 öğrenme yolu
+- A1’den C2’ye her seviyede 3 ünite: toplam 18 ünite, mevcut 30 ders ve 72 yeni açıklamalı mini soru. Bu sorular 60 sınav bölümü ve 1.500 soruya ek olarak ayrı bir etkinliktir.
+- Her ünite kısa amaç, iki dilli örnek, bir veya iki ders, kısa alıştırma ve isteğe bağlı konu sınavı içerir. Ünite, ders adımları ve alıştırması tamamlanınca işaretlenir; puan erişimi kilitlemez. Tamamlanan dersler eski yerel kayıtlardan gelir.
+- Önerilen adım ve yarım alıştırmalar bu cihazda saklanır. Öğrenme yolu kayıtları isteğe bağlı v1 yedek alanına eklenir; eski yedekler değişmeden aktarılabilir.
