@@ -3,17 +3,26 @@ Son kaynak denetimi: 2026-12-04 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
-| Seviye | Gerçek ders | Hedef ders | Gerçek özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
+| Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 5 | 100 | 2 | 20 | 6 | 2000 | 3 |
+| A1 | 10 | 100 | 3 | 20 | 10 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **30** | **600** | **7** | **120** | **21** | **12.000** | **18** |
+| **TOPLAM** | **35** | **600** | **8** | **120** | **25** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 yeni içerik paketi — 2026-12-04
+- PR #3'teki PWA, sözlük, 60 sınav bölümü, öğrenme yolu, kitaplık, cihaz içi kayıt ve JSON yedek özellikleri korunarak beş yeni ayrıntılı ders (A1-5…A1-9) eklendi: sayılar/fiyatlar, saatler, giyim mağazası, yönler, ev.
+- 30 yeni diyalog satırı, 30 örnekli IPA kelime kaydı, 15 gerekçeli alıştırma ve 5 yazma/konuşma görevi. Eski derslerin kimlikleri değişmedi.
+- **The Library with the Blue Door / Mavi Kapılı Kütüphane:** 4/100 gerçek bölüm, 379 İngilizce kelime, eksiksiz Türkçe çeviri, 20 kelime kaydı ve 8 gerekçeli okuma sorusu. Mevcut kitaplık ve yedek altyapısıyla bütünleşti.
+- Toplam 35 dersin 35'i yapılandırılmış ayrıntılı içerik taşıyor (A1: 10, diğer her seviye: 5). Bunlar dış uzman değerlendirmesinden geçmiş veya kapsamı tamamlanmış dersler olarak sayılmamalı.
+- 8 başlatılmış kitap (7 kısa mini kitap ve 1 devam eden uzun kitap), 25 gerçek bölüm. **100 bölümlük tamamlanmış kitap: 0/120.** Mini kitaplar 100 bölümlük hedefe ulaşmış kitap sayılmaz.
+- Ders ve okuma ilerlemesi için mevcut anahtarlar ve yedek biçimi korunur. PWA önbellek sürümü artırıldı.
+- Sözdizimi denetlendi; CI ve fiziksel cihaz sonuçları ayrıca kontrol edilmelidir. Yeni derslerin seviye ve ses doğruluğu uzman değerlendirmesi bekliyor.
 
 ## Bu geliştirme dalında eklenenler
 - [x] A1/0 Selamlaşma: elle yazılmış ayrıntılı anlatım, dil bilgisi, 5 satırlık Türkçe çevirili özgün diyalog, 5 açıklamalı kelime ve cevap açıklamalı alıştırma (30 dersin 1'i genişletildi; ek ders sayısı **0**).
@@ -73,7 +82,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] Mevcut 30 kısa ders ve kelime listeleri
+- [x] 35 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -94,9 +103,9 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-5 ile başlayarak 95 yeni A1 dersi ekle; mevcut kimlikleri koru.
-- A1 kitaplığını özgün mini kitaplarla genişlet; tamamlanmamış kitapları ayrı say.
-- A1 tamamlanmadan A2 içerik üretimine geçme.
+- A1-10 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 5. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 
 ## İki dilli okuma kütüphanesi
