@@ -256,3 +256,36 @@ cardChoices[0].events.click();assert.match(cardFeedback.textContent,/Bir daha de
 cardChoices[1].events.click();assert.match(cardFeedback.textContent,/Doğru/);assert.equal(cardChoices[0].pressed,"false");
 vm.runInContext('speak("bag")',app);assert.equal(app.utterance.rate,.88);
 console.log("PASS: A1 “are” kartı, üç yavaş ses, gerekçeli soru ve sözlüğün değişmeyen hızı.");
+
+const addedIds=["A1-5","A1-6","A1-7","A1-8","A1-9"];
+assert.equal(totalLessons,35);
+assert.equal(Object.keys(details).length,totalLessons);
+for(const id of addedIds){
+ const d=details[id];
+ assert.ok(d.objective.length>30&&d.explanation.length>100&&d.grammar.length>40);
+ assert.equal(d.dialogue.length,6);
+ assert.equal(d.vocabulary.length,6);
+ assert.ok(d.vocabulary.every(w=>w.length===5&&w.every(Boolean)&&/^\/[^/]+\/$/.test(w[4])));
+ assert.equal(d.extra.length,2);
+ assert.ok(d.task.length>30);
+ for(const q of [d.practice,...d.extra]){
+  assert.equal(new Set(q.options).size,3);
+  assert.ok(Number.isInteger(q.correct)&&q.options[q.correct]&&q.explanation.length>20);
+ }
+ assert.match(vm.runInContext("renderDetailedLesson("+JSON.stringify(id)+")",app),/IPA \(Amerikan\)/);
+}
+const blueDoor=catalog.find(b=>b.id==="a1-blue-door");
+assert.ok(blueDoor);
+assert.equal(blueDoor.targetChapters,100);
+assert.equal(blueDoor.chapters.length,4);
+assert.equal(catalog.length,8);
+assert.equal(chapterKeys.size,25);
+assert.equal(catalog.filter(b=>b.chapters.length>=100).length,0);
+for(const ch of blueDoor.chapters){
+ assert.ok(ch.paragraphs.map(p=>p[0]).join(" ").split(/\s+/).length>=80);
+ assert.equal(ch.words.length,5);
+ assert.equal(ch.extra.length,1);
+ assert.ok(ch.extra[0].options[ch.extra[0].correct]&&ch.extra[0].explanation.length>20);
+}
+assert.match(progress,/100 bölümlük tamamlanmış kitap: 0\/120/);
+console.log("PASS: five new A1 lessons, four new bilingual chapters, existing library and true full-length book count.");
