@@ -1,7 +1,7 @@
 // Bump this version when publishing shell/content changes.
 const SCOPE=self.registration.scope;
 const CACHE_PREFIX="emre-english-shell:"+SCOPE+":";
-const CACHE=CACHE_PREFIX+"v9";
+const CACHE=CACHE_PREFIX+"v10";
 const assets=["./index.html","./reader.js?v=8","./path-bank.js?v=9","./pathway.js?v=9","./exam-bank.js?v=8","./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png"].map(path=>new URL(path,SCOPE).href);
 const shell=assets[0];
 
