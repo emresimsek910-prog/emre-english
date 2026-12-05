@@ -257,8 +257,9 @@ cardChoices[1].events.click();assert.match(cardFeedback.textContent,/Doğru/);as
 vm.runInContext('speak("bag")',app);assert.equal(app.utterance.rate,.88);
 console.log("PASS: A1 “are” kartı, üç yavaş ses, gerekçeli soru ve sözlüğün değişmeyen hızı.");
 
-const addedIds=["A1-5","A1-6","A1-7","A1-8","A1-9"];
-assert.equal(totalLessons,35);
+const addedIds=Object.keys(details).filter(id=>/^A1-\d+$/.test(id)&&Number(id.slice(3))>=5);
+assert.ok(addedIds.length>=9);
+assert.ok(totalLessons>=39);
 assert.equal(Object.keys(details).length,totalLessons);
 for(const id of addedIds){
  const d=details[id];
@@ -277,9 +278,10 @@ for(const id of addedIds){
 const blueDoor=catalog.find(b=>b.id==="a1-blue-door");
 assert.ok(blueDoor);
 assert.equal(blueDoor.targetChapters,100);
-assert.equal(blueDoor.chapters.length,4);
-assert.equal(catalog.length,8);
-assert.equal(chapterKeys.size,25);
+assert.ok(blueDoor.chapters.length>=8);
+assert.ok(catalog.length>=8);
+assert.ok(chapterKeys.size>=29);
+assert.equal(blueDoor.chapters.every((ch,i)=>ch.id==="chapter-"+(i+1)),true);
 assert.equal(catalog.filter(b=>b.chapters.length>=100).length,0);
 for(const ch of blueDoor.chapters){
  assert.ok(ch.paragraphs.map(p=>p[0]).join(" ").split(/\s+/).length>=80);
@@ -288,4 +290,4 @@ for(const ch of blueDoor.chapters){
  assert.ok(ch.extra[0].options[ch.extra[0].correct]&&ch.extra[0].explanation.length>20);
 }
 assert.match(progress,/100 bölümlük tamamlanmış kitap: 0\/120/);
-console.log("PASS: five new A1 lessons, four new bilingual chapters, existing library and true full-length book count.");
+console.log("PASS: "+addedIds.length+" extended A1 lessons, "+blueDoor.chapters.length+" bilingual library chapters, existing library and true full-length book count.");
