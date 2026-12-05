@@ -1,19 +1,26 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-04 (Türkiye)
+Son kaynak denetimi: 2026-12-05 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 10 | 100 | 3 | 20 | 10 | 2000 | 3 |
+| A1 | 14 | 100 | 3 | 20 | 14 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **35** | **600** | **8** | **120** | **25** | **12.000** | **18** |
+| **TOPLAM** | **39** | **600** | **8** | **120** | **29** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-05
+- A1-10…A1-13: otobüs, hava durumu, beceriler, kütüphane. 24 iki dilli diyalog satırı, 24 örnekli IPA kelime kaydı, 12 gerekçeli soru, 4 konuşma/yazma görevi.
+- Mavi Kapılı Kütüphane: 5–8. bölümler; 435 İngilizce kelime, 20 kelime açıklaması ve 8 gerekçeli okuma sorusu. 8/100 bölüm; 100 bölümlük tamamlanmış kitap hâlâ 0.
+- Kritik düzeltme: öğrenme yolu yalnızca ilk beş dersi gösteriyordu. Beş yeni ünite ve 20 özgün mini soru ile 14 A1 dersinin tamamı erişilebilir; eski ünite kimlikleri ve kayıt biçimi aynı. Genel toplam 23 ünite, 92 mini soru. Katalog ve ünite kapsamı için regresyon testi eklendi.
+- Toplam 39 yapılandırılmış ders, 8 başlatılmış kitap, 29 gerçek bölüm. Dış uzman ve fiziksel iPhone incelemesi yapılmadı. CI sonucu GitHub Actions üzerinden ayrıca doğrulanmalıdır.
+- PWA önbellek sürümü v11, değişen öğrenme yolu dosyalarının URL sürümü v10.
 
 ## A1 yeni içerik paketi — 2026-12-04
 - PR #3'teki PWA, sözlük, 60 sınav bölümü, öğrenme yolu, kitaplık, cihaz içi kayıt ve JSON yedek özellikleri korunarak beş yeni ayrıntılı ders (A1-5…A1-9) eklendi: sayılar/fiyatlar, saatler, giyim mağazası, yönler, ev.
@@ -82,7 +89,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 35 yapılandırılmış ders ve kelime listeleri
+- [x] 39 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -103,8 +110,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-10 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 5. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-14 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 9. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 
