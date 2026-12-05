@@ -15,7 +15,8 @@ const empty=()=>({drafts:{},best:{},last:{}});
 const getBank=()=>globalThis.EE_PATH_BANK||{};
 function allUnits(lv,bank=getBank()){
  if(!routeLevels.includes(lv)||!Array.isArray(bank[lv]))return [];
- return bank[lv].slice(0,groups.length).map((u,i)=>({...u,index:i,lessons:groups[i],exam:examLinks[lv][i]}));
+ const levelGroups=lv==="A1"?groups.concat([[5,6],[7,8],[9],[10,11],[12,13]]):groups;
+ return bank[lv].slice(0,levelGroups.length).map((u,i)=>({...u,index:i,lessons:levelGroups[i],exam:examLinks[lv][i]}));
 }
 function validatePicks(picks,qs,finished=false){
  return Array.isArray(picks)&&(finished?picks.length===qs.length:picks.length<qs.length)
