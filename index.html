@@ -99,8 +99,8 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script src="./exam-bank.js?v=8"></script>
 <script src="./reader.js?v=8"></script>
-<script src="./path-bank.js?v=9"></script>
-<script src="./pathway.js?v=9"></script>
+<script src="./path-bank.js?v=10"></script>
+<script src="./pathway.js?v=10"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
 const storedLevel=localStorage.getItem("ee_level");
@@ -132,7 +132,11 @@ A1:[
 ["Telling the time","Saatler ve randevular","What time is it? şu anki saati sorar.","clock","saat","Look at the clock."],
 ["At a clothes shop","Giyim mağazasında","Bir ürünü gösterirken this shirt (bu gömlek), that coat (şu mont) diyebilirsin.","shirt","gömlek","This shirt is white."],
 ["Asking for directions","Yol tarifi sorma","Yabancı birine soru sormaya Excuse me ile başlamak naziktir.","straight","düz","Go straight."],
-["My home","Evim ve odalar","There is a table in the kitchen mutfakta bir masa var demektir.","kitchen","mutfak","The kitchen is small."]
+["My home","Evim ve odalar","There is a table in the kitchen mutfakta bir masa var demektir.","kitchen","mutfak","The kitchen is small."],
+["At the bus stop","Otobüs durağında","Does this bus go to the station? Bu otobüs istasyona gider mi? sorusudur. Get on otobüse binmek, get off otobüsten inmek anlamına gelir. A single ticket tek yön biletidir. The next stop bir sonraki duraktır. Bir durak adı duymak için Please tell me when we get there. diyebilirsin.","bus stop","otobüs durağı","Wait at the bus stop."],
+["Weather and seasons","Hava durumu ve mevsimler","What's the weather like today? bugünkü hava durumunu sorar. It is sunny, it is cold ve it is windy gibi cümlelerde it hava durumundan söz etmek için kullanılır. It is raining şu anda yağmur yağdığını anlatır. In winter, in summer mevsimlerden söz eder. Take an umbrella yağmurlu havada verilebilecek basit bir öneridir.","cloudy","bulutlu","It is cloudy today."],
+["Skills and abilities","Beceriler ve yetenekler","I can swim yüzebilirim demektir. I can't drive araba kullanamam demektir. Can you cook? bir beceri sorar. Can you help me? ise bağlama göre yardım isteğidir. Yes, I can ve No, I can't kısa yanıtlardır. A little, biraz; very well, çok iyi anlamındadır. Bu ifadeler beceri düzeyini anlatmaya yardımcı olur.","swim","yüzmek","I can swim."],
+["At the library","Kütüphanede","I'm looking for a book about birds kuşlar hakkında bir kitap arıyorum demektir. Where are the English books? kitapların yerini sorar. Borrow ödünç almak, return geri vermektir. Can I borrow this book? izin istemek için uygun bir kalıptır. How long can I keep it? kitabı ne kadar süre tutabileceğini sorar.","borrow","ödünç almak","Can I borrow your pen?"]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -1428,6 +1432,466 @@ Object.assign(lessonDetails,{
   }
 });
 
+// A1-10–A1-13: original lessons, 2026-12-05.
+Object.assign(lessonDetails,{
+  "A1-10": {
+    "objective": "Otobüsün nereye gittiğini sor, bilet al ve basit ulaşım bilgilerini anla.",
+    "explanation": "Does this bus go to the station? Bu otobüs istasyona gider mi? sorusudur. Get on otobüse binmek, get off otobüsten inmek anlamına gelir. A single ticket tek yön biletidir. The next stop bir sonraki duraktır. Bir durak adı duymak için Please tell me when we get there. diyebilirsin.",
+    "grammar": "Geniş zamanda tekil özne ile soru kurarken does + özne + yalın fiil kullanılır: Does the bus stop here? Olumsuz: It doesn't stop here. Çoğul veya I/you ile do kullanılır. Ulaşım aracıyla yolculuk için by bus, aracın içinde olmak için on the bus kullanılır.",
+    "dialogue": [
+      [
+        "Mina",
+        "Excuse me, does this bus go to the station?",
+        "Affedersiniz, bu otobüs istasyona gider mi?"
+      ],
+      [
+        "Driver",
+        "Yes, it does.",
+        "Evet, gider."
+      ],
+      [
+        "Mina",
+        "How much is a single ticket?",
+        "Tek yön bilet ne kadar?"
+      ],
+      [
+        "Driver",
+        "Two pounds, please.",
+        "İki sterlin, lütfen."
+      ],
+      [
+        "Mina",
+        "Where do I get off?",
+        "Nerede inmeliyim?"
+      ],
+      [
+        "Driver",
+        "At the next stop.",
+        "Bir sonraki durakta."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "bus stop",
+        "otobüs durağı",
+        "Wait at the bus stop.",
+        "Otobüs durağında bekle.",
+        "/ˈbʌs stɑp/"
+      ],
+      [
+        "single",
+        "tek yön",
+        "A single ticket, please.",
+        "Tek yön bilet, lütfen.",
+        "/ˈsɪŋɡəl/"
+      ],
+      [
+        "driver",
+        "şoför",
+        "Ask the driver.",
+        "Şoföre sor.",
+        "/ˈdraɪvər/"
+      ],
+      [
+        "get on",
+        "binmek",
+        "We get on the bus here.",
+        "Burada otobüse bineriz.",
+        "/ɡet ɑn/"
+      ],
+      [
+        "get off",
+        "inmek",
+        "Get off at the station.",
+        "İstasyonda in.",
+        "/ɡet ɔf/"
+      ],
+      [
+        "next",
+        "sonraki",
+        "The next bus is at nine.",
+        "Sonraki otobüs saat dokuzda.",
+        "/nekst/"
+      ]
+    ],
+    "practice": {
+      "question": "Does this bus ___ to the park?",
+      "options": [
+        "goes",
+        "go",
+        "going"
+      ],
+      "correct": 1,
+      "explanation": "Does soru yardımcı fiilinden sonra go yalın biçimde kullanılır."
+    },
+    "extra": [
+      {
+        "question": "Otobüsle gidiyorum.",
+        "options": [
+          "I go by bus.",
+          "I go at bus.",
+          "I go a bus."
+        ],
+        "correct": 0,
+        "explanation": "By bus ulaşım biçimini gösterir."
+      },
+      {
+        "question": "Get off at the next stop. ne demek?",
+        "options": [
+          "Sonraki durakta bekle.",
+          "Sonraki otobüse bin.",
+          "Bir sonraki durakta in."
+        ],
+        "correct": 2,
+        "explanation": "Get off, bir taşıttan inmek anlamına gelir."
+      }
+    ],
+    "task": "Evin ile bir istasyon arasındaki hayalî yolculuğu anlat. Bir bilet iste, fiyat sor ve nerede ineceğini öğren."
+  },
+  "A1-11": {
+    "objective": "Hava durumunu, mevsimleri ve o gün için uygun kıyafetleri tarif et.",
+    "explanation": "What's the weather like today? bugünkü hava durumunu sorar. It is sunny, it is cold ve it is windy gibi cümlelerde it hava durumundan söz etmek için kullanılır. It is raining şu anda yağmur yağdığını anlatır. In winter, in summer mevsimlerden söz eder. Take an umbrella yağmurlu havada verilebilecek basit bir öneridir.",
+    "grammar": "It is + sıfat: It is cloudy. It is + fiil-ing: It is snowing. İlkinde hava nitelenir; ikincisinde şu an gerçekleşen olay anlatılır. Şimdiki hava için today, now; mevsimlerle in kullanılır. Soru: Is it cold? Olumsuz: It isn't cold.",
+    "dialogue": [
+      [
+        "Leo",
+        "What's the weather like today?",
+        "Bugün hava nasıl?"
+      ],
+      [
+        "Ece",
+        "It's cloudy and cold.",
+        "Hava bulutlu ve soğuk."
+      ],
+      [
+        "Leo",
+        "Is it raining now?",
+        "Şu anda yağmur yağıyor mu?"
+      ],
+      [
+        "Ece",
+        "No, but it's windy.",
+        "Hayır, ama rüzgârlı."
+      ],
+      [
+        "Leo",
+        "Do I need a coat?",
+        "Monta ihtiyacım var mı?"
+      ],
+      [
+        "Ece",
+        "Yes, take your warm coat.",
+        "Evet, sıcak tutan montunu al."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "cloudy",
+        "bulutlu",
+        "It is cloudy today.",
+        "Bugün hava bulutlu.",
+        "/ˈklaʊdi/"
+      ],
+      [
+        "windy",
+        "rüzgârlı",
+        "It is windy outside.",
+        "Dışarıda hava rüzgârlı.",
+        "/ˈwɪndi/"
+      ],
+      [
+        "rain",
+        "yağmur; yağmur yağmak",
+        "It rains in spring.",
+        "İlkbaharda yağmur yağar.",
+        "/reɪn/"
+      ],
+      [
+        "snow",
+        "kar; kar yağmak",
+        "It is snowing now.",
+        "Şu anda kar yağıyor.",
+        "/snoʊ/"
+      ],
+      [
+        "winter",
+        "kış",
+        "Winter is cold here.",
+        "Burada kış soğuktur.",
+        "/ˈwɪntər/"
+      ],
+      [
+        "umbrella",
+        "şemsiye",
+        "Take an umbrella.",
+        "Bir şemsiye al.",
+        "/ʌmˈbrelə/"
+      ]
+    ],
+    "practice": {
+      "question": "Şu anda kar yağıyor.",
+      "options": [
+        "It is snowing.",
+        "It is snow.",
+        "It snow now."
+      ],
+      "correct": 0,
+      "explanation": "Şu an gerçekleşen olay için it is + snowing kullanılır."
+    },
+    "extra": [
+      {
+        "question": "It is ___ today. (Hava rüzgârlı.)",
+        "options": [
+          "wind",
+          "windy",
+          "winds"
+        ],
+        "correct": 1,
+        "explanation": "It is sonrasında hava niteliğini bildiren windy sıfatı gelir."
+      },
+      {
+        "question": "In winter ne demek?",
+        "options": [
+          "Kıştan sonra",
+          "Kışa kadar",
+          "Kışın"
+        ],
+        "correct": 2,
+        "explanation": "In + mevsim, o mevsimde anlamını verir."
+      }
+    ],
+    "task": "Bugünkü havayı üç cümleyle anlat. En sevdiğin mevsimi ve o mevsimde giydiğin iki şeyi söyle."
+  },
+  "A1-12": {
+    "objective": "Can ve can't ile yapabildiğin ve yapamadığın işleri söyle; yardım iste.",
+    "explanation": "I can swim yüzebilirim demektir. I can't drive araba kullanamam demektir. Can you cook? bir beceri sorar. Can you help me? ise bağlama göre yardım isteğidir. Yes, I can ve No, I can't kısa yanıtlardır. A little, biraz; very well, çok iyi anlamındadır. Bu ifadeler beceri düzeyini anlatmaya yardımcı olur.",
+    "grammar": "Can yardımcı fiilinden sonra to olmadan yalın fiil gelir: She can sing. Üçüncü tekilde can değişmez ve ana fiile -s gelmez. Soru: Can she sing? Olumsuz: She cannot sing veya She can't sing. Can ile do/does kullanılmaz.",
+    "dialogue": [
+      [
+        "Maya",
+        "Can you play the guitar?",
+        "Gitar çalabiliyor musun?"
+      ],
+      [
+        "Ali",
+        "Yes, a little.",
+        "Evet, biraz."
+      ],
+      [
+        "Maya",
+        "Can your sister play too?",
+        "Kız kardeşin de çalabiliyor mu?"
+      ],
+      [
+        "Ali",
+        "No, but she can sing very well.",
+        "Hayır, ama çok iyi şarkı söyleyebilir."
+      ],
+      [
+        "Maya",
+        "Can you teach me a song?",
+        "Bana bir şarkı öğretebilir misin?"
+      ],
+      [
+        "Ali",
+        "Of course. Let's start.",
+        "Tabii. Başlayalım."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "swim",
+        "yüzmek",
+        "I can swim.",
+        "Yüzebilirim.",
+        "/swɪm/"
+      ],
+      [
+        "drive",
+        "araç kullanmak",
+        "She can drive.",
+        "Araba kullanabilir.",
+        "/draɪv/"
+      ],
+      [
+        "sing",
+        "şarkı söylemek",
+        "They can sing.",
+        "Şarkı söyleyebilirler.",
+        "/sɪŋ/"
+      ],
+      [
+        "teach",
+        "öğretmek",
+        "Can you teach me?",
+        "Bana öğretebilir misin?",
+        "/tiːtʃ/"
+      ],
+      [
+        "guitar",
+        "gitar",
+        "He plays the guitar.",
+        "Gitar çalar.",
+        "/ɡɪˈtɑr/"
+      ],
+      [
+        "well",
+        "iyi",
+        "She cooks very well.",
+        "Çok iyi yemek yapar.",
+        "/wel/"
+      ]
+    ],
+    "practice": {
+      "question": "She can ___ a bicycle.",
+      "options": [
+        "rides",
+        "to ride",
+        "ride"
+      ],
+      "correct": 2,
+      "explanation": "Can sonrasında yalın fiil ride kullanılır."
+    },
+    "extra": [
+      {
+        "question": "Gitar çalamam.",
+        "options": [
+          "I can't play the guitar.",
+          "I don't can play the guitar.",
+          "I can't to play the guitar."
+        ],
+        "correct": 0,
+        "explanation": "Can't + yalın fiil yeterlidir; do ve to gerekmez."
+      },
+      {
+        "question": "Can you swim? Olumlu kısa cevap hangisi?",
+        "options": [
+          "Yes, I do.",
+          "Yes, I can.",
+          "Yes, I am."
+        ],
+        "correct": 1,
+        "explanation": "Can ile sorulan beceri sorusu can ile yanıtlanabilir."
+      }
+    ],
+    "task": "Üç yapabildiğin ve iki yapamadığın şeyi yaz. Bir arkadaşına Can you…? ile iki soru sor."
+  },
+  "A1-13": {
+    "objective": "Bir kitabı bul, ödünç alma ve iade etme hakkında basit sorular sor.",
+    "explanation": "I'm looking for a book about birds kuşlar hakkında bir kitap arıyorum demektir. Where are the English books? kitapların yerini sorar. Borrow ödünç almak, return geri vermektir. Can I borrow this book? izin istemek için uygun bir kalıptır. How long can I keep it? kitabı ne kadar süre tutabileceğini sorar.",
+    "grammar": "Can I + yalın fiil izin ve rica için kullanılabilir. This book yakındaki tekil kitap, these books yakındaki çoğul kitaplar demektir. How long süre, how many sayı sorar. For two weeks iki hafta boyunca; on Friday cuma günü anlamına gelir.",
+    "dialogue": [
+      [
+        "Lina",
+        "Excuse me, where are the English books?",
+        "Affedersiniz, İngilizce kitaplar nerede?"
+      ],
+      [
+        "Rose",
+        "On the shelf by the window.",
+        "Pencerenin yanındaki rafta."
+      ],
+      [
+        "Lina",
+        "Can I borrow this book?",
+        "Bu kitabı ödünç alabilir miyim?"
+      ],
+      [
+        "Rose",
+        "Yes. Do you have your library card?",
+        "Evet. Kütüphane kartın yanında mı?"
+      ],
+      [
+        "Lina",
+        "Yes. How long can I keep it?",
+        "Evet. Ne kadar süre bende kalabilir?"
+      ],
+      [
+        "Rose",
+        "For two weeks.",
+        "İki hafta boyunca."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "borrow",
+        "ödünç almak",
+        "Can I borrow your pen?",
+        "Kalemini ödünç alabilir miyim?",
+        "/ˈbɑroʊ/"
+      ],
+      [
+        "return",
+        "iade etmek",
+        "Return the book on Friday.",
+        "Kitabı cuma günü iade et.",
+        "/rɪˈtɝn/"
+      ],
+      [
+        "shelf",
+        "raf",
+        "The book is on the shelf.",
+        "Kitap rafta.",
+        "/ʃelf/"
+      ],
+      [
+        "library",
+        "kütüphane",
+        "The library opens at nine.",
+        "Kütüphane saat dokuzda açılır.",
+        "/ˈlaɪbreri/"
+      ],
+      [
+        "keep",
+        "tutmak; saklamak",
+        "Keep the card in your bag.",
+        "Kartı çantanda tut.",
+        "/kiːp/"
+      ],
+      [
+        "week",
+        "hafta",
+        "I read a book every week.",
+        "Her hafta bir kitap okurum.",
+        "/wiːk/"
+      ]
+    ],
+    "practice": {
+      "question": "How ___ can I keep the book?",
+      "options": [
+        "many",
+        "long",
+        "much"
+      ],
+      "correct": 1,
+      "explanation": "How long bir sürenin ne kadar olduğunu sorar."
+    },
+    "extra": [
+      {
+        "question": "These books ne demek?",
+        "options": [
+          "Bu kitaplar",
+          "Şu kitap",
+          "Bu kitap"
+        ],
+        "correct": 0,
+        "explanation": "These yakın ve çoğul nesneleri belirtir."
+      },
+      {
+        "question": "Bir kitabı ödünç almak için izin iste.",
+        "options": [
+          "Can I borrowing this book?",
+          "Do I can borrow this book?",
+          "Can I borrow this book?"
+        ],
+        "correct": 2,
+        "explanation": "Can I ardından yalın fiil borrow gelir."
+      }
+    ],
+    "task": "Kütüphaneciyle dört satırlık konuşma yaz. Bir kitap bul, ödünç al ve iade gününü sor."
+  }
+});
+
 function renderAdditionalPractice(questions){
  return questions.map((q,i)=>`<div class="item" data-additional-practice="${i}"><p>${safe(q.question)}</p>${q.options.map((opt,j)=>`<button type="button" class="answer" data-additional-choice="${j}">${safe(opt)}</button>`).join("")}<p class="muted" role="status" aria-live="polite"></p></div>`).join("");
 }
@@ -2127,6 +2591,243 @@ const books=[
         }
       ]
     }
+,
+{
+  "id": "chapter-5",
+  "title": "Rain at the Window",
+  "titleTr": "Pencerede Yağmur",
+  "paragraphs": [
+    [
+      "On the next Saturday, Lina puts her notebook and a pencil in her bag. She opens the front door. It is raining, and the street is wet. Adam gives her his red umbrella. Lina thanks him and walks to the library. The flower shop is open, but there are no flowers outside today.",
+      "Sonraki cumartesi Lina defterini ve bir kalemi çantasına koyar. Evin giriş kapısını açar. Yağmur yağıyordur ve sokak ıslaktır. Adam ona kırmızı şemsiyesini verir. Lina ona teşekkür eder ve kütüphaneye yürür. Çiçekçi açıktır ama bugün dışarıda çiçek yoktur."
+    ],
+    [
+      "Paul is already at the library. He sits near the window with a cup of tea. Rose brings a picture of a sunny beach to the English club. Everyone talks about the weather in the picture and the weather outside. Lina says, 'It is raining here, but it is sunny there.' She writes the sentence in her notebook.",
+      "Paul çoktan kütüphanededir. Bir fincan çayla pencerenin yanında oturur. Rose İngilizce kulübüne güneşli bir plaj resmi getirir. Herkes resimdeki ve dışarıdaki hava hakkında konuşur. Lina, 'Burada yağmur yağıyor ama orada hava güneşli,' der. Cümleyi defterine yazar."
+    ]
+  ],
+  "words": [
+    [
+      "wet",
+      "ıslak"
+    ],
+    [
+      "umbrella",
+      "şemsiye"
+    ],
+    [
+      "already",
+      "çoktan"
+    ],
+    [
+      "beach",
+      "plaj"
+    ],
+    [
+      "outside",
+      "dışarıda"
+    ]
+  ],
+  "question": {
+    "prompt": "Who gives Lina an umbrella?",
+    "options": [
+      "Paul.",
+      "Adam.",
+      "Rose."
+    ],
+    "answer": 1,
+    "why": "Adam, Lina'ya kırmızı şemsiyesini verir."
+  },
+  "extra": [
+    {
+      "question": "What is the weather like in the picture?",
+      "options": [
+        "Sunny.",
+        "Snowy.",
+        "Windy."
+      ],
+      "correct": 0,
+      "explanation": "Rose güneşli bir plaj resmi getirir."
+    }
+  ]
+},
+{
+  "id": "chapter-6",
+  "title": "The New Bus Route",
+  "titleTr": "Yeni Otobüs Güzergâhı",
+  "paragraphs": [
+    [
+      "On Tuesday, Rose tells Lina about a bigger library in the next town. Lina wants to visit it. She goes to the bus stop with Adam. There are two buses at the stop. Lina reads the numbers on the front of the buses. She needs bus number six, not bus number nine.",
+      "Salı günü Rose, Lina'ya komşu kasabada daha büyük bir kütüphane olduğunu söyler. Lina orayı ziyaret etmek ister. Adam ile otobüs durağına gider. Durakta iki otobüs vardır. Lina otobüslerin önündeki numaraları okur. Dokuz numaralı değil, altı numaralı otobüse binmesi gerekir."
+    ],
+    [
+      "Lina asks the driver, 'Does this bus go to the town centre?' The driver says yes. Adam buys two tickets. They sit near the front of the bus. After twenty minutes, the driver says, 'Town centre!' Lina and Adam get off. Across the street, they see a large building with white doors. It is the library.",
+      "Lina şoföre, 'Bu otobüs kasaba merkezine gider mi?' diye sorar. Şoför evet der. Adam iki bilet alır. Otobüsün ön tarafına yakın otururlar. Yirmi dakika sonra şoför, 'Kasaba merkezi!' der. Lina ve Adam iner. Caddenin karşısında beyaz kapıları olan büyük bir bina görürler. Burası kütüphanedir."
+    ]
+  ],
+  "words": [
+    [
+      "route",
+      "güzergâh"
+    ],
+    [
+      "centre",
+      "merkez"
+    ],
+    [
+      "driver",
+      "şoför"
+    ],
+    [
+      "across",
+      "karşısında"
+    ],
+    [
+      "building",
+      "bina"
+    ]
+  ],
+  "question": {
+    "prompt": "Which bus does Lina need?",
+    "options": [
+      "Number nine.",
+      "Number six.",
+      "Number two."
+    ],
+    "answer": 1,
+    "why": "Lina altı numaralı otobüse ihtiyaç duyar."
+  },
+  "extra": [
+    {
+      "question": "How many tickets does Adam buy?",
+      "options": [
+        "One.",
+        "Three.",
+        "Two."
+      ],
+      "correct": 2,
+      "explanation": "Adam iki bilet alır."
+    }
+  ]
+},
+{
+  "id": "chapter-7",
+  "title": "A Map of the Town",
+  "titleTr": "Kasabanın Haritası",
+  "paragraphs": [
+    [
+      "Inside the large library, Lina sees a table with free maps. She takes one. There is a park behind the library and a small museum next to it. Adam wants to see the park, but Lina wants to find the English books first. A young librarian shows them the stairs.",
+      "Büyük kütüphanenin içinde Lina ücretsiz haritaların bulunduğu bir masa görür. Bir tane alır. Kütüphanenin arkasında bir park, yanında küçük bir müze vardır. Adam parkı görmek ister ama Lina önce İngilizce kitapları bulmak ister. Genç bir kütüphaneci onlara merdivenleri gösterir."
+    ],
+    [
+      "Upstairs, Lina finds a book about the town. It has old pictures of streets and houses. She reads a page with Adam. Then they go to the park and eat their sandwiches on a bench. Lina looks at the map again. She draws a small star next to the library. She wants to show the map to Rose on Saturday.",
+      "Üst katta Lina kasaba hakkında bir kitap bulur. Kitapta sokakların ve evlerin eski resimleri vardır. Adam ile bir sayfa okur. Sonra parka gider ve bir bankta sandviçlerini yerler. Lina tekrar haritaya bakar. Kütüphanenin yanına küçük bir yıldız çizer. Cumartesi haritayı Rose'a göstermek ister."
+    ]
+  ],
+  "words": [
+    [
+      "map",
+      "harita"
+    ],
+    [
+      "stairs",
+      "merdiven"
+    ],
+    [
+      "upstairs",
+      "üst katta"
+    ],
+    [
+      "bench",
+      "bank; oturma sırası"
+    ],
+    [
+      "star",
+      "yıldız"
+    ]
+  ],
+  "question": {
+    "prompt": "Where is the park?",
+    "options": [
+      "Behind the library.",
+      "Under the stairs.",
+      "Inside the museum."
+    ],
+    "answer": 0,
+    "why": "Park kütüphanenin arkasındadır."
+  },
+  "extra": [
+    {
+      "question": "What does Lina draw on the map?",
+      "options": [
+        "A door.",
+        "A star.",
+        "A bird."
+      ],
+      "correct": 1,
+      "explanation": "Lina kütüphanenin yanına küçük bir yıldız çizer."
+    }
+  ]
+},
+{
+  "id": "chapter-8",
+  "title": "A Song for the Club",
+  "titleTr": "Kulüp İçin Bir Şarkı",
+  "paragraphs": [
+    [
+      "At the Saturday club, Lina shows her map to Rose. She talks about the bus and the new library. A woman named Sara listens carefully. Sara can play the guitar. She has a small guitar with her because she is going to a music class after the club.",
+      "Cumartesi kulübünde Lina haritasını Rose'a gösterir. Otobüsten ve yeni kütüphaneden söz eder. Sara adlı bir kadın dikkatle dinler. Sara gitar çalabilir. Kulüpten sonra müzik dersine gideceği için yanında küçük bir gitar vardır."
+    ],
+    [
+      "Rose asks Sara to play a short song. Sara plays slowly, and the group sings easy English words about the days of the week. Lina cannot play the guitar, but she can sing the words. Paul mixes up Tuesday and Thursday, and everyone laughs. Before she leaves, Lina asks Sara to teach her two simple notes next week.",
+      "Rose, Sara'dan kısa bir şarkı çalmasını ister. Sara yavaşça çalar ve grup haftanın günleri hakkında kolay İngilizce kelimeler söyler. Lina gitar çalamaz ama sözleri söyleyebilir. Paul salı ile perşembeyi karıştırır ve herkes güler. Lina ayrılmadan önce Sara'dan gelecek hafta iki basit nota öğretmesini ister."
+    ]
+  ],
+  "words": [
+    [
+      "carefully",
+      "dikkatle"
+    ],
+    [
+      "guitar",
+      "gitar"
+    ],
+    [
+      "slowly",
+      "yavaşça"
+    ],
+    [
+      "mix up",
+      "karıştırmak"
+    ],
+    [
+      "note",
+      "nota"
+    ]
+  ],
+  "question": {
+    "prompt": "Who can play the guitar?",
+    "options": [
+      "Lina.",
+      "Paul.",
+      "Sara."
+    ],
+    "answer": 2,
+    "why": "Sara gitar çalabilir."
+  },
+  "extra": [
+    {
+      "question": "What does Lina ask Sara to teach her?",
+      "options": [
+        "Two simple notes.",
+        "A new bus route.",
+        "The names of birds."
+      ],
+      "correct": 0,
+      "explanation": "Lina iki basit nota öğrenmek ister."
+    }
+  ]
+}
   ]
 }
 ].concat(globalThis.EEReader?.books??[]);
