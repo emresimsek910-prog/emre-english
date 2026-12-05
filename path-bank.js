@@ -1003,3 +1003,282 @@ globalThis.EE_PATH_BANK = {
     }
   ]
 };
+
+// A1 extension: original units, stable prior IDs.
+globalThis.EE_PATH_BANK.A1.push(...[
+  {
+    "id": "A1-path-4",
+    "title": "Fiyat ve saat",
+    "goal": "Bir fiyatı öğren, saati sor ve bir randevu belirle.",
+    "example": [
+      "The ticket is five pounds. Let's meet at ten.",
+      "Bilet beş sterlin. Saat onda buluşalım."
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "The ticket costs ___ pounds.",
+        "options": [
+          "at five",
+          "five",
+          "five o'clock"
+        ],
+        "correct": 1,
+        "explanation": "Fiyatta sayı doğrudan pounds önüne gelir."
+      },
+      {
+        "kind": "meaning",
+        "question": "It's half past three. ne demek?",
+        "options": [
+          "Saat üç buçuk.",
+          "Saat üçe yarım var.",
+          "Saat dört."
+        ],
+        "correct": 0,
+        "explanation": "Half past three saat 3.30 demektir."
+      },
+      {
+        "kind": "reply",
+        "question": "How much are these shoes?",
+        "options": [
+          "At seven.",
+          "On Monday.",
+          "Twenty pounds."
+        ],
+        "correct": 2,
+        "explanation": "How much fiyatı sorar; para birimiyle yanıtlanır."
+      },
+      {
+        "kind": "choose",
+        "question": "Saat dokuzda buluşmayı öner.",
+        "options": [
+          "Let's meet at nine.",
+          "Let's meet in nine.",
+          "Let's nine meet."
+        ],
+        "correct": 0,
+        "explanation": "Let's + yalın fiil öneridir; saatten önce at gelir."
+      }
+    ]
+  },
+  {
+    "id": "A1-path-5",
+    "title": "Alışveriş ve yön bulma",
+    "goal": "Bir giysi seç, bedeni sor ve bir dükkâna yol tarifi al.",
+    "example": [
+      "Turn left at the bank. The clothes shop is on your right.",
+      "Bankadan sola dön. Giyim mağazası sağında."
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "I'd like ___ blue shirt, please.",
+        "options": [
+          "these",
+          "a",
+          "an"
+        ],
+        "correct": 1,
+        "explanation": "Shirt tekildir; blue ünsüz sesiyle başlar."
+      },
+      {
+        "kind": "meaning",
+        "question": "Go past the bank. ne demek?",
+        "options": [
+          "Bankanın yanından geç.",
+          "Bankaya gir.",
+          "Bankadan sola dön."
+        ],
+        "correct": 0,
+        "explanation": "Go past bir yerin yanından geçmektir."
+      },
+      {
+        "kind": "reply",
+        "question": "What size do you need?",
+        "options": [
+          "It is on the left.",
+          "Ten minutes.",
+          "Small, please."
+        ],
+        "correct": 2,
+        "explanation": "What size beden veya boyut sorar."
+      },
+      {
+        "kind": "choose",
+        "question": "Yakındaki iki montu göster.",
+        "options": [
+          "These coats.",
+          "This coats.",
+          "That coats."
+        ],
+        "correct": 0,
+        "explanation": "These yakın çoğul nesneler için kullanılır."
+      }
+    ]
+  },
+  {
+    "id": "A1-path-6",
+    "title": "Ev ve eşyalar",
+    "goal": "Bir odayı tarif et, eşya sayısını ve konumunu söyle.",
+    "example": [
+      "There are two lamps next to the bed.",
+      "Yatağın yanında iki lamba var."
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "There ___ a sofa in the living room.",
+        "options": [
+          "are",
+          "is",
+          "am"
+        ],
+        "correct": 1,
+        "explanation": "A sofa tekil olduğu için is gelir."
+      },
+      {
+        "kind": "meaning",
+        "question": "The keys are under the chair. ne demek?",
+        "options": [
+          "Anahtarlar sandalyenin üstünde.",
+          "Anahtarlar masanın içinde.",
+          "Anahtarlar sandalyenin altında."
+        ],
+        "correct": 2,
+        "explanation": "Under altında anlamına gelir."
+      },
+      {
+        "kind": "reply",
+        "question": "How many bedrooms are there?",
+        "options": [
+          "Two.",
+          "In the kitchen.",
+          "Yes, I do."
+        ],
+        "correct": 0,
+        "explanation": "How many sayıyı sorar."
+      },
+      {
+        "kind": "choose",
+        "question": "Hiç pencere yok.",
+        "options": [
+          "There aren't any windows.",
+          "There isn't two windows.",
+          "There are any windows."
+        ],
+        "correct": 0,
+        "explanation": "Olumsuz çoğulda aren't any kullanılır."
+      }
+    ]
+  },
+  {
+    "id": "A1-path-7",
+    "title": "Otobüs ve hava durumu",
+    "goal": "Bir güzergâh sor, hava durumunu anlat ve yolculuğa hazırlan.",
+    "example": [
+      "It's raining. Does this bus go to the station?",
+      "Yağmur yağıyor. Bu otobüs istasyona gider mi?"
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "Does the bus ___ here?",
+        "options": [
+          "stops",
+          "stop",
+          "stopping"
+        ],
+        "correct": 1,
+        "explanation": "Does sonrasında yalın stop kullanılır."
+      },
+      {
+        "kind": "meaning",
+        "question": "Get on bus number six. ne demek?",
+        "options": [
+          "Altı numaralı otobüse bin.",
+          "Altı numaralı otobüsten in.",
+          "Altı bilet al."
+        ],
+        "correct": 0,
+        "explanation": "Get on taşıta binmek anlamına gelir."
+      },
+      {
+        "kind": "reply",
+        "question": "Is it cold outside?",
+        "options": [
+          "At the station.",
+          "By bus.",
+          "Yes, it is."
+        ],
+        "correct": 2,
+        "explanation": "Is it ile sorulan soru it is ile olumlu yanıtlanır."
+      },
+      {
+        "kind": "choose",
+        "question": "Hava güneşli.",
+        "options": [
+          "It is sunny.",
+          "It sunny is.",
+          "It has sunning."
+        ],
+        "correct": 0,
+        "explanation": "It is + sunny hava durumunu niteler."
+      }
+    ]
+  },
+  {
+    "id": "A1-path-8",
+    "title": "Beceriler ve kitaplar",
+    "goal": "Becerilerini anlat, bir kitabı ödünç almak ve iade etmek için soru sor.",
+    "example": [
+      "I can read English. Can I borrow this book?",
+      "İngilizce okuyabilirim. Bu kitabı ödünç alabilir miyim?"
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "My brother can ___ very well.",
+        "options": [
+          "sings",
+          "sing",
+          "to sing"
+        ],
+        "correct": 1,
+        "explanation": "Can ile yalın fiil kullanılır."
+      },
+      {
+        "kind": "meaning",
+        "question": "Return the book on Monday. ne demek?",
+        "options": [
+          "Pazartesi kitabı al.",
+          "Kitabı pazartesi oku.",
+          "Kitabı pazartesi iade et."
+        ],
+        "correct": 2,
+        "explanation": "Return ödünç alınan kitabı geri vermek anlamındadır."
+      },
+      {
+        "kind": "reply",
+        "question": "How long can I keep it?",
+        "options": [
+          "For two weeks.",
+          "Two books.",
+          "At the window."
+        ],
+        "correct": 0,
+        "explanation": "How long süre sorar."
+      },
+      {
+        "kind": "choose",
+        "question": "Birinden yardım iste.",
+        "options": [
+          "Can you help me?",
+          "Do you can help me?",
+          "Can you to help me?"
+        ],
+        "correct": 0,
+        "explanation": "Can you + yalın fiil bir rica olabilir."
+      }
+    ]
+  }
+]);
