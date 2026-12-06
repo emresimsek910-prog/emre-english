@@ -1282,3 +1282,125 @@ globalThis.EE_PATH_BANK.A1.push(...[
     ]
   }
 ]);
+
+// A1 extension, 2026-12-06.
+globalThis.EE_PATH_BANK.A1.push(...[
+  {
+    "id": "A1-path-9",
+    "title": "Telefon ve randevu",
+    "goal": "Telefonda birini iste, mesaj bırak ve uygun bir gün ile saat seç.",
+    "example": [
+      "Can I speak to Rose? I'm free on Tuesday at ten.",
+      "Rose ile konuşabilir miyim? Salı saat onda müsaitim."
+    ],
+    "exercises": [
+      {
+        "kind": "reply",
+        "question": "Telefonda “Can I speak to Lina?” sorusuna Lina orada değilse ne dersin?",
+        "options": [
+          "She isn't here right now.",
+          "She is a book.",
+          "It is Monday."
+        ],
+        "correct": 0,
+        "explanation": "She isn't here right now o kişinin şu anda orada olmadığını bildirir."
+      },
+      {
+        "kind": "complete",
+        "question": "Let's meet ___ Friday at five.",
+        "options": [
+          "in",
+          "on",
+          "at"
+        ],
+        "correct": 1,
+        "explanation": "Haftanın günlerinden önce on gelir."
+      },
+      {
+        "kind": "meaning",
+        "question": "Can I leave a message? ne demek?",
+        "options": [
+          "Numaran nedir?",
+          "Telefonu kapatabilir miyim?",
+          "Mesaj bırakabilir miyim?"
+        ],
+        "correct": 2,
+        "explanation": "Leave a message mesaj bırakmak anlamındadır."
+      },
+      {
+        "kind": "choose",
+        "question": "Öğleden sonra saat üçte müsait olduğunu söyle.",
+        "options": [
+          "I'm free at three in the afternoon.",
+          "I'm free on three at afternoon.",
+          "I'm free in three on the afternoon."
+        ],
+        "correct": 0,
+        "explanation": "Saatten önce at, afternoon önünde in the kullanılır."
+      }
+    ],
+    "lessons": [
+      14,
+      15
+    ]
+  },
+  {
+    "id": "A1-path-10",
+    "title": "Market ve şu anki eylemler",
+    "goal": "Miktarları sor, alışveriş yap ve çevrende şu anda olanları anlat.",
+    "example": [
+      "We need some milk. Adam is buying it now.",
+      "Biraz süte ihtiyacımız var. Adam şu anda onu satın alıyor."
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "How ___ water do we need?",
+        "options": [
+          "many",
+          "much",
+          "a"
+        ],
+        "correct": 1,
+        "explanation": "Water sayılamayan bir isimdir; miktarı how much ile sorulur."
+      },
+      {
+        "kind": "meaning",
+        "question": "She's carrying a bag. ne demek?",
+        "options": [
+          "Bir çanta satın alacak.",
+          "Bir çanta taşıdı.",
+          "Bir çanta taşıyor."
+        ],
+        "correct": 2,
+        "explanation": "Is carrying konuşma anında devam eden eylemi anlatır."
+      },
+      {
+        "kind": "reply",
+        "question": "Can I pay by card?",
+        "options": [
+          "Yes, of course.",
+          "It's on Tuesday.",
+          "Six eggs."
+        ],
+        "correct": 0,
+        "explanation": "Yes, of course kartla ödeme isteğine olumlu yanıttır."
+      },
+      {
+        "kind": "choose",
+        "question": "Onlar şu anda çay hazırlıyor.",
+        "options": [
+          "They is making tea now.",
+          "They are making tea now.",
+          "They are make tea now."
+        ],
+        "correct": 1,
+        "explanation": "They ile are ve fiilin -ing biçimi kullanılır."
+      }
+    ],
+    "lessons": [
+      16,
+      17
+    ]
+  }
+]);
