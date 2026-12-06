@@ -99,8 +99,8 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script src="./exam-bank.js?v=8"></script>
 <script src="./reader.js?v=8"></script>
-<script src="./path-bank.js?v=10"></script>
-<script src="./pathway.js?v=10"></script>
+<script src="./path-bank.js?v=11"></script>
+<script src="./pathway.js?v=11"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
 const storedLevel=localStorage.getItem("ee_level");
@@ -136,7 +136,11 @@ A1:[
 ["At the bus stop","Otobüs durağında","Does this bus go to the station? Bu otobüs istasyona gider mi? sorusudur. Get on otobüse binmek, get off otobüsten inmek anlamına gelir. A single ticket tek yön biletidir. The next stop bir sonraki duraktır. Bir durak adı duymak için Please tell me when we get there. diyebilirsin.","bus stop","otobüs durağı","Wait at the bus stop."],
 ["Weather and seasons","Hava durumu ve mevsimler","What's the weather like today? bugünkü hava durumunu sorar. It is sunny, it is cold ve it is windy gibi cümlelerde it hava durumundan söz etmek için kullanılır. It is raining şu anda yağmur yağdığını anlatır. In winter, in summer mevsimlerden söz eder. Take an umbrella yağmurlu havada verilebilecek basit bir öneridir.","cloudy","bulutlu","It is cloudy today."],
 ["Skills and abilities","Beceriler ve yetenekler","I can swim yüzebilirim demektir. I can't drive araba kullanamam demektir. Can you cook? bir beceri sorar. Can you help me? ise bağlama göre yardım isteğidir. Yes, I can ve No, I can't kısa yanıtlardır. A little, biraz; very well, çok iyi anlamındadır. Bu ifadeler beceri düzeyini anlatmaya yardımcı olur.","swim","yüzmek","I can swim."],
-["At the library","Kütüphanede","I'm looking for a book about birds kuşlar hakkında bir kitap arıyorum demektir. Where are the English books? kitapların yerini sorar. Borrow ödünç almak, return geri vermektir. Can I borrow this book? izin istemek için uygun bir kalıptır. How long can I keep it? kitabı ne kadar süre tutabileceğini sorar.","borrow","ödünç almak","Can I borrow your pen?"]
+["At the library","Kütüphanede","I'm looking for a book about birds kuşlar hakkında bir kitap arıyorum demektir. Where are the English books? kitapların yerini sorar. Borrow ödünç almak, return geri vermektir. Can I borrow this book? izin istemek için uygun bir kalıptır. How long can I keep it? kitabı ne kadar süre tutabileceğini sorar.","borrow","ödünç almak","Can I borrow your pen?"],
+["On the phone","Telefonda konuşma","Hello, this is Lina telefonda kendini tanıtmanın doğal bir yoludur. Can I speak to Rose, please? diyerek bir kişiyle konuşmak isteyebilirsin. She's not here right now o kişinin şu anda orada olmadığını belirtir. Can I leave a message? mesaj bırakmak için izin sorar. Bir telefon numarasını rakam rakam söylemek anlaşılmayı kolaylaştırır.","phone","telefon","My phone is in my bag."],
+["Making an appointment","Randevu almak","I'd like to make an appointment bir randevu almak istediğini nazikçe belirtir. Is Monday OK? ile pazartesinin uygun olup olmadığını sorabilirsin. I'm free at ten saat onda müsait olduğunu, I'm busy in the morning sabah meşgul olduğunu anlatır. Yeni bir saat önerirken How about three? diyebilirsin.","appointment","randevu","I have an appointment today."],
+["At the supermarket","Markette alışveriş","I need some rice biraz pirince ihtiyacım var demektir. Do we have any milk? evde süt olup olmadığını sorar. How many eggs? yumurta sayısını, How much rice? pirinç miktarını öğrenmek için kullanılır. A bottle of milk ve a bag of rice ambalaj veya ölçü birimiyle miktar belirtir. Can I pay by card? kartla ödeme isteğini anlatır.","rice","pirinç","We need some rice."],
+["What are you doing?","Şu anda ne yapıyorsun?","I'm reading a book şu anda kitap okuyorum demektir. She is cooking ve They are talking da konuşma anındaki eylemleri anlatır. What are you doing? karşındaki kişiye şu anda ne yaptığını sorar. I read every day alışkanlık bildirirken I'm reading now o anki eylemi ifade eder. Now ve right now zaman farkını vurgular.","read","okumak","I'm reading now."]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -1892,6 +1896,466 @@ Object.assign(lessonDetails,{
   }
 });
 
+// A1-14–A1-17: original lessons, 2026-12-06.
+Object.assign(lessonDetails,{
+  "A1-14": {
+    "objective": "Telefonda kendini tanıt, bir kişiyi iste ve basit bir mesaj bırak.",
+    "explanation": "Hello, this is Lina telefonda kendini tanıtmanın doğal bir yoludur. Can I speak to Rose, please? diyerek bir kişiyle konuşmak isteyebilirsin. She's not here right now o kişinin şu anda orada olmadığını belirtir. Can I leave a message? mesaj bırakmak için izin sorar. Bir telefon numarasını rakam rakam söylemek anlaşılmayı kolaylaştırır.",
+    "grammar": "Telefonda kendini tanıtırken This is + isim, birini istemek için Can I speak to + isim kullan. Can sonrasında yalın fiil gelir. Call me back beni geri ara; me burada nesne zamiridir.",
+    "dialogue": [
+      [
+        "Lina",
+        "Hello, this is Lina.",
+        "Merhaba, ben Lina."
+      ],
+      [
+        "Paul",
+        "Hi, Lina. How can I help?",
+        "Merhaba Lina. Nasıl yardımcı olabilirim?"
+      ],
+      [
+        "Lina",
+        "Can I speak to Rose, please?",
+        "Rose ile konuşabilir miyim, lütfen?"
+      ],
+      [
+        "Paul",
+        "She's not here right now.",
+        "Şu anda burada değil."
+      ],
+      [
+        "Lina",
+        "Can I leave a message?",
+        "Mesaj bırakabilir miyim?"
+      ],
+      [
+        "Paul",
+        "Of course. What's your number?",
+        "Tabii. Numaran nedir?"
+      ]
+    ],
+    "vocabulary": [
+      [
+        "phone",
+        "telefon",
+        "My phone is in my bag.",
+        "Telefonum çantamda.",
+        "/foʊn/"
+      ],
+      [
+        "call",
+        "aramak",
+        "Call me at six.",
+        "Beni saat altıda ara.",
+        "/kɔl/"
+      ],
+      [
+        "message",
+        "mesaj",
+        "I have a message for Rose.",
+        "Rose için bir mesajım var.",
+        "/ˈmesɪdʒ/"
+      ],
+      [
+        "number",
+        "numara",
+        "What's your number?",
+        "Numaran nedir?",
+        "/ˈnʌmbɚ/"
+      ],
+      [
+        "speak",
+        "konuşmak",
+        "Can I speak to Adam?",
+        "Adam ile konuşabilir miyim?",
+        "/spiːk/"
+      ],
+      [
+        "leave",
+        "bırakmak",
+        "Leave a message, please.",
+        "Lütfen bir mesaj bırak.",
+        "/liːv/"
+      ]
+    ],
+    "practice": {
+      "question": "Telefonda kendini Lina olarak tanıt.",
+      "options": [
+        "This is Lina.",
+        "These are Lina.",
+        "Lina are here."
+      ],
+      "correct": 0,
+      "explanation": "Telefonda kendini tanıtmak için This is ve adın kullanılır."
+    },
+    "extra": [
+      {
+        "question": "Can I ___ to Paul?",
+        "options": [
+          "speaks",
+          "speak",
+          "speaking"
+        ],
+        "correct": 1,
+        "explanation": "Can sonrasında fiilin yalın biçimi kullanılır."
+      },
+      {
+        "question": "Call me back. ne demek?",
+        "options": [
+          "Bana mesaj yaz.",
+          "Telefonu kapat.",
+          "Beni geri ara."
+        ],
+        "correct": 2,
+        "explanation": "Call back daha önce arayan kişiyi yeniden aramak anlamına gelir."
+      }
+    ],
+    "task": "Bir arkadaşını telefonla ara. Kendini tanıt, bir kişiyi iste ve geri aranmak istediğini dört cümleyle yaz."
+  },
+  "A1-15": {
+    "objective": "Gün ve saat belirterek randevu iste, uygun olmayan bir saati değiştir.",
+    "explanation": "I'd like to make an appointment bir randevu almak istediğini nazikçe belirtir. Is Monday OK? ile pazartesinin uygun olup olmadığını sorabilirsin. I'm free at ten saat onda müsait olduğunu, I'm busy in the morning sabah meşgul olduğunu anlatır. Yeni bir saat önerirken How about three? diyebilirsin.",
+    "grammar": "Günlerden önce on, belirli saatlerden önce at, günün morning/afternoon gibi bölümlerinden önce in kullanılır. I'd like to + yalın fiil nazik bir istek bildirir. How about + saat/gün öneri için kullanılabilir.",
+    "dialogue": [
+      [
+        "Ada",
+        "I'd like to make an appointment.",
+        "Randevu almak istiyorum."
+      ],
+      [
+        "Sam",
+        "Is Monday at nine OK?",
+        "Pazartesi saat dokuz uygun mu?"
+      ],
+      [
+        "Ada",
+        "Sorry, I'm busy in the morning.",
+        "Üzgünüm, sabah meşgulüm."
+      ],
+      [
+        "Sam",
+        "How about two in the afternoon?",
+        "Öğleden sonra saat iki nasıl?"
+      ],
+      [
+        "Ada",
+        "Yes, I'm free then.",
+        "Evet, o zaman müsaitim."
+      ],
+      [
+        "Sam",
+        "Great. See you on Monday.",
+        "Harika. Pazartesi görüşürüz."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "appointment",
+        "randevu",
+        "I have an appointment today.",
+        "Bugün randevum var.",
+        "/əˈpɔɪntmənt/"
+      ],
+      [
+        "free",
+        "müsait",
+        "I'm free on Friday.",
+        "Cuma günü müsaitim.",
+        "/friː/"
+      ],
+      [
+        "busy",
+        "meşgul",
+        "She is busy now.",
+        "Şu anda meşgul.",
+        "/ˈbɪzi/"
+      ],
+      [
+        "Monday",
+        "pazartesi",
+        "We meet on Monday.",
+        "Pazartesi buluşuruz.",
+        "/ˈmʌndeɪ/"
+      ],
+      [
+        "afternoon",
+        "öğleden sonra",
+        "I work in the afternoon.",
+        "Öğleden sonra çalışırım.",
+        "/ˌæftɚˈnuːn/"
+      ],
+      [
+        "then",
+        "o zaman",
+        "See you then.",
+        "O zaman görüşürüz.",
+        "/ðen/"
+      ]
+    ],
+    "practice": {
+      "question": "I have an appointment ___ Tuesday.",
+      "options": [
+        "in",
+        "at",
+        "on"
+      ],
+      "correct": 2,
+      "explanation": "Haftanın günlerinden önce on kullanılır."
+    },
+    "extra": [
+      {
+        "question": "I'm free ___ four.",
+        "options": [
+          "at",
+          "on",
+          "in"
+        ],
+        "correct": 0,
+        "explanation": "Kesin saatlerden önce at edatı kullanılır."
+      },
+      {
+        "question": "Nazikçe başka saat öner.",
+        "options": [
+          "How three is?",
+          "How about three?",
+          "How at three you?"
+        ],
+        "correct": 1,
+        "explanation": "How about three? yeni bir saat önerirken kullanılabilecek kısa bir kalıptır."
+      }
+    ],
+    "task": "Bir randevu için iki saat öner. İlk saati reddet ve ikinci saati kabul et. Gün ve saat edatlarını sesli çalış."
+  },
+  "A1-16": {
+    "objective": "Alışveriş listesi hazırla, yiyecek miktarını sor ve ödeme yap.",
+    "explanation": "I need some rice biraz pirince ihtiyacım var demektir. Do we have any milk? evde süt olup olmadığını sorar. How many eggs? yumurta sayısını, How much rice? pirinç miktarını öğrenmek için kullanılır. A bottle of milk ve a bag of rice ambalaj veya ölçü birimiyle miktar belirtir. Can I pay by card? kartla ödeme isteğini anlatır.",
+    "grammar": "Many sayılabilir çoğul isimlerle, much sayılamayan isimlerle kullanılır. Some çoğunlukla olumlu, any çoğunlukla soru ve olumsuz cümlelerde gelir. A bottle of + sayılamayan isim, sayılabilir bir birim oluşturur.",
+    "dialogue": [
+      [
+        "Lina",
+        "Do we have any milk at home?",
+        "Evde hiç süt var mı?"
+      ],
+      [
+        "Adam",
+        "No, we need a bottle of milk.",
+        "Hayır, bir şişe süte ihtiyacımız var."
+      ],
+      [
+        "Lina",
+        "How many eggs do we need?",
+        "Kaç yumurtaya ihtiyacımız var?"
+      ],
+      [
+        "Adam",
+        "Six eggs and some rice.",
+        "Altı yumurta ve biraz pirinç."
+      ],
+      [
+        "Lina",
+        "Can I pay by card?",
+        "Kartla ödeyebilir miyim?"
+      ],
+      [
+        "Cashier",
+        "Yes. Here is your receipt.",
+        "Evet. İşte fişiniz."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "rice",
+        "pirinç",
+        "We need some rice.",
+        "Biraz pirince ihtiyacımız var.",
+        "/raɪs/"
+      ],
+      [
+        "egg",
+        "yumurta",
+        "There are six eggs.",
+        "Altı yumurta var.",
+        "/eɡ/"
+      ],
+      [
+        "bottle",
+        "şişe",
+        "Buy a bottle of water.",
+        "Bir şişe su al.",
+        "/ˈbɑtəl/"
+      ],
+      [
+        "bag",
+        "torba; çanta",
+        "This bag is heavy.",
+        "Bu torba ağır.",
+        "/bæɡ/"
+      ],
+      [
+        "card",
+        "kart",
+        "I pay by card.",
+        "Kartla öderim.",
+        "/kɑrd/"
+      ],
+      [
+        "receipt",
+        "fiş",
+        "Keep your receipt.",
+        "Fişini sakla.",
+        "/rɪˈsiːt/"
+      ]
+    ],
+    "practice": {
+      "question": "How ___ eggs are in the box?",
+      "options": [
+        "much",
+        "many",
+        "any"
+      ],
+      "correct": 1,
+      "explanation": "Eggs sayılabilen çoğul isimdir; sayı sorarken how many kullanılır."
+    },
+    "extra": [
+      {
+        "question": "We don't have ___ milk.",
+        "options": [
+          "a",
+          "many",
+          "any"
+        ],
+        "correct": 2,
+        "explanation": "Olumsuz cümlede sayılamayan milk ile any kullanılabilir."
+      },
+      {
+        "question": "Bir şişe su",
+        "options": [
+          "a bottle of water",
+          "a water of bottle",
+          "many water"
+        ],
+        "correct": 0,
+        "explanation": "A bottle of kalıbı suyun miktarını bir şişe olarak belirtir."
+      }
+    ],
+    "task": "Beş ürün içeren alışveriş listesi yaz. İki sayılabilir ve iki sayılamayan ürün için miktar sorusu oluştur."
+  },
+  "A1-17": {
+    "objective": "Şu anda gerçekleşen eylemleri olumlu, olumsuz ve soru biçiminde anlat.",
+    "explanation": "I'm reading a book şu anda kitap okuyorum demektir. She is cooking ve They are talking da konuşma anındaki eylemleri anlatır. What are you doing? karşındaki kişiye şu anda ne yaptığını sorar. I read every day alışkanlık bildirirken I'm reading now o anki eylemi ifade eder. Now ve right now zaman farkını vurgular.",
+    "grammar": "Present continuous yapısı am/is/are + fiil-ing biçimindedir. Read → reading, make → making, run → running. Olumsuzda not yardımcı fiilden sonra gelir; soruda am/is/are öznenin önüne geçer.",
+    "dialogue": [
+      [
+        "Paul",
+        "What are you doing, Lina?",
+        "Ne yapıyorsun Lina?"
+      ],
+      [
+        "Lina",
+        "I'm reading a book.",
+        "Kitap okuyorum."
+      ],
+      [
+        "Paul",
+        "Is Adam reading too?",
+        "Adam da kitap mı okuyor?"
+      ],
+      [
+        "Lina",
+        "No, he's making tea.",
+        "Hayır, çay hazırlıyor."
+      ],
+      [
+        "Paul",
+        "Are you listening to music?",
+        "Müzik dinliyor musun?"
+      ],
+      [
+        "Lina",
+        "No, I'm not. It's quiet here.",
+        "Hayır. Burası sessiz."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "read",
+        "okumak",
+        "I'm reading now.",
+        "Şu anda okuyorum.",
+        "/riːd/"
+      ],
+      [
+        "cook",
+        "yemek pişirmek",
+        "She is cooking dinner.",
+        "Akşam yemeği pişiriyor.",
+        "/kʊk/"
+      ],
+      [
+        "listen",
+        "dinlemek",
+        "We are listening to music.",
+        "Müzik dinliyoruz.",
+        "/ˈlɪsən/"
+      ],
+      [
+        "talk",
+        "konuşmak",
+        "They are talking outside.",
+        "Dışarıda konuşuyorlar.",
+        "/tɔk/"
+      ],
+      [
+        "quiet",
+        "sessiz",
+        "The room is quiet.",
+        "Oda sessiz.",
+        "/ˈkwaɪət/"
+      ],
+      [
+        "now",
+        "şimdi",
+        "I'm working now.",
+        "Şu anda çalışıyorum.",
+        "/naʊ/"
+      ]
+    ],
+    "practice": {
+      "question": "She ___ cooking dinner now.",
+      "options": [
+        "am",
+        "are",
+        "is"
+      ],
+      "correct": 2,
+      "explanation": "She ile is kullanılır; eylem cooking biçimindedir."
+    },
+    "extra": [
+      {
+        "question": "Şu anda kitap okuyorum.",
+        "options": [
+          "I am reading a book now.",
+          "I am read a book now.",
+          "I reading a book now."
+        ],
+        "correct": 0,
+        "explanation": "Şu anki eylem için I am + reading yapısı gerekir."
+      },
+      {
+        "question": "___ they talking?",
+        "options": [
+          "Is",
+          "Are",
+          "Do"
+        ],
+        "correct": 1,
+        "explanation": "They çoğuldur; şimdiki zaman sorusunda are başa gelir."
+      }
+    ],
+    "task": "Etrafına bak ve üç kişinin şu anda ne yaptığını yaz. Bir olumsuz cümle ve bir soru ekle."
+  }
+});
+
 function renderAdditionalPractice(questions){
  return questions.map((q,i)=>`<div class="item" data-additional-practice="${i}"><p>${safe(q.question)}</p>${q.options.map((opt,j)=>`<button type="button" class="answer" data-additional-choice="${j}">${safe(opt)}</button>`).join("")}<p class="muted" role="status" aria-live="polite"></p></div>`).join("");
 }
@@ -2825,6 +3289,242 @@ const books=[
       ],
       "correct": 0,
       "explanation": "Lina iki basit nota öğrenmek ister."
+    }
+  ]
+},
+{
+  "id": "chapter-9",
+  "title": "A Phone Call",
+  "titleTr": "Bir Telefon Görüşmesi",
+  "paragraphs": [
+    [
+      "On Tuesday, Lina finds a note in her library book. It is from Rose. The Saturday club needs help with a small book sale. Rose writes her phone number on the note. Lina wants to help, but she does not know the time of the sale.",
+      "Salı günü Lina kütüphane kitabında bir not bulur. Not Rose'dandır. Cumartesi kulübünün küçük bir kitap satışı için yardıma ihtiyacı vardır. Rose telefon numarasını nota yazar. Lina yardım etmek ister ama satışın saatini bilmez."
+    ],
+    [
+      "Lina calls the library after lunch. Paul answers the phone. Rose is not there, so Lina leaves a message. At five, Rose calls her back. The sale starts at ten on Saturday. Lina can help for two hours. She puts the date in her notebook and smiles. Now she has a useful job at the club.",
+      "Lina öğle yemeğinden sonra kütüphaneyi arar. Telefona Paul cevap verir. Rose orada olmadığı için Lina mesaj bırakır. Saat beşte Rose onu geri arar. Satış cumartesi saat onda başlar. Lina iki saat yardım edebilir. Tarihi defterine yazar ve gülümser. Artık kulüpte yararlı bir görevi vardır."
+    ]
+  ],
+  "words": [
+    [
+      "note",
+      "not"
+    ],
+    [
+      "sale",
+      "satış"
+    ],
+    [
+      "answer",
+      "cevap vermek"
+    ],
+    [
+      "leave a message",
+      "mesaj bırakmak"
+    ],
+    [
+      "useful",
+      "yararlı"
+    ]
+  ],
+  "question": {
+    "prompt": "Why does Lina call the library?",
+    "options": [
+      "To buy a phone.",
+      "To ask about the book sale.",
+      "To return a map."
+    ],
+    "answer": 1,
+    "why": "Lina kitap satışının saatini öğrenmek için arar."
+  },
+  "extra": [
+    {
+      "question": "How long can Lina help?",
+      "options": [
+        "Two hours.",
+        "Five days.",
+        "Ten minutes."
+      ],
+      "correct": 0,
+      "explanation": "Rose ile konuştuktan sonra iki saat yardım edebileceğini söyler."
+    }
+  ]
+},
+{
+  "id": "chapter-10",
+  "title": "A Trip to the Market",
+  "titleTr": "Markete Gidiş",
+  "paragraphs": [
+    [
+      "On Friday evening, Lina and Adam make a list for the book sale. They want to bring tea, water and some fruit. There are cups at the library, but there is no sugar. Adam counts the money in his pocket. They can buy everything on the list if they choose small bags.",
+      "Cuma akşamı Lina ve Adam kitap satışı için bir liste hazırlar. Çay, su ve biraz meyve getirmek isterler. Kütüphanede bardak vardır ama şeker yoktur. Adam cebindeki parayı sayar. Küçük paketler seçerlerse listedeki her şeyi alabilirler."
+    ],
+    [
+      "At the market, Lina buys six apples and a bottle of water. Adam finds a small bag of sugar. At the door, Lina sees a box of old books. One book has a picture of a bird. The shop owner gives it to her for the sale. They thank him and carry their shopping home.",
+      "Markette Lina altı elma ve bir şişe su alır. Adam küçük bir paket şeker bulur. Kapının yanında Lina eski kitaplarla dolu bir kutu görür. Bir kitapta kuş resmi vardır. Dükkân sahibi kitabı satış için ona verir. Ona teşekkür edip aldıklarını eve taşırlar."
+    ]
+  ],
+  "words": [
+    [
+      "list",
+      "liste"
+    ],
+    [
+      "fruit",
+      "meyve"
+    ],
+    [
+      "sugar",
+      "şeker"
+    ],
+    [
+      "pocket",
+      "cep"
+    ],
+    [
+      "owner",
+      "sahip"
+    ]
+  ],
+  "question": {
+    "prompt": "What is on the old book?",
+    "options": [
+      "A picture of a bus.",
+      "A picture of a bird.",
+      "A picture of a guitar."
+    ],
+    "answer": 1,
+    "why": "Eski kitabın üzerinde bir kuş resmi vardır."
+  },
+  "extra": [
+    {
+      "question": "What does Adam buy?",
+      "options": [
+        "Six apples.",
+        "A guitar.",
+        "A bag of sugar."
+      ],
+      "correct": 2,
+      "explanation": "Adam markette küçük bir paket şeker bulur ve alır."
+    }
+  ]
+},
+{
+  "id": "chapter-11",
+  "title": "The Book Sale",
+  "titleTr": "Kitap Satışı",
+  "paragraphs": [
+    [
+      "At nine on Saturday, Rose opens the blue door. Lina and Adam are carrying two bags. Paul is putting books on a long table. Sara is writing prices on small pieces of paper. Lina puts the fruit and water near the window. She makes a sign: One book, two pounds.",
+      "Cumartesi saat dokuzda Rose mavi kapıyı açar. Lina ve Adam iki torba taşımaktadır. Paul uzun bir masaya kitaplar koymaktadır. Sara küçük kâğıtlara fiyat yazmaktadır. Lina meyve ve suyu pencerenin yanına koyar. Bir tabela hazırlar: Bir kitap, iki sterlin."
+    ],
+    [
+      "At ten, a boy comes in with his father. He sees the book about birds from the market. He opens it and reads the first page. His father buys it for him. Lina gives them a small paper bag. Later, Rose counts the money. They have enough to buy new pencils for the Saturday club. Everyone is happy.",
+      "Saat onda bir oğlan babasıyla içeri girer. Marketten gelen kuşlarla ilgili kitabı görür. Kitabı açıp ilk sayfayı okur. Babası kitabı onun için satın alır. Lina onlara küçük bir kâğıt torba verir. Daha sonra Rose parayı sayar. Cumartesi kulübüne yeni kalemler alacak kadar paraları vardır. Herkes mutludur."
+    ]
+  ],
+  "words": [
+    [
+      "carry",
+      "taşımak"
+    ],
+    [
+      "piece",
+      "parça"
+    ],
+    [
+      "sign",
+      "tabela"
+    ],
+    [
+      "page",
+      "sayfa"
+    ],
+    [
+      "enough",
+      "yeterli"
+    ]
+  ],
+  "question": {
+    "prompt": "What does the club want to buy with the money?",
+    "options": [
+      "New pencils.",
+      "A new door.",
+      "A bus ticket."
+    ],
+    "answer": 0,
+    "why": "Rose parayı saydığında yeni kalemlere yeteceğini görür."
+  },
+  "extra": [
+    {
+      "question": "Who buys the bird book?",
+      "options": [
+        "Sara.",
+        "The boy's father.",
+        "Paul."
+      ],
+      "correct": 1,
+      "explanation": "Oğlanın babası kitabı onun için satın alır."
+    }
+  ]
+},
+{
+  "id": "chapter-12",
+  "title": "Two Notes and a New Plan",
+  "titleTr": "İki Nota ve Yeni Bir Plan",
+  "paragraphs": [
+    [
+      "After the sale, Sara takes her guitar out of its bag. Lina remembers her promise to learn two notes. They sit by the window. Sara plays the first note and then the second. Lina tries to copy her. Her first sound is not very good, but she tries again. Sara tells her to move one finger a little.",
+      "Satıştan sonra Sara gitarını çantasından çıkarır. Lina iki nota öğrenme sözünü hatırlar. Pencerenin yanında otururlar. Sara ilk notayı, ardından ikinciyi çalar. Lina onu taklit etmeye çalışır. İlk sesi pek iyi değildir ama yeniden dener. Sara bir parmağını biraz oynatmasını söyler."
+    ],
+    [
+      "Rose brings a calendar for the next month. She asks the group to choose a day for a short music and reading meeting. Lina is busy on Monday, and Sara works on Friday. They choose Wednesday at four. Lina writes the appointment down. She wants to read a short English story and play her two notes at the meeting.",
+      "Rose gelecek ay için bir takvim getirir. Gruptan kısa bir müzik ve okuma buluşması için gün seçmesini ister. Lina pazartesi meşguldür, Sara cuma çalışır. Çarşamba saat dördü seçerler. Lina randevuyu not eder. Buluşmada kısa bir İngilizce hikâye okumak ve iki notasını çalmak ister."
+    ]
+  ],
+  "words": [
+    [
+      "promise",
+      "söz"
+    ],
+    [
+      "copy",
+      "taklit etmek"
+    ],
+    [
+      "finger",
+      "parmak"
+    ],
+    [
+      "calendar",
+      "takvim"
+    ],
+    [
+      "meeting",
+      "buluşma"
+    ]
+  ],
+  "question": {
+    "prompt": "When is the next meeting?",
+    "options": [
+      "Monday at four.",
+      "Friday at nine.",
+      "Wednesday at four."
+    ],
+    "answer": 2,
+    "why": "Grup çarşamba saat dörtte buluşmayı seçer."
+  },
+  "extra": [
+    {
+      "question": "What does Lina want to do at the meeting?",
+      "options": [
+        "Read a story and play two notes.",
+        "Sell her guitar.",
+        "Buy a calendar."
+      ],
+      "correct": 0,
+      "explanation": "Lina kısa bir İngilizce hikâye okumak ve iki notasını çalmak ister."
     }
   ]
 }
