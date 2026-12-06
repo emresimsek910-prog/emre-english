@@ -1,19 +1,25 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-05 (Türkiye)
+Son kaynak denetimi: 2026-12-06 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 14 | 100 | 3 | 20 | 14 | 2000 | 3 |
+| A1 | 18 | 100 | 3 | 20 | 18 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **39** | **600** | **8** | **120** | **29** | **12.000** | **18** |
+| **TOPLAM** | **43** | **600** | **8** | **120** | **33** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-06
+- A1-14…A1-17: telefon, randevu, market, şimdiki zaman. 24 iki dilli diyalog satırı, 24 bağlamlı IPA kelime kaydı, 12 açıklamalı soru ve 4 konuşma/yazma görevi.
+- Mavi Kapılı Kütüphane: 9–12. bölümler, 434 İngilizce kelime, tam Türkçe çeviri, 20 kelime açıklaması ve 8 okuma sorusu. 12/100 bölüm; tamamlanmış uzun kitap 0.
+- İki yeni öğrenme ünitesi, 8 mini soru. Yeni ünitelerde açık ders indeksleri desteklenerek yeni dersler için sabit eşleme değiştirme gereksinimi azaltıldı; önceki ünitelerin kimlikleri ve kayıtları korundu. Toplam 25 ünite, 100 mini soru.
+- Önbellek v12; ders kataloğu, ilerleme ve iPhone profil testi güncellendi. CI sonucu ayrıca kontrol edilmeli; gerçek cihaz ve dış pedagojik inceleme yapılmadı.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-05
 - A1-10…A1-13: otobüs, hava durumu, beceriler, kütüphane. 24 iki dilli diyalog satırı, 24 örnekli IPA kelime kaydı, 12 gerekçeli soru, 4 konuşma/yazma görevi.
@@ -89,7 +95,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 39 yapılandırılmış ders ve kelime listeleri
+- [x] 43 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -110,8 +116,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-14 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 9. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-18 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 13. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 
