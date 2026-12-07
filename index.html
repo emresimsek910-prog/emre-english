@@ -99,7 +99,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script src="./exam-bank.js?v=8"></script>
 <script src="./reader.js?v=8"></script>
-<script src="./path-bank.js?v=11"></script>
+<script src="./path-bank.js?v=12"></script>
 <script src="./pathway.js?v=11"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
@@ -140,7 +140,11 @@ A1:[
 ["On the phone","Telefonda konuşma","Hello, this is Lina telefonda kendini tanıtmanın doğal bir yoludur. Can I speak to Rose, please? diyerek bir kişiyle konuşmak isteyebilirsin. She's not here right now o kişinin şu anda orada olmadığını belirtir. Can I leave a message? mesaj bırakmak için izin sorar. Bir telefon numarasını rakam rakam söylemek anlaşılmayı kolaylaştırır.","phone","telefon","My phone is in my bag."],
 ["Making an appointment","Randevu almak","I'd like to make an appointment bir randevu almak istediğini nazikçe belirtir. Is Monday OK? ile pazartesinin uygun olup olmadığını sorabilirsin. I'm free at ten saat onda müsait olduğunu, I'm busy in the morning sabah meşgul olduğunu anlatır. Yeni bir saat önerirken How about three? diyebilirsin.","appointment","randevu","I have an appointment today."],
 ["At the supermarket","Markette alışveriş","I need some rice biraz pirince ihtiyacım var demektir. Do we have any milk? evde süt olup olmadığını sorar. How many eggs? yumurta sayısını, How much rice? pirinç miktarını öğrenmek için kullanılır. A bottle of milk ve a bag of rice ambalaj veya ölçü birimiyle miktar belirtir. Can I pay by card? kartla ödeme isteğini anlatır.","rice","pirinç","We need some rice."],
-["What are you doing?","Şu anda ne yapıyorsun?","I'm reading a book şu anda kitap okuyorum demektir. She is cooking ve They are talking da konuşma anındaki eylemleri anlatır. What are you doing? karşındaki kişiye şu anda ne yaptığını sorar. I read every day alışkanlık bildirirken I'm reading now o anki eylemi ifade eder. Now ve right now zaman farkını vurgular.","read","okumak","I'm reading now."]
+["What are you doing?","Şu anda ne yapıyorsun?","I'm reading a book şu anda kitap okuyorum demektir. She is cooking ve They are talking da konuşma anındaki eylemleri anlatır. What are you doing? karşındaki kişiye şu anda ne yaptığını sorar. I read every day alışkanlık bildirirken I'm reading now o anki eylemi ifade eder. Now ve right now zaman farkını vurgular.","read","okumak","I'm reading now."],
+["Whose is it?","Bu kimin?","Whose umbrella is this? Bu şemsiye kimin? demektir. It is my umbrella ile It is mine aynı sahipliği ifade eder. My sözcüğünden sonra isim gerekir, mine ise ismin yerine geçer. His hem sıfat hem zamir olarak kullanılabilir. Bir eşyayı sahibine vermeden önce Is this yours? diye sorabilirsin.","belong to","ait olmak","This bag belongs to Sara."],
+["Helping at home","Ev işlerine yardım","I usually wash the dishes genellikle bulaşıkları yıkarım demektir. Always her zaman, usually genellikle, sometimes bazen, never hiçbir zaman anlamına gelir. How often do you clean your room? sorusuna Every Saturday ya da Twice a week diye yanıt verebilirsin. Bir ev işini ne zaman yaptığını da belirtebilirsin.","tidy","toparlamak","I tidy my room on Sundays."],
+["Yesterday at the library","Dün kütüphanede","I was at home yesterday dün evdeydim demektir. We were at the library kütüphanedeydik anlamına gelir; zamanı yesterday ile açıkça belirtebilirsin. Were you tired? sorusu geçmişte yorgun olup olmadığını öğrenir. I wasn't tired olumsuz yanıttır. Today ile yesterday arasındaki farkı zaman ifadesi gösterir.","yesterday","dün","I was at home yesterday."],
+["Inviting a friend","Bir arkadaşını davet etmek","Would you like to come? Gelmek ister misin? şeklinde nazik bir davettir. Let's have tea birlikte çay içmeyi önerir. Yes, I'd love to ile kabul edebilir; Sorry, I can't ile kibarca reddedebilirsin. How about Sunday? başka bir gün önermek için kullanılır. Davetin yerini ve saatini de söylemek önemlidir.","invite","davet etmek","Let's invite our friends."]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -2356,6 +2360,466 @@ Object.assign(lessonDetails,{
   }
 });
 
+// A1-18–A1-21: original lessons, 2026-12-07.
+Object.assign(lessonDetails,{
+  "A1-18": {
+    "objective": "Sahiplik sıfatları ve zamirleriyle bir eşyanın kime ait olduğunu sor ve yanıtla.",
+    "explanation": "Whose umbrella is this? Bu şemsiye kimin? demektir. It is my umbrella ile It is mine aynı sahipliği ifade eder. My sözcüğünden sonra isim gerekir, mine ise ismin yerine geçer. His hem sıfat hem zamir olarak kullanılabilir. Bir eşyayı sahibine vermeden önce Is this yours? diye sorabilirsin.",
+    "grammar": "My, your, his, her, our, their + isim; mine, yours, his, hers, ours, theirs tek başına kullanılır. Its owner ifadesinde its iyelik belirtir; it's, it is kısaltmasıdır. Sara's bag tekil bir ismin sahipliğini gösterir.",
+    "dialogue": [
+      [
+        "Lina",
+        "Whose umbrella is this?",
+        "Bu şemsiye kimin?"
+      ],
+      [
+        "Adam",
+        "It isn't mine.",
+        "Benim değil."
+      ],
+      [
+        "Lina",
+        "Is it Sara's umbrella?",
+        "Sara'nın şemsiyesi mi?"
+      ],
+      [
+        "Adam",
+        "No, hers is blue.",
+        "Hayır, onunki mavi."
+      ],
+      [
+        "Rose",
+        "Oh, it's mine. Thank you!",
+        "Aa, benimki. Teşekkür ederim!"
+      ],
+      [
+        "Lina",
+        "Here you are.",
+        "Buyurun."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "whose",
+        "kimin",
+        "Whose hat is that?",
+        "Şu şapka kimin?",
+        "/huːz/"
+      ],
+      [
+        "mine",
+        "benimki",
+        "This pen is mine.",
+        "Bu kalem benimki.",
+        "/maɪn/"
+      ],
+      [
+        "hers",
+        "onunki (kadın)",
+        "The red bag is hers.",
+        "Kırmızı çanta onunki.",
+        "/hɝz/"
+      ],
+      [
+        "owner",
+        "sahip",
+        "Who is the owner?",
+        "Sahibi kim?",
+        "/ˈoʊnɚ/"
+      ],
+      [
+        "umbrella",
+        "şemsiye",
+        "Take your umbrella.",
+        "Şemsiyeni al.",
+        "/ʌmˈbrɛlə/"
+      ],
+      [
+        "belong to",
+        "ait olmak",
+        "This key belongs to Rose.",
+        "Bu anahtar Rose'a ait.",
+        "/bɪˈlɔŋ tə/"
+      ]
+    ],
+    "practice": {
+      "question": "This is ___ jacket. I bought it yesterday.",
+      "options": [
+        "mine",
+        "my",
+        "me"
+      ],
+      "correct": 1,
+      "explanation": "Jacket bir isimdir; isimden önce my kullanılır."
+    },
+    "extra": [
+      {
+        "question": "The red pencils are ___.",
+        "options": [
+          "our",
+          "we",
+          "ours"
+        ],
+        "correct": 2,
+        "explanation": "İsimden sonra tek başına sahiplik anlatmak için ours gerekir."
+      },
+      {
+        "question": "Bu anahtar kimin?",
+        "options": [
+          "Whose key is this?",
+          "Who's this key?",
+          "Where is this key?"
+        ],
+        "correct": 0,
+        "explanation": "Whose sahiplik, where ise konum sorar."
+      }
+    ],
+    "task": "Üç kişisel eşya seç. Her biri için my/your/her ile bir cümle ve mine/yours/hers ile ikinci bir cümle yaz."
+  },
+  "A1-19": {
+    "objective": "Ev işlerini ve alışkanlıklarının sıklığını simple present ile ifade et.",
+    "explanation": "I usually wash the dishes genellikle bulaşıkları yıkarım demektir. Always her zaman, usually genellikle, sometimes bazen, never hiçbir zaman anlamına gelir. How often do you clean your room? sorusuna Every Saturday ya da Twice a week diye yanıt verebilirsin. Bir ev işini ne zaman yaptığını da belirtebilirsin.",
+    "grammar": "Sıklık zarfları genellikle asıl fiilden önce gelir: She often cooks. Be fiilinden sonra kullanılır: He is always busy. He/she/it ile olumlu fiile -s veya -es eklenir. Soru için does kullanıldığında fiil yalın kalır.",
+    "dialogue": [
+      [
+        "Adam",
+        "Do you help at home?",
+        "Evde yardım eder misin?"
+      ],
+      [
+        "Lina",
+        "Yes, I usually wash the dishes.",
+        "Evet, genellikle bulaşıkları yıkarım."
+      ],
+      [
+        "Adam",
+        "How often do you tidy your room?",
+        "Odanı ne sıklıkla toplarsın?"
+      ],
+      [
+        "Lina",
+        "Twice a week. What about you?",
+        "Haftada iki kez. Ya sen?"
+      ],
+      [
+        "Adam",
+        "I take out the rubbish every evening.",
+        "Her akşam çöpü çıkarırım."
+      ],
+      [
+        "Lina",
+        "That's a big help.",
+        "Bu büyük bir yardım."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "tidy",
+        "toparlamak",
+        "I tidy my desk.",
+        "Masamı toplarım.",
+        "/ˈtaɪdi/"
+      ],
+      [
+        "dishes",
+        "bulaşıklar",
+        "We wash the dishes.",
+        "Bulaşıkları yıkarız.",
+        "/ˈdɪʃɪz/"
+      ],
+      [
+        "usually",
+        "genellikle",
+        "She usually gets up early.",
+        "Genellikle erken kalkar.",
+        "/ˈjuːʒuəli/"
+      ],
+      [
+        "never",
+        "hiçbir zaman",
+        "He never cooks on Mondays.",
+        "Pazartesileri hiç yemek pişirmez.",
+        "/ˈnɛvɚ/"
+      ],
+      [
+        "twice",
+        "iki kez",
+        "I swim twice a week.",
+        "Haftada iki kez yüzerim.",
+        "/twaɪs/"
+      ],
+      [
+        "rubbish",
+        "çöp (Britanya İngilizcesi)",
+        "Take out the rubbish.",
+        "Çöpü çıkar.",
+        "/ˈrʌbɪʃ/"
+      ]
+    ],
+    "practice": {
+      "question": "She usually ___ the kitchen.",
+      "options": [
+        "clean",
+        "cleans",
+        "cleaning"
+      ],
+      "correct": 1,
+      "explanation": "She ile geniş zamanda olumlu fiil cleans olur."
+    },
+    "extra": [
+      {
+        "question": "He ___ always tired after work.",
+        "options": [
+          "is",
+          "does",
+          "has"
+        ],
+        "correct": 0,
+        "explanation": "Be fiili sıklık zarfından önce gelir: is always."
+      },
+      {
+        "question": "How often do you wash the dishes?",
+        "options": [
+          "In the sink.",
+          "With water.",
+          "Every day."
+        ],
+        "correct": 2,
+        "explanation": "How often sıklık sorar; every day sıklık bildirir."
+      }
+    ],
+    "task": "Bir haftalık ev işi planı yaz. Always, usually, sometimes ve never kullanarak dört ayrı cümle kur."
+  },
+  "A1-20": {
+    "objective": "Was ve were ile geçmişte nerede olduğunu ve nasıl hissettiğini anlat.",
+    "explanation": "I was at home yesterday dün evdeydim demektir. We were at the library kütüphanedeydik anlamına gelir; zamanı yesterday ile açıkça belirtebilirsin. Were you tired? sorusu geçmişte yorgun olup olmadığını öğrenir. I wasn't tired olumsuz yanıttır. Today ile yesterday arasındaki farkı zaman ifadesi gösterir.",
+    "grammar": "I/he/she/it + was, you/we/they + were. Olumsuz biçimler wasn't ve weren't. Soruda Was/Were öznenin başına geçer. Bu yapılar geçmişteki durum ve konum içindir; did ile birlikte kullanılmaz.",
+    "dialogue": [
+      [
+        "Rose",
+        "Where were you yesterday?",
+        "Dün neredeydin?"
+      ],
+      [
+        "Lina",
+        "I was at the library.",
+        "Kütüphanedeydim."
+      ],
+      [
+        "Rose",
+        "Was Adam there too?",
+        "Adam da orada mıydı?"
+      ],
+      [
+        "Lina",
+        "No, he was at home.",
+        "Hayır, evdeydi."
+      ],
+      [
+        "Rose",
+        "Were the rooms busy?",
+        "Odalar kalabalık mıydı?"
+      ],
+      [
+        "Lina",
+        "No, they were quiet.",
+        "Hayır, sessizdi."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "yesterday",
+        "dün",
+        "It was cold yesterday.",
+        "Dün hava soğuktu.",
+        "/ˈjɛstɚdeɪ/"
+      ],
+      [
+        "last night",
+        "dün gece",
+        "We were at home last night.",
+        "Dün gece evdeydik.",
+        "/læst naɪt/"
+      ],
+      [
+        "tired",
+        "yorgun",
+        "I was tired after work.",
+        "İşten sonra yorgundum.",
+        "/ˈtaɪɚd/"
+      ],
+      [
+        "busy",
+        "meşgul, yoğun",
+        "The shop was busy.",
+        "Mağaza kalabalıktı.",
+        "/ˈbɪzi/"
+      ],
+      [
+        "there",
+        "orada",
+        "She was there at six.",
+        "Saat altıda oradaydı.",
+        "/ðɛr/"
+      ],
+      [
+        "empty",
+        "boş",
+        "The room was empty.",
+        "Oda boştu.",
+        "/ˈɛmpti/"
+      ]
+    ],
+    "practice": {
+      "question": "They ___ at the station yesterday.",
+      "options": [
+        "was",
+        "were",
+        "are"
+      ],
+      "correct": 1,
+      "explanation": "Yesterday geçmiş zamandır; they ile were kullanılır."
+    },
+    "extra": [
+      {
+        "question": "___ she tired last night?",
+        "options": [
+          "Were",
+          "Did",
+          "Was"
+        ],
+        "correct": 2,
+        "explanation": "She ile geçmiş durum sorusu Was she ...? biçimindedir."
+      },
+      {
+        "question": "Dün evde değildim.",
+        "options": [
+          "I wasn't at home yesterday.",
+          "I am not at home yesterday.",
+          "I didn't was at home."
+        ],
+        "correct": 0,
+        "explanation": "I wasn't, was not kısaltmasıdır ve geçmişteki olumsuz durumu anlatır."
+      }
+    ],
+    "task": "Dün sabah ve akşam nerede olduğunu anlat. Was, were, wasn't ve weren't içeren dört cümle ve bir soru yaz."
+  },
+  "A1-21": {
+    "objective": "Basit davetler yap, kabul et veya kibarca geri çevir ve başka zaman öner.",
+    "explanation": "Would you like to come? Gelmek ister misin? şeklinde nazik bir davettir. Let's have tea birlikte çay içmeyi önerir. Yes, I'd love to ile kabul edebilir; Sorry, I can't ile kibarca reddedebilirsin. How about Sunday? başka bir gün önermek için kullanılır. Davetin yerini ve saatini de söylemek önemlidir.",
+    "grammar": "Would you like + to + yalın fiil, bir eyleme davet eder. Would you like + isim bir şey ikram eder. Let's + yalın fiil ortak öneridir. How about + isim veya fiil-ing: How about meeting at six?",
+    "dialogue": [
+      [
+        "Sara",
+        "Would you like to come to our music meeting?",
+        "Müzik buluşmamıza gelmek ister misin?"
+      ],
+      [
+        "Paul",
+        "I'd love to. When is it?",
+        "Çok isterim. Ne zaman?"
+      ],
+      [
+        "Sara",
+        "On Wednesday at four.",
+        "Çarşamba saat dörtte."
+      ],
+      [
+        "Paul",
+        "Sorry, I can't come at four.",
+        "Üzgünüm, saat dörtte gelemem."
+      ],
+      [
+        "Sara",
+        "How about coming at five?",
+        "Saat beşte gelmeye ne dersin?"
+      ],
+      [
+        "Paul",
+        "Great! See you then.",
+        "Harika! O zaman görüşürüz."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "invite",
+        "davet etmek",
+        "Invite your sister.",
+        "Kız kardeşini davet et.",
+        "/ɪnˈvaɪt/"
+      ],
+      [
+        "meeting",
+        "buluşma",
+        "The meeting is at five.",
+        "Buluşma saat beşte.",
+        "/ˈmiːtɪŋ/"
+      ],
+      [
+        "come",
+        "gelmek",
+        "Can you come tonight?",
+        "Bu akşam gelebilir misin?",
+        "/kʌm/"
+      ],
+      [
+        "join",
+        "katılmak",
+        "Come and join us.",
+        "Gel ve bize katıl.",
+        "/dʒɔɪn/"
+      ],
+      [
+        "sorry",
+        "üzgünüm",
+        "Sorry, I'm busy.",
+        "Üzgünüm, meşgulüm.",
+        "/ˈsɑri/"
+      ],
+      [
+        "great",
+        "harika",
+        "That's a great idea.",
+        "Bu harika bir fikir.",
+        "/ɡreɪt/"
+      ]
+    ],
+    "practice": {
+      "question": "Would you like ___ tea with us?",
+      "options": [
+        "have",
+        "having",
+        "to have"
+      ],
+      "correct": 2,
+      "explanation": "Eyleme davet için would you like to + yalın fiil kullanılır."
+    },
+    "extra": [
+      {
+        "question": "Let's ___ at the park.",
+        "options": [
+          "meet",
+          "to meet",
+          "meeting"
+        ],
+        "correct": 0,
+        "explanation": "Let's sonrasında fiil yalın biçimde gelir."
+      },
+      {
+        "question": "Davet için olumlu yanıt hangisidir?",
+        "options": [
+          "Sorry, I can't.",
+          "Yes, I'd love to.",
+          "I'm not free."
+        ],
+        "correct": 1,
+        "explanation": "I'd love to daveti istekle kabul ettiğini bildirir."
+      }
+    ],
+    "task": "Bir arkadaşını hafta sonu kahveye çağıran kısa diyalog yaz. Bir ret, alternatif saat ve kabul cümlesi kullan."
+  }
+});
+
 function renderAdditionalPractice(questions){
  return questions.map((q,i)=>`<div class="item" data-additional-practice="${i}"><p>${safe(q.question)}</p>${q.options.map((opt,j)=>`<button type="button" class="answer" data-additional-choice="${j}">${safe(opt)}</button>`).join("")}<p class="muted" role="status" aria-live="polite"></p></div>`).join("");
 }
@@ -3525,6 +3989,242 @@ const books=[
       ],
       "correct": 0,
       "explanation": "Lina kısa bir İngilizce hikâye okumak ve iki notasını çalmak ister."
+    }
+  ]
+},
+{
+  "id": "chapter-13",
+  "title": "The Yellow Umbrella",
+  "titleTr": "Sarı Şemsiye",
+  "paragraphs": [
+    [
+      "On Tuesday, Lina comes to the library in the rain. There is a yellow umbrella near the blue door. It is open, but nobody is outside. Lina closes it and puts it by Rose's desk. Adam comes in with a black umbrella. Lina asks if the yellow one is his. He says it is not his.",
+      "Salı günü Lina yağmurda kütüphaneye gelir. Mavi kapının yakınında sarı bir şemsiye vardır. Açıktır ama dışarıda kimse yoktur. Lina onu kapatır ve Rose'un masasının yanına koyar. Adam siyah bir şemsiyeyle içeri girer. Lina sarı şemsiyenin ona ait olup olmadığını sorar. Adam kendisinin olmadığını söyler."
+    ],
+    [
+      "A woman comes back to the library ten minutes later. She looks near the door and under a chair. Lina shows her the umbrella. The woman smiles and says, 'Yes, that's mine!' Her name is Nina. She sees the notice about the music meeting and asks if she can come. Lina tells her that everyone is welcome.",
+      "On dakika sonra bir kadın kütüphaneye geri gelir. Kapının yanına ve bir sandalyenin altına bakar. Lina şemsiyeyi ona gösterir. Kadın gülümser ve 'Evet, o benimki!' der. Adı Nina'dır. Müzik buluşması hakkındaki ilanı görür ve gelip gelemeyeceğini sorar. Lina herkesin gelebileceğini söyler."
+    ]
+  ],
+  "words": [
+    [
+      "umbrella",
+      "şemsiye"
+    ],
+    [
+      "close",
+      "kapatmak"
+    ],
+    [
+      "nobody",
+      "hiç kimse"
+    ],
+    [
+      "notice",
+      "ilan"
+    ],
+    [
+      "welcome",
+      "hoş karşılanan"
+    ]
+  ],
+  "question": {
+    "prompt": "Whose umbrella is yellow?",
+    "options": [
+      "Adam's.",
+      "Nina's.",
+      "Rose's."
+    ],
+    "answer": 1,
+    "why": "Nina şemsiyeyi görünce kendisine ait olduğunu söyler."
+  },
+  "extra": [
+    {
+      "question": "Why does Nina come back?",
+      "options": [
+        "To find her umbrella.",
+        "To buy a guitar.",
+        "To clean the window."
+      ],
+      "correct": 0,
+      "explanation": "Nina kapının çevresinde kayıp şemsiyesini arar."
+    }
+  ]
+},
+{
+  "id": "chapter-14",
+  "title": "A Clean Room",
+  "titleTr": "Temiz Bir Oda",
+  "paragraphs": [
+    [
+      "On Wednesday morning, Rose opens the small room behind the library desk. There are six chairs and a long table inside. The chairs are dusty, and there are old papers on the table. Lina and Adam want to help before the meeting. Lina cleans the table while Adam puts the papers in a box.",
+      "Çarşamba sabahı Rose, kütüphane masasının arkasındaki küçük odayı açar. İçeride altı sandalye ve uzun bir masa vardır. Sandalyeler tozludur ve masanın üzerinde eski kâğıtlar vardır. Lina ve Adam buluşmadan önce yardım etmek ister. Lina masayı temizlerken Adam kâğıtları bir kutuya koyar."
+    ],
+    [
+      "Adam usually helps his father at home, so he knows how to clean the chairs. Rose brings a small plant for the table. They put the chairs in a circle, not in rows. Lina tries sitting in each chair. From every chair she can see the others. The room is ready, and Rose thanks them for their work.",
+      "Adam genellikle evde babasına yardım eder, bu yüzden sandalyeleri nasıl temizleyeceğini bilir. Rose masa için küçük bir bitki getirir. Sandalyeleri sıralar hâlinde değil, daire şeklinde dizerler. Lina her sandalyeye oturmayı dener. Her sandalyeden diğerlerini görebilir. Oda hazırdır ve Rose çalışmalarından dolayı onlara teşekkür eder."
+    ]
+  ],
+  "words": [
+    [
+      "dusty",
+      "tozlu"
+    ],
+    [
+      "paper",
+      "kâğıt"
+    ],
+    [
+      "plant",
+      "bitki"
+    ],
+    [
+      "circle",
+      "daire"
+    ],
+    [
+      "ready",
+      "hazır"
+    ]
+  ],
+  "question": {
+    "prompt": "How do they arrange the chairs?",
+    "options": [
+      "In a circle.",
+      "Near the door.",
+      "In three rows."
+    ],
+    "answer": 0,
+    "why": "Herkes birbirini görebilsin diye sandalyeleri daire biçiminde dizerler."
+  },
+  "extra": [
+    {
+      "question": "What does Rose bring?",
+      "options": [
+        "A guitar.",
+        "A small plant.",
+        "A yellow umbrella."
+      ],
+      "correct": 1,
+      "explanation": "Rose temizlenen masaya koymak için küçük bir bitki getirir."
+    }
+  ]
+},
+{
+  "id": "chapter-15",
+  "title": "Five Minutes Early",
+  "titleTr": "Beş Dakika Erken",
+  "paragraphs": [
+    [
+      "At five minutes to four, Lina is in the small room with her story. Her hands are cold, and she feels a little afraid. Sara sits beside her with the guitar. She asks Lina about yesterday. Lina says she was happy yesterday because she could play two notes at home. Today she wants to do the same thing in front of the group.",
+      "Dörde beş kala Lina hikâyesiyle küçük odadadır. Elleri soğuktur ve biraz korkar. Sara gitarıyla onun yanına oturur. Lina'ya dünü sorar. Lina dün evde iki nota çalabildiği için mutlu olduğunu söyler. Bugün aynı şeyi grubun önünde yapmak ister."
+    ],
+    [
+      "Rose comes in with Nina and Adam. They all sit down. Nina has a small English book about gardens. She says it was her favorite book when she was a child. Lina opens her own book, takes a deep breath and reads the first sentence. Nobody laughs. Adam listens carefully and waits for the next sentence.",
+      "Rose, Nina ve Adam ile içeri girer. Hepsi oturur. Nina'nın bahçeler hakkında küçük bir İngilizce kitabı vardır. Çocukken en sevdiği kitabın bu olduğunu söyler. Lina kendi kitabını açar, derin bir nefes alır ve ilk cümleyi okur. Kimse gülmez. Adam dikkatle dinler ve bir sonraki cümleyi bekler."
+    ]
+  ],
+  "words": [
+    [
+      "afraid",
+      "korkmuş"
+    ],
+    [
+      "beside",
+      "yanında"
+    ],
+    [
+      "in front of",
+      "önünde"
+    ],
+    [
+      "favorite",
+      "en sevilen"
+    ],
+    [
+      "breath",
+      "nefes"
+    ]
+  ],
+  "question": {
+    "prompt": "Why was Lina happy yesterday?",
+    "options": [
+      "She bought a new guitar.",
+      "She found a garden.",
+      "She could play two notes at home."
+    ],
+    "answer": 2,
+    "why": "Lina bir gün önce evde iki nota çalabildiği için mutlu olduğunu anlatır."
+  },
+  "extra": [
+    {
+      "question": "What does Adam do?",
+      "options": [
+        "He listens carefully.",
+        "He laughs.",
+        "He leaves the room."
+      ],
+      "correct": 0,
+      "explanation": "Adam dikkatle dinler ve Lina'nın sonraki cümlesini bekler."
+    }
+  ]
+},
+{
+  "id": "chapter-16",
+  "title": "An Invitation for Paul",
+  "titleTr": "Paul İçin Bir Davet",
+  "paragraphs": [
+    [
+      "Lina finishes her story and Sara gives her the guitar. Lina plays the two notes slowly. Nina and Adam clap. At five, Paul comes into the library. He was at work at four, so he could not come earlier. Rose tells him that there is still time for one more story. Paul sits next to Adam.",
+      "Lina hikâyesini bitirir ve Sara ona gitarı verir. Lina iki notayı yavaşça çalar. Nina ve Adam alkışlar. Saat beşte Paul kütüphaneye girer. Dörtte işteydi, bu yüzden daha erken gelemedi. Rose ona bir hikâye daha okumak için hâlâ zaman olduğunu söyler. Paul Adam'ın yanına oturur."
+    ],
+    [
+      "After the last story, Paul asks when the group will meet again. Lina says, 'Would you like to come next Wednesday?' Paul smiles and says he would love to. He wants to bring a funny story about his dog. Rose writes his name on the list. Lina walks home with Sara and talks about the next meeting.",
+      "Son hikâyeden sonra Paul grubun ne zaman tekrar buluşacağını sorar. Lina, 'Gelecek çarşamba gelmek ister misin?' der. Paul gülümser ve çok istediğini söyler. Köpeği hakkında komik bir hikâye getirmek ister. Rose onun adını listeye yazar. Lina Sara ile eve yürür ve sonraki buluşmadan bahseder."
+    ]
+  ],
+  "words": [
+    [
+      "clap",
+      "alkışlamak"
+    ],
+    [
+      "earlier",
+      "daha erken"
+    ],
+    [
+      "still",
+      "hâlâ"
+    ],
+    [
+      "funny",
+      "komik"
+    ],
+    [
+      "list",
+      "liste"
+    ]
+  ],
+  "question": {
+    "prompt": "Why does Paul come at five?",
+    "options": [
+      "He was at work at four.",
+      "He lost his book.",
+      "He was in the garden."
+    ],
+    "answer": 0,
+    "why": "Paul saat dörtte işte olduğu için ancak beşte gelir."
+  },
+  "extra": [
+    {
+      "question": "What does Paul want to bring next time?",
+      "options": [
+        "A plant.",
+        "A funny story about his dog.",
+        "A yellow umbrella."
+      ],
+      "correct": 1,
+      "explanation": "Paul bir sonraki buluşmada köpeği hakkında komik bir hikâye getirmek ister."
     }
   ]
 }

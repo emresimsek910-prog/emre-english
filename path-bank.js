@@ -1404,3 +1404,125 @@ globalThis.EE_PATH_BANK.A1.push(...[
     ]
   }
 ]);
+
+// Original A1 units, 2026-12-07.
+globalThis.EE_PATH_BANK.A1.push(...[
+  {
+    "id": "A1-path-11",
+    "title": "Sahiplik ve ev işleri",
+    "goal": "Eşyaların kime ait olduğunu sor ve günlük işlerin sıklığını belirt.",
+    "example": [
+      "This is my bag. I usually tidy my room on Sundays.",
+      "Bu benim çantam. Genellikle pazar günleri odamı toplarım."
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "Is this pen ___?",
+        "options": [
+          "your",
+          "yours",
+          "you"
+        ],
+        "correct": 1,
+        "explanation": "İsim yoksa yours tek başına sahiplik bildirir."
+      },
+      {
+        "kind": "meaning",
+        "question": "Whose coat is that? ne demek?",
+        "options": [
+          "Şu mont kimin?",
+          "Mont nerede?",
+          "Mont kaç para?"
+        ],
+        "correct": 0,
+        "explanation": "Whose eşyanın sahibini sormak için kullanılır."
+      },
+      {
+        "kind": "choose",
+        "question": "Ayda iki kez odamı temizlerim.",
+        "options": [
+          "I clean my room two months.",
+          "I clean my room every two months.",
+          "I clean my room twice a month."
+        ],
+        "correct": 2,
+        "explanation": "Twice a month ayda iki defa anlamına gelir."
+      },
+      {
+        "kind": "reply",
+        "question": "Do you ever help at home?",
+        "options": [
+          "Yes, I often do.",
+          "Yes, it is mine.",
+          "No, I wasn't."
+        ],
+        "correct": 0,
+        "explanation": "Do ile sorulan alışkanlık sorusuna I do ile yanıt verilebilir."
+      }
+    ],
+    "lessons": [
+      18,
+      19
+    ]
+  },
+  {
+    "id": "A1-path-12",
+    "title": "Dün ve yeni davetler",
+    "goal": "Geçmişteki durumları anlat, arkadaşlarını davet et ve uygun saat öner.",
+    "example": [
+      "I was busy yesterday. Would you like to meet tomorrow?",
+      "Dün meşguldüm. Yarın buluşmak ister misin?"
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "We ___ happy at the party last night.",
+        "options": [
+          "was",
+          "are",
+          "were"
+        ],
+        "correct": 2,
+        "explanation": "Last night geçmiş zamandır ve we ile were kullanılır."
+      },
+      {
+        "kind": "meaning",
+        "question": "I wasn't there on Monday. ne demek?",
+        "options": [
+          "Pazartesi orada değildim.",
+          "Pazartesi orada olacağım.",
+          "Pazartesi oradayım."
+        ],
+        "correct": 0,
+        "explanation": "Wasn't geçmişteki olumsuz durum veya konumu gösterir."
+      },
+      {
+        "kind": "reply",
+        "question": "Would you like to join us for lunch?",
+        "options": [
+          "Yes, it was.",
+          "Yes, I'd love to.",
+          "It belongs to me."
+        ],
+        "correct": 1,
+        "explanation": "I'd love to daveti kabul eden doğal bir yanıttır."
+      },
+      {
+        "kind": "choose",
+        "question": "Cumartesi buluşmaya ne dersin?",
+        "options": [
+          "How about meet Saturday?",
+          "How about to meet on Saturday?",
+          "How about meeting on Saturday?"
+        ],
+        "correct": 2,
+        "explanation": "How about ile fiil-ing, gün adından önce on kullanılır."
+      }
+    ],
+    "lessons": [
+      20,
+      21
+    ]
+  }
+]);
