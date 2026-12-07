@@ -291,3 +291,7 @@ for(const ch of blueDoor.chapters){
 }
 assert.match(progress,/100 bölümlük tamamlanmış kitap: 0\/120/);
 console.log("PASS: "+addedIds.length+" extended A1 lessons, "+blueDoor.chapters.length+" bilingual library chapters, existing library and true full-length book count.");
+
+for(let i=18;i<22;i++)assert.ok(details["A1-"+i], "New lesson missing");
+assert.ok(blueDoor.chapters.length>=16);
+for(const id of ["chapter-13","chapter-14","chapter-15","chapter-16"])assert.ok(blueDoor.chapters.some(ch=>ch.id===id));
