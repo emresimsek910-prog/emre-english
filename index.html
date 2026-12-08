@@ -99,7 +99,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script src="./exam-bank.js?v=8"></script>
 <script src="./reader.js?v=8"></script>
-<script src="./path-bank.js?v=12"></script>
+<script src="./path-bank.js?v=13"></script>
 <script src="./pathway.js?v=11"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
@@ -144,7 +144,11 @@ A1:[
 ["Whose is it?","Bu kimin?","Whose umbrella is this? Bu şemsiye kimin? demektir. It is my umbrella ile It is mine aynı sahipliği ifade eder. My sözcüğünden sonra isim gerekir, mine ise ismin yerine geçer. His hem sıfat hem zamir olarak kullanılabilir. Bir eşyayı sahibine vermeden önce Is this yours? diye sorabilirsin.","belong to","ait olmak","This bag belongs to Sara."],
 ["Helping at home","Ev işlerine yardım","I usually wash the dishes genellikle bulaşıkları yıkarım demektir. Always her zaman, usually genellikle, sometimes bazen, never hiçbir zaman anlamına gelir. How often do you clean your room? sorusuna Every Saturday ya da Twice a week diye yanıt verebilirsin. Bir ev işini ne zaman yaptığını da belirtebilirsin.","tidy","toparlamak","I tidy my room on Sundays."],
 ["Yesterday at the library","Dün kütüphanede","I was at home yesterday dün evdeydim demektir. We were at the library kütüphanedeydik anlamına gelir; zamanı yesterday ile açıkça belirtebilirsin. Were you tired? sorusu geçmişte yorgun olup olmadığını öğrenir. I wasn't tired olumsuz yanıttır. Today ile yesterday arasındaki farkı zaman ifadesi gösterir.","yesterday","dün","I was at home yesterday."],
-["Inviting a friend","Bir arkadaşını davet etmek","Would you like to come? Gelmek ister misin? şeklinde nazik bir davettir. Let's have tea birlikte çay içmeyi önerir. Yes, I'd love to ile kabul edebilir; Sorry, I can't ile kibarca reddedebilirsin. How about Sunday? başka bir gün önermek için kullanılır. Davetin yerini ve saatini de söylemek önemlidir.","invite","davet etmek","Let's invite our friends."]
+["Inviting a friend","Bir arkadaşını davet etmek","Would you like to come? Gelmek ister misin? şeklinde nazik bir davettir. Let's have tea birlikte çay içmeyi önerir. Yes, I'd love to ile kabul edebilir; Sorry, I can't ile kibarca reddedebilirsin. How about Sunday? başka bir gün önermek için kullanılır. Davetin yerini ve saatini de söylemek önemlidir.","invite","davet etmek","Let's invite our friends."],
+["At the café","Kafede sipariş","I'd like a sandwich, please bir sandviç istediğini nazikçe söyler. Can I have some water? su isterken kullanılır. A cup of tea bir fincan çay, a glass of water bir bardak su anlamına gelir. Anything else? sorusu başka bir isteğin olup olmadığını öğrenir. Can I have the bill, please? hesabı istemenin nazik bir yoludur.","menu","menü","Can I see the menu?"],
+["Last weekend","Geçen hafta sonu","I visited my aunt on Saturday cumartesi teyzemi ya da halamı ziyaret ettim demektir. We watched a film film izledik anlamına gelir. Düzenli fiillerin çoğu geçmiş zamanda -ed alır. Did you walk to the park? sorusunda did geçmiş zamanı taşır; walk yalın kalır. I didn't work on Sunday geçmişte yapılmayan işi belirtir.","weekend","hafta sonu","I worked last weekend."],
+["At the pharmacy","Eczanede","I have a headache başım ağrıyor demektir. My throat hurts boğazım ağrıyor anlamına gelir. I feel tired kendini yorgun hissettiğini söyler. How long? sorusuna Since yesterday gibi bir zaman ifadesiyle yanıt verebilirsin. Can you help me, please? yardım istemenin nazik bir yoludur.","pharmacy","eczane","The pharmacy is next to the bank."],
+["Plans for tomorrow","Yarınki planlar","I'm going to study tomorrow yarın ders çalışmayı planlıyorum anlamına gelir. She's going to visit her friend arkadaşını ziyaret etmeyi planlıyor demektir. Are you going to come? birinin planını sorar. I'm not going to stay at home bir şeyi yapmamayı planladığını belirtir. Tomorrow, next week ve this evening planın zamanını açıklar.","tomorrow","yarın","See you tomorrow."]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -2820,6 +2824,466 @@ Object.assign(lessonDetails,{
   }
 });
 
+// Original A1 lessons, 2026-12-08.
+Object.assign(lessonDetails,{
+  "A1-22": {
+    "objective": "Yiyecek ve içecek sipariş et, miktarı belirt ve hesabı iste.",
+    "explanation": "I'd like a sandwich, please bir sandviç istediğini nazikçe söyler. Can I have some water? su isterken kullanılır. A cup of tea bir fincan çay, a glass of water bir bardak su anlamına gelir. Anything else? sorusu başka bir isteğin olup olmadığını öğrenir. Can I have the bill, please? hesabı istemenin nazik bir yoludur.",
+    "grammar": "I'd like + isim ya da to + fiil: I'd like a tea / I'd like to sit here. Sayılabilen tekil isimden önce a/an gerekir; water gibi sayılamayan isimlerde some veya a glass of kullan. Can I have ...? kalıbında fiil yalın hâlde kalır.",
+    "dialogue": [
+      [
+        "Waiter",
+        "Hello. What would you like?",
+        "Merhaba. Ne istersiniz?"
+      ],
+      [
+        "Lina",
+        "I'd like a cheese sandwich, please.",
+        "Peynirli sandviç istiyorum, lütfen."
+      ],
+      [
+        "Waiter",
+        "Would you like a drink?",
+        "İçecek ister misiniz?"
+      ],
+      [
+        "Lina",
+        "Can I have a glass of water?",
+        "Bir bardak su alabilir miyim?"
+      ],
+      [
+        "Waiter",
+        "Of course. Anything else?",
+        "Elbette. Başka bir şey?"
+      ],
+      [
+        "Lina",
+        "No, thank you. That's all.",
+        "Hayır, teşekkürler. Hepsi bu."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "menu",
+        "menü",
+        "Can I see the menu?",
+        "Menüye bakabilir miyim?",
+        "/ˈmɛnjuː/"
+      ],
+      [
+        "sandwich",
+        "sandviç",
+        "This sandwich is warm.",
+        "Bu sandviç sıcak.",
+        "/ˈsænwɪtʃ/"
+      ],
+      [
+        "cheese",
+        "peynir",
+        "I like cheese.",
+        "Peyniri severim.",
+        "/tʃiːz/"
+      ],
+      [
+        "glass",
+        "bardak",
+        "A glass of juice, please.",
+        "Bir bardak meyve suyu, lütfen.",
+        "/ɡlæs/"
+      ],
+      [
+        "bill",
+        "hesap",
+        "Can I have the bill?",
+        "Hesabı alabilir miyim?",
+        "/bɪl/"
+      ],
+      [
+        "else",
+        "başka",
+        "Anything else?",
+        "Başka bir şey?",
+        "/ɛls/"
+      ]
+    ],
+    "practice": {
+      "question": "I'd like ___ orange juice, please.",
+      "options": [
+        "some",
+        "an",
+        "many"
+      ],
+      "correct": 0,
+      "explanation": "Orange juice burada sayılamayan içecek olarak kullanılır; some uygundur."
+    },
+    "extra": [
+      {
+        "question": "Hesabı iste.",
+        "options": [
+          "Can I have the menu?",
+          "Can I have the bill?",
+          "Can I open the door?"
+        ],
+        "correct": 1,
+        "explanation": "Bill kafede ödenecek hesabı ifade eder."
+      },
+      {
+        "question": "Anything else?",
+        "options": [
+          "At seven.",
+          "It's my bag.",
+          "No, thank you."
+        ],
+        "correct": 2,
+        "explanation": "Başka isteğin olup olmadığını soran kişiye No, thank you denebilir."
+      }
+    ],
+    "task": "Bir kafede iki yiyecek ve bir içecek sipariş ettiğin altı satırlık diyalog yaz. Sonunda hesabı iste."
+  },
+  "A1-23": {
+    "objective": "Geçmişte biten düzenli eylemleri ve basit hafta sonu etkinliklerini anlat.",
+    "explanation": "I visited my aunt on Saturday cumartesi teyzemi ya da halamı ziyaret ettim demektir. We watched a film film izledik anlamına gelir. Düzenli fiillerin çoğu geçmiş zamanda -ed alır. Did you walk to the park? sorusunda did geçmiş zamanı taşır; walk yalın kalır. I didn't work on Sunday geçmişte yapılmayan işi belirtir.",
+    "grammar": "Olumlu: özne + fiil-ed. Olumsuz: özne + didn't + yalın fiil. Soru: Did + özne + yalın fiil? Live → lived, study → studied, stop → stopped. -ed eki walked /t/, played /d/, wanted /ɪd/ olarak seslenebilir.",
+    "dialogue": [
+      [
+        "Adam",
+        "What did you do last weekend?",
+        "Geçen hafta sonu ne yaptın?"
+      ],
+      [
+        "Lina",
+        "I visited my aunt on Saturday.",
+        "Cumartesi teyzemi ziyaret ettim."
+      ],
+      [
+        "Adam",
+        "Did you walk to her house?",
+        "Onun evine yürüdün mü?"
+      ],
+      [
+        "Lina",
+        "No, I didn't. I walked to the bus stop.",
+        "Hayır. Otobüs durağına yürüdüm."
+      ],
+      [
+        "Adam",
+        "What did you do on Sunday?",
+        "Pazar günü ne yaptın?"
+      ],
+      [
+        "Lina",
+        "I stayed at home and watched a film.",
+        "Evde kaldım ve film izledim."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "weekend",
+        "hafta sonu",
+        "I worked last weekend.",
+        "Geçen hafta sonu çalıştım.",
+        "/ˈwiːkɛnd/"
+      ],
+      [
+        "visited",
+        "ziyaret etti",
+        "We visited our uncle.",
+        "Amcamızı ziyaret ettik.",
+        "/ˈvɪzɪtɪd/"
+      ],
+      [
+        "walked",
+        "yürüdü",
+        "She walked to school.",
+        "Okula yürüdü.",
+        "/wɔkt/"
+      ],
+      [
+        "watched",
+        "izledi",
+        "He watched a film.",
+        "Film izledi.",
+        "/wɑtʃt/"
+      ],
+      [
+        "played",
+        "oynadı, çaldı",
+        "They played tennis.",
+        "Tenis oynadılar.",
+        "/pleɪd/"
+      ],
+      [
+        "stayed",
+        "kaldı",
+        "I stayed at home.",
+        "Evde kaldım.",
+        "/steɪd/"
+      ]
+    ],
+    "practice": {
+      "question": "Did you ___ your grandmother?",
+      "options": [
+        "visited",
+        "visit",
+        "visits"
+      ],
+      "correct": 1,
+      "explanation": "Did geçmiş zaman görevini üstlenir; ardından yalın visit gelir."
+    },
+    "extra": [
+      {
+        "question": "We ___ a film yesterday.",
+        "options": [
+          "watching",
+          "watches",
+          "watched"
+        ],
+        "correct": 2,
+        "explanation": "Yesterday ile bitmiş eylemi düzenli geçmiş zaman fiili watched anlatır."
+      },
+      {
+        "question": "Pazar günü çalışmadım.",
+        "options": [
+          "I didn't work on Sunday.",
+          "I didn't worked on Sunday.",
+          "I don't worked on Sunday."
+        ],
+        "correct": 0,
+        "explanation": "Didn't sonrasında geçmiş ekli fiil değil, yalın work kullanılır."
+      }
+    ],
+    "task": "Geçen hafta sonun hakkında üç olumlu ve iki olumsuz cümle yaz. Bir arkadaşına Did ile soru sor."
+  },
+  "A1-24": {
+    "objective": "Basit sağlık şikâyetlerini ifade et ve bir eczacıdan yardım iste.",
+    "explanation": "I have a headache başım ağrıyor demektir. My throat hurts boğazım ağrıyor anlamına gelir. I feel tired kendini yorgun hissettiğini söyler. How long? sorusuna Since yesterday gibi bir zaman ifadesiyle yanıt verebilirsin. Can you help me, please? yardım istemenin nazik bir yoludur.",
+    "grammar": "Have + a headache/a cold/a cough kalıplarını kullan. My head hurts tekil özneyle -s alır; My feet hurt çoğul özneyle yalındır. Feel + sıfat: I feel tired. Can you + yalın fiil bir isteği belirtir.",
+    "dialogue": [
+      [
+        "Pharmacist",
+        "Hello. How can I help you?",
+        "Merhaba. Size nasıl yardım edebilirim?"
+      ],
+      [
+        "Adam",
+        "I have a sore throat.",
+        "Boğazım ağrıyor."
+      ],
+      [
+        "Pharmacist",
+        "Do you have a cough?",
+        "Öksürüğünüz var mı?"
+      ],
+      [
+        "Adam",
+        "Yes, and I feel tired.",
+        "Evet, ayrıca kendimi yorgun hissediyorum."
+      ],
+      [
+        "Pharmacist",
+        "How long have you felt like this?",
+        "Ne zamandır böyle hissediyorsunuz?"
+      ],
+      [
+        "Adam",
+        "Since yesterday.",
+        "Dünden beri."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "pharmacy",
+        "eczane",
+        "The pharmacy is next to the bank.",
+        "Eczane bankanın yanında.",
+        "/ˈfɑrməsi/"
+      ],
+      [
+        "headache",
+        "baş ağrısı",
+        "I have a headache.",
+        "Başım ağrıyor.",
+        "/ˈhɛdeɪk/"
+      ],
+      [
+        "throat",
+        "boğaz",
+        "My throat hurts.",
+        "Boğazım ağrıyor.",
+        "/θroʊt/"
+      ],
+      [
+        "cough",
+        "öksürük",
+        "She has a cough.",
+        "Öksürüğü var.",
+        "/kɔf/"
+      ],
+      [
+        "sore",
+        "ağrıyan",
+        "My arm is sore.",
+        "Kolum ağrıyor.",
+        "/sɔr/"
+      ],
+      [
+        "feel",
+        "hissetmek",
+        "I feel better today.",
+        "Bugün kendimi daha iyi hissediyorum.",
+        "/fiːl/"
+      ]
+    ],
+    "practice": {
+      "question": "My head ___.",
+      "options": [
+        "hurt",
+        "hurts",
+        "hurting"
+      ],
+      "correct": 1,
+      "explanation": "Head tekildir; geniş zaman fiili hurts olur."
+    },
+    "extra": [
+      {
+        "question": "Kendimi yorgun hissediyorum.",
+        "options": [
+          "I have tired.",
+          "I feel tired.",
+          "I am a tired."
+        ],
+        "correct": 1,
+        "explanation": "Feel sıfatla birlikte bir hissi ifade eder."
+      },
+      {
+        "question": "Can you help me, please?",
+        "options": [
+          "Yes, how can I help?",
+          "It is on Friday.",
+          "I am from London."
+        ],
+        "correct": 0,
+        "explanation": "Yardım isteğine uygun yanıt yardımın ne olduğunu sormaktır."
+      }
+    ],
+    "task": "Bir eczacıya iki basit şikâyetini İngilizce anlatan ve yardım isteyen kısa diyalog yaz. İlaç önerisi değil, dil pratiği yap."
+  },
+  "A1-25": {
+    "objective": "Önceden karar verdiğin planları be going to ile anlat ve bir arkadaşına sor.",
+    "explanation": "I'm going to study tomorrow yarın ders çalışmayı planlıyorum anlamına gelir. She's going to visit her friend arkadaşını ziyaret etmeyi planlıyor demektir. Are you going to come? birinin planını sorar. I'm not going to stay at home bir şeyi yapmamayı planladığını belirtir. Tomorrow, next week ve this evening planın zamanını açıklar.",
+    "grammar": "Özne + am/is/are + going to + yalın fiil. Olumsuzda am not/isn't/aren't kullan. Soruda am/is/are özneden önce gelir. Going to sonrasında fiilin -ing biçimi kullanılmaz. I am going to the park ifadesinde the park bir yer adıdır; plan kalıbındaki to + fiil ile karıştırma.",
+    "dialogue": [
+      [
+        "Sara",
+        "What are you going to do tomorrow?",
+        "Yarın ne yapmayı planlıyorsun?"
+      ],
+      [
+        "Lina",
+        "I'm going to study in the morning.",
+        "Sabah ders çalışacağım."
+      ],
+      [
+        "Sara",
+        "Are you going to visit the library?",
+        "Kütüphaneye gitmeyi planlıyor musun?"
+      ],
+      [
+        "Lina",
+        "Yes, I'm going to meet Rose there.",
+        "Evet, orada Rose ile buluşacağım."
+      ],
+      [
+        "Sara",
+        "I'm going to bring my guitar.",
+        "Gitarımı getireceğim."
+      ],
+      [
+        "Lina",
+        "Great! Let's meet at three.",
+        "Harika! Saat üçte buluşalım."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "tomorrow",
+        "yarın",
+        "See you tomorrow.",
+        "Yarın görüşürüz.",
+        "/təˈmɑroʊ/"
+      ],
+      [
+        "plan",
+        "plan",
+        "What is your plan?",
+        "Planın ne?",
+        "/plæn/"
+      ],
+      [
+        "next week",
+        "gelecek hafta",
+        "We are going to travel next week.",
+        "Gelecek hafta seyahat edeceğiz.",
+        "/nɛkst wiːk/"
+      ],
+      [
+        "bring",
+        "getirmek",
+        "Bring your notebook.",
+        "Defterini getir.",
+        "/brɪŋ/"
+      ],
+      [
+        "study",
+        "ders çalışmak",
+        "I'm going to study English.",
+        "İngilizce çalışacağım.",
+        "/ˈstʌdi/"
+      ],
+      [
+        "meet",
+        "buluşmak",
+        "We are going to meet at three.",
+        "Saat üçte buluşacağız.",
+        "/miːt/"
+      ]
+    ],
+    "practice": {
+      "question": "She ___ going to read tonight.",
+      "options": [
+        "am",
+        "are",
+        "is"
+      ],
+      "correct": 2,
+      "explanation": "She ile be fiilinin is biçimi gerekir."
+    },
+    "extra": [
+      {
+        "question": "Are they going to ___ tomorrow?",
+        "options": [
+          "swim",
+          "swimming",
+          "swims"
+        ],
+        "correct": 0,
+        "explanation": "Going to plan kalıbından sonra yalın swim kullanılır."
+      },
+      {
+        "question": "Yarın evde kalmayacağım.",
+        "options": [
+          "I am not stay home tomorrow.",
+          "I am not going to stay at home tomorrow.",
+          "I not going to stay home tomorrow."
+        ],
+        "correct": 1,
+        "explanation": "Olumsuz plan için am not going to + yalın fiil gerekir."
+      }
+    ],
+    "task": "Yarın için üç plan ve bir olumsuz plan yaz. Bir arkadaşının planını Are you going to ile sor."
+  }
+});
+
 function renderAdditionalPractice(questions){
  return questions.map((q,i)=>`<div class="item" data-additional-practice="${i}"><p>${safe(q.question)}</p>${q.options.map((opt,j)=>`<button type="button" class="answer" data-additional-choice="${j}">${safe(opt)}</button>`).join("")}<p class="muted" role="status" aria-live="polite"></p></div>`).join("");
 }
@@ -4225,6 +4689,242 @@ const books=[
       ],
       "correct": 1,
       "explanation": "Paul bir sonraki buluşmada köpeği hakkında komik bir hikâye getirmek ister."
+    }
+  ]
+},
+{
+  "id": "chapter-17",
+  "title": "A Table by the Window",
+  "titleTr": "Pencerenin Yanındaki Masa",
+  "paragraphs": [
+    [
+      "On Thursday, Sara and Lina go to a small café near the library. They sit at a table by the window. Sara looks at the menu and asks for a cup of tea. Lina wants a cheese sandwich, but she does not know the English word for the food. Sara points to the picture and says the word slowly.",
+      "Perşembe günü Sara ve Lina kütüphanenin yakınındaki küçük bir kafeye gider. Pencerenin yanındaki masaya otururlar. Sara menüye bakar ve bir fincan çay ister. Lina peynirli sandviç ister ama yiyeceğin İngilizce adını bilmez. Sara resme işaret eder ve kelimeyi yavaşça söyler."
+    ],
+    [
+      "When the waiter comes, Lina orders her sandwich and a glass of water in English. The waiter understands her. Lina smiles and writes two new words in her notebook. Before they leave, she asks for the bill. Sara says, 'You can use these words again next week.' Lina wants to come back and order something different.",
+      "Garson geldiğinde Lina sandviçini ve bir bardak suyu İngilizce sipariş eder. Garson onu anlar. Lina gülümser ve defterine iki yeni kelime yazar. Ayrılmadan önce hesabı ister. Sara, 'Bu kelimeleri gelecek hafta tekrar kullanabilirsin,' der. Lina geri gelip farklı bir şey sipariş etmek ister."
+    ]
+  ],
+  "words": [
+    [
+      "café",
+      "kafe"
+    ],
+    [
+      "window",
+      "pencere"
+    ],
+    [
+      "waiter",
+      "garson"
+    ],
+    [
+      "order",
+      "sipariş etmek"
+    ],
+    [
+      "bill",
+      "hesap"
+    ]
+  ],
+  "question": {
+    "prompt": "What does Lina order?",
+    "options": [
+      "A sandwich and water.",
+      "Tea and cake.",
+      "Two cups of coffee."
+    ],
+    "answer": 0,
+    "why": "Lina sandviç ve bir bardak suyu İngilizce sipariş eder."
+  },
+  "extra": [
+    {
+      "question": "Why does Lina write in her notebook?",
+      "options": [
+        "To draw the café.",
+        "To remember new words.",
+        "To write the bill."
+      ],
+      "correct": 1,
+      "explanation": "Kafede öğrendiği iki yeni kelimeyi defterine kaydeder."
+    }
+  ]
+},
+{
+  "id": "chapter-18",
+  "title": "A Story from Saturday",
+  "titleTr": "Cumartesiden Bir Hikâye",
+  "paragraphs": [
+    [
+      "On Monday, Adam arrives at the library with a small photograph. It shows a tree and a white bird. Last Saturday, he visited his uncle in a village. They walked near a river and watched the birds. Adam took the photograph with his phone. His uncle told him the names of three birds, but Adam remembers only one name.",
+      "Pazartesi günü Adam küçük bir fotoğrafla kütüphaneye gelir. Fotoğrafta bir ağaç ve beyaz bir kuş vardır. Geçen cumartesi bir köydeki amcasını ziyaret etti. Bir nehrin yanında yürüdüler ve kuşları izlediler. Adam fotoğrafı telefonuyla çekti. Amcası üç kuşun adını söyledi ama Adam yalnızca birini hatırlıyor."
+    ],
+    [
+      "Rose finds a book with pictures of birds. Adam looks at the pages and finds the white bird. Lina helps him write a short story about his visit. He reads the story aloud and puts the photograph beside it. Rose asks if he wants to read it at the next meeting. Adam says yes. He wants to practice one more time first.",
+      "Rose kuş resimleri içeren bir kitap bulur. Adam sayfalara bakar ve beyaz kuşu bulur. Lina ziyaretini anlatan kısa bir hikâye yazmasına yardım eder. Adam hikâyeyi sesli okur ve fotoğrafı yanına koyar. Rose bir sonraki buluşmada bunu okumak isteyip istemediğini sorar. Adam evet der. Önce bir kez daha pratik yapmak ister."
+    ]
+  ],
+  "words": [
+    [
+      "photograph",
+      "fotoğraf"
+    ],
+    [
+      "village",
+      "köy"
+    ],
+    [
+      "river",
+      "nehir"
+    ],
+    [
+      "bird",
+      "kuş"
+    ],
+    [
+      "remember",
+      "hatırlamak"
+    ]
+  ],
+  "question": {
+    "prompt": "Where did Adam go last Saturday?",
+    "options": [
+      "To a café.",
+      "To a village.",
+      "To a music shop."
+    ],
+    "answer": 1,
+    "why": "Adam cumartesi günü köydeki amcasını ziyaret etti."
+  },
+  "extra": [
+    {
+      "question": "What helps Adam find the name of the bird?",
+      "options": [
+        "A guitar.",
+        "A bus ticket.",
+        "A book with pictures."
+      ],
+      "correct": 2,
+      "explanation": "Rose'un bulduğu resimli kuş kitabında beyaz kuşu görür."
+    }
+  ]
+},
+{
+  "id": "chapter-19",
+  "title": "A Quiet Tuesday",
+  "titleTr": "Sessiz Bir Salı",
+  "paragraphs": [
+    [
+      "On Tuesday morning, Adam sends Lina a short message. He has a sore throat and feels tired. He cannot come to the library today. Lina tells Rose about the message. Rose puts Adam's story in a safe place and says they can read it at another meeting. Lina is sad because Adam wants to share his photograph with the group.",
+      "Salı sabahı Adam Lina'ya kısa bir mesaj gönderir. Boğazı ağrır ve kendini yorgun hisseder. Bugün kütüphaneye gelemez. Lina mesajı Rose'a anlatır. Rose Adam'ın hikâyesini güvenli bir yere koyar ve başka bir buluşmada okuyabileceklerini söyler. Lina üzgündür çünkü Adam fotoğrafını grupla paylaşmak ister."
+    ],
+    [
+      "After lunch, Lina calls Adam. He is at home with his family. Lina asks if he needs anything from the library. Adam wants a book about birds, so Rose puts it in a bag for him. His father comes to collect it in the afternoon. Adam sends another message that evening. He thanks everyone and says he hopes to see them soon.",
+      "Öğle yemeğinden sonra Lina Adam'ı arar. Adam ailesiyle evdedir. Lina kütüphaneden bir şeye ihtiyacı olup olmadığını sorar. Adam kuşlar hakkında bir kitap ister, bu yüzden Rose kitabı onun için bir çantaya koyar. Babası öğleden sonra kitabı almaya gelir. Adam o akşam bir mesaj daha gönderir. Herkese teşekkür eder ve yakında onları görmeyi umduğunu söyler."
+    ]
+  ],
+  "words": [
+    [
+      "message",
+      "mesaj"
+    ],
+    [
+      "throat",
+      "boğaz"
+    ],
+    [
+      "safe",
+      "güvenli"
+    ],
+    [
+      "collect",
+      "gidip almak"
+    ],
+    [
+      "hope",
+      "ummak"
+    ]
+  ],
+  "question": {
+    "prompt": "Why is Adam at home?",
+    "options": [
+      "He is tired and has a sore throat.",
+      "He wants to buy a guitar.",
+      "He is visiting the river."
+    ],
+    "answer": 0,
+    "why": "Adam kendini yorgun hisseder ve boğazı ağrır."
+  },
+  "extra": [
+    {
+      "question": "Who collects the book?",
+      "options": [
+        "Nina.",
+        "Adam's father.",
+        "Paul."
+      ],
+      "correct": 1,
+      "explanation": "Adam'ın babası öğleden sonra kitabı almaya gelir."
+    }
+  ]
+},
+{
+  "id": "chapter-20",
+  "title": "A Plan for the Garden",
+  "titleTr": "Bahçe İçin Bir Plan",
+  "paragraphs": [
+    [
+      "On Wednesday, Rose opens the back door of the library. There is a small garden behind the building. The grass is long and two wooden chairs are old. Nina looks at the garden and has an idea. She wants to make a place where people can read outside. She asks Rose if the group can help on Saturday.",
+      "Çarşamba günü Rose kütüphanenin arka kapısını açar. Binanın arkasında küçük bir bahçe vardır. Otlar uzundur ve iki ahşap sandalye eskidir. Nina bahçeye bakar ve aklına bir fikir gelir. İnsanların dışarıda kitap okuyabileceği bir yer yapmak ister. Rose'a grubun cumartesi yardım edip edemeyeceğini sorar."
+    ],
+    [
+      "Lina is going to bring some books for the garden. Sara is going to bring a brush to clean the chairs. Paul is going to ask his friend for a small table. Rose writes the plan on a piece of paper. They are not going to work if it rains. Lina takes a photo of the garden because she wants to see the change later.",
+      "Lina bahçe için birkaç kitap getirecek. Sara sandalyeleri temizlemek için bir fırça getirecek. Paul arkadaşından küçük bir masa isteyecek. Rose planı bir kâğıda yazar. Yağmur yağarsa çalışmayacaklar. Lina değişimi daha sonra görmek istediği için bahçenin fotoğrafını çeker."
+    ]
+  ],
+  "words": [
+    [
+      "garden",
+      "bahçe"
+    ],
+    [
+      "grass",
+      "çimen"
+    ],
+    [
+      "wooden",
+      "ahşap"
+    ],
+    [
+      "brush",
+      "fırça"
+    ],
+    [
+      "change",
+      "değişim"
+    ]
+  ],
+  "question": {
+    "prompt": "What does Nina want to make?",
+    "options": [
+      "A new bus stop.",
+      "A place to read outside.",
+      "A music shop."
+    ],
+    "answer": 1,
+    "why": "Nina bahçede insanların dışarıda kitap okuyabileceği bir yer yapmak ister."
+  },
+  "extra": [
+    {
+      "question": "What is Sara going to bring?",
+      "options": [
+        "A table.",
+        "A camera.",
+        "A brush."
+      ],
+      "correct": 2,
+      "explanation": "Sara sandalyeleri temizlemek için fırça getirmeyi planlar."
     }
   ]
 }

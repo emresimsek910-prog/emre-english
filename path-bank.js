@@ -1526,3 +1526,125 @@ globalThis.EE_PATH_BANK.A1.push(...[
     ]
   }
 ]);
+
+// Original A1 units, 2026-12-08.
+globalThis.EE_PATH_BANK.A1.push(...[
+  {
+    "id": "A1-path-13",
+    "title": "Kafede ve hafta sonu",
+    "goal": "Nazikçe sipariş ver ve geçmişteki basit etkinlikleri anlat.",
+    "example": [
+      "I'd like some tea. I visited my friend yesterday.",
+      "Biraz çay istiyorum. Dün arkadaşımı ziyaret ettim."
+    ],
+    "lessons": [
+      22,
+      23
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "Can I have ___ cup of coffee?",
+        "options": [
+          "a",
+          "some",
+          "many"
+        ],
+        "correct": 0,
+        "explanation": "Cup tekil sayılabilen isimdir; a gerekir."
+      },
+      {
+        "kind": "reply",
+        "question": "Would you like a drink?",
+        "options": [
+          "I walked home.",
+          "Yes, a glass of water, please.",
+          "It is my chair."
+        ],
+        "correct": 1,
+        "explanation": "İçecek teklifine bir içecek isteyerek yanıt verebilirsin."
+      },
+      {
+        "kind": "choose",
+        "question": "Dün kapıyı açtım.",
+        "options": [
+          "I open the door yesterday.",
+          "I did opened the door.",
+          "I opened the door yesterday."
+        ],
+        "correct": 2,
+        "explanation": "Düzenli geçmiş zaman fiili opened kullanılır."
+      },
+      {
+        "kind": "meaning",
+        "question": "Did you enjoy the film? ne demek?",
+        "options": [
+          "Filmden keyif aldın mı?",
+          "Film nerede?",
+          "Filmi kim çekiyor?"
+        ],
+        "correct": 0,
+        "explanation": "Did ile geçmişteki deneyim soruluyor."
+      }
+    ]
+  },
+  {
+    "id": "A1-path-14",
+    "title": "Kendini anlat ve plan yap",
+    "goal": "Basit şikâyetlerini dile getir ve yakın gelecek için planlarını söyle.",
+    "example": [
+      "I have a cough. I'm going to stay at home tomorrow.",
+      "Öksürüğüm var. Yarın evde kalacağım."
+    ],
+    "lessons": [
+      24,
+      25
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "My feet ___ after the long walk.",
+        "options": [
+          "hurts",
+          "hurt",
+          "hurting"
+        ],
+        "correct": 1,
+        "explanation": "Feet çoğuldur; geniş zaman fiili hurt yalın kalır."
+      },
+      {
+        "kind": "meaning",
+        "question": "I feel better today. ne demek?",
+        "options": [
+          "Bugün daha iyi hissediyorum.",
+          "Dün hastaydım.",
+          "Bugün eczane kapalı."
+        ],
+        "correct": 0,
+        "explanation": "Feel better daha iyi hissetmek demektir."
+      },
+      {
+        "kind": "choose",
+        "question": "Bu akşam kitap okuyacağım.",
+        "options": [
+          "I going to read tonight.",
+          "I am going to reading tonight.",
+          "I am going to read tonight."
+        ],
+        "correct": 2,
+        "explanation": "Am going to + yalın read, önceden düşünülen planı ifade eder."
+      },
+      {
+        "kind": "reply",
+        "question": "Are you going to cook tomorrow?",
+        "options": [
+          "Yes, I am.",
+          "Yes, I was.",
+          "Yes, I did."
+        ],
+        "correct": 0,
+        "explanation": "Are ile başlayan plan sorusuna I am ile kısa cevap verilir."
+      }
+    ]
+  }
+]);
