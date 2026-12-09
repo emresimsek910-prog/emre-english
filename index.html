@@ -99,7 +99,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script src="./exam-bank.js?v=8"></script>
 <script src="./reader.js?v=8"></script>
-<script src="./path-bank.js?v=13"></script>
+<script src="./path-bank.js?v=14"></script>
 <script src="./pathway.js?v=11"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
@@ -148,7 +148,11 @@ A1:[
 ["At the café","Kafede sipariş","I'd like a sandwich, please bir sandviç istediğini nazikçe söyler. Can I have some water? su isterken kullanılır. A cup of tea bir fincan çay, a glass of water bir bardak su anlamına gelir. Anything else? sorusu başka bir isteğin olup olmadığını öğrenir. Can I have the bill, please? hesabı istemenin nazik bir yoludur.","menu","menü","Can I see the menu?"],
 ["Last weekend","Geçen hafta sonu","I visited my aunt on Saturday cumartesi teyzemi ya da halamı ziyaret ettim demektir. We watched a film film izledik anlamına gelir. Düzenli fiillerin çoğu geçmiş zamanda -ed alır. Did you walk to the park? sorusunda did geçmiş zamanı taşır; walk yalın kalır. I didn't work on Sunday geçmişte yapılmayan işi belirtir.","weekend","hafta sonu","I worked last weekend."],
 ["At the pharmacy","Eczanede","I have a headache başım ağrıyor demektir. My throat hurts boğazım ağrıyor anlamına gelir. I feel tired kendini yorgun hissettiğini söyler. How long? sorusuna Since yesterday gibi bir zaman ifadesiyle yanıt verebilirsin. Can you help me, please? yardım istemenin nazik bir yoludur.","pharmacy","eczane","The pharmacy is next to the bank."],
-["Plans for tomorrow","Yarınki planlar","I'm going to study tomorrow yarın ders çalışmayı planlıyorum anlamına gelir. She's going to visit her friend arkadaşını ziyaret etmeyi planlıyor demektir. Are you going to come? birinin planını sorar. I'm not going to stay at home bir şeyi yapmamayı planladığını belirtir. Tomorrow, next week ve this evening planın zamanını açıklar.","tomorrow","yarın","See you tomorrow."]
+["Plans for tomorrow","Yarınki planlar","I'm going to study tomorrow yarın ders çalışmayı planlıyorum anlamına gelir. She's going to visit her friend arkadaşını ziyaret etmeyi planlıyor demektir. Are you going to come? birinin planını sorar. I'm not going to stay at home bir şeyi yapmamayı planladığını belirtir. Tomorrow, next week ve this evening planın zamanını açıklar.","tomorrow","yarın","See you tomorrow."],
+["At the train station","Tren istasyonunda","A ticket to York, please York'a bir bilet lütfen demektir. A single ticket tek yön, a return ticket gidiş dönüş biletidir. What time does the train leave? trenin kalkış saatini sorar. Which platform? hangi peron demektir. The train leaves at ten ifadesi tarifedeki zamanı anlatır.","ticket","bilet","Here is your ticket."],
+["A bigger room","Daha büyük bir oda","This room is bigger than that room bu oda diğer odadan daha büyük demektir. Smaller daha küçük, cheaper daha ucuz, brighter daha aydınlık anlamına gelir. Than karşılaştırılan ikinci şeyi belirtir. Is this room quieter? odanın daha sessiz olup olmadığını sorar.","bigger","daha büyük","This table is bigger."],
+["What did you buy?","Ne satın aldın?","I bought a book bir kitap satın aldım demektir. I went to the market pazara gittim, I saw a friend bir arkadaşımı gördüm anlamına gelir. Bu fiiller geçmişte -ed almaz. What did you buy? sorusuyla ne satın alındığını öğrenebilirsin.","went","gitti","We went home."],
+["Please put it here","Lütfen buraya koy","Put the book here kitabı buraya koy demektir. Please open the window lütfen pencereyi aç anlamına gelir. Don't touch that ona dokunma demektir. Nesne daha önce belirtilmişse it veya them ile tekrar etmeden konuşabilirsin: Put them on the table.","put","koymak","Put it on the desk."]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -3284,6 +3288,465 @@ Object.assign(lessonDetails,{
   }
 });
 
+Object.assign(lessonDetails, {
+  "A1-26": {
+    "objective": "Tren bileti isterken varış yerini, kalkış saatini ve peronu sor.",
+    "explanation": "A ticket to York, please York'a bir bilet lütfen demektir. A single ticket tek yön, a return ticket gidiş dönüş biletidir. What time does the train leave? trenin kalkış saatini sorar. Which platform? hangi peron demektir. The train leaves at ten ifadesi tarifedeki zamanı anlatır.",
+    "grammar": "What time does + tekil özne + yalın fiil? Does geçmiş zaman değildir. Olumlu geniş zamanda the train leaves biçiminde -s gelir. Saatin önünde at, varış yerinin önünde to kullanılır.",
+    "dialogue": [
+      [
+        "Lina",
+        "A ticket to York, please.",
+        "York'a bir bilet lütfen."
+      ],
+      [
+        "Clerk",
+        "Single or return?",
+        "Tek yön mü, gidiş dönüş mü?"
+      ],
+      [
+        "Lina",
+        "Return, please.",
+        "Gidiş dönüş lütfen."
+      ],
+      [
+        "Clerk",
+        "The train leaves at ten.",
+        "Tren saat onda kalkıyor."
+      ],
+      [
+        "Lina",
+        "Which platform is it?",
+        "Hangi peron?"
+      ],
+      [
+        "Clerk",
+        "Platform two.",
+        "İkinci peron."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "ticket",
+        "bilet",
+        "Here is your ticket.",
+        "İşte biletiniz.",
+        "/ˈtɪkɪt/"
+      ],
+      [
+        "train",
+        "tren",
+        "The train is here.",
+        "Tren burada.",
+        "/treɪn/"
+      ],
+      [
+        "single",
+        "tek yön",
+        "A single ticket, please.",
+        "Tek yön bilet lütfen.",
+        "/ˈsɪŋɡəl/"
+      ],
+      [
+        "return",
+        "gidiş dönüş",
+        "I need a return ticket.",
+        "Gidiş dönüş bilete ihtiyacım var.",
+        "/rɪˈtɝn/"
+      ],
+      [
+        "platform",
+        "peron",
+        "Go to platform two.",
+        "İkinci perona git.",
+        "/ˈplætˌfɔrm/"
+      ],
+      [
+        "leave",
+        "hareket etmek",
+        "The train leaves at ten.",
+        "Tren saat onda kalkıyor.",
+        "/liːv/"
+      ]
+    ],
+    "practice": {
+      "question": "What time ___ the train leave?",
+      "options": [
+        "do",
+        "does",
+        "is"
+      ],
+      "correct": 1,
+      "explanation": "Tekil özneyle geniş zaman sorusunda does gerekir."
+    },
+    "extra": [
+      {
+        "question": "A ___ ticket is for both journeys.",
+        "options": [
+          "single",
+          "small",
+          "return"
+        ],
+        "correct": 2,
+        "explanation": "Return ticket hem gidiş hem dönüş yolculuğunu kapsar."
+      },
+      {
+        "question": "Tren saat dokuzda kalkıyor.",
+        "options": [
+          "The train leaves at nine.",
+          "The train leave to nine.",
+          "The train is nine."
+        ],
+        "correct": 0,
+        "explanation": "Tarifedeki kalkış saati leaves at nine ile ifade edilir."
+      }
+    ],
+    "task": "Bir gişe diyaloğu yaz; varış yerini, bilet türünü, saati ve peronu sor."
+  },
+  "A1-27": {
+    "objective": "İki oda veya eşyayı kısa sıfatların karşılaştırma biçimiyle karşılaştır.",
+    "explanation": "This room is bigger than that room bu oda diğer odadan daha büyük demektir. Smaller daha küçük, cheaper daha ucuz, brighter daha aydınlık anlamına gelir. Than karşılaştırılan ikinci şeyi belirtir. Is this room quieter? odanın daha sessiz olup olmadığını sorar.",
+    "grammar": "Çoğu kısa sıfata -er eklenir: small → smaller. Big → bigger biçiminde son ünsüz iki kez yazılır. Happy → happier örneğinde y, i olur. İki nesne arasında than kullan; more bigger denmez.",
+    "dialogue": [
+      [
+        "Paul",
+        "This room is small.",
+        "Bu oda küçük."
+      ],
+      [
+        "Nina",
+        "The next room is bigger.",
+        "Yan oda daha büyük."
+      ],
+      [
+        "Paul",
+        "Is it brighter?",
+        "Daha aydınlık mı?"
+      ],
+      [
+        "Nina",
+        "Yes, it has two windows.",
+        "Evet, iki penceresi var."
+      ],
+      [
+        "Paul",
+        "But this room is quieter.",
+        "Ama bu oda daha sessiz."
+      ],
+      [
+        "Nina",
+        "Let's use the quiet room.",
+        "Sessiz odayı kullanalım."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "bigger",
+        "daha büyük",
+        "This table is bigger.",
+        "Bu masa daha büyük.",
+        "/ˈbɪɡər/"
+      ],
+      [
+        "smaller",
+        "daha küçük",
+        "My bag is smaller.",
+        "Çantam daha küçük.",
+        "/ˈsmɔlər/"
+      ],
+      [
+        "cheaper",
+        "daha ucuz",
+        "This pen is cheaper.",
+        "Bu kalem daha ucuz.",
+        "/ˈtʃiːpər/"
+      ],
+      [
+        "brighter",
+        "daha aydınlık",
+        "The kitchen is brighter.",
+        "Mutfak daha aydınlık.",
+        "/ˈbraɪtər/"
+      ],
+      [
+        "quieter",
+        "daha sessiz",
+        "This street is quieter.",
+        "Bu sokak daha sessiz.",
+        "/ˈkwaɪətər/"
+      ],
+      [
+        "than",
+        "-den/-dan",
+        "It is bigger than mine.",
+        "Benimkinden daha büyük.",
+        "/ðæn/"
+      ]
+    ],
+    "practice": {
+      "question": "This box is ___ than that one.",
+      "options": [
+        "big",
+        "bigger",
+        "more bigger"
+      ],
+      "correct": 1,
+      "explanation": "Big sıfatının karşılaştırma biçimi bigger olur."
+    },
+    "extra": [
+      {
+        "question": "My room is smaller ___ yours.",
+        "options": [
+          "than",
+          "at",
+          "with"
+        ],
+        "correct": 0,
+        "explanation": "Than ikinci karşılaştırma öğesinden önce gelir."
+      },
+      {
+        "question": "Daha ucuz olan kalem",
+        "options": [
+          "the cheap pen",
+          "the cheapest pen",
+          "the cheaper pen"
+        ],
+        "correct": 2,
+        "explanation": "Cheaper iki şey arasındaki fiyat karşılaştırmasını gösterir."
+      }
+    ],
+    "task": "Evindeki iki nesneyi büyüklük, fiyat ve renk açıklığı bakımından karşılaştır."
+  },
+  "A1-28": {
+    "objective": "Günlük alışveriş hakkında düzensiz geçmiş zaman fiilleriyle kısa cümleler kur.",
+    "explanation": "I bought a book bir kitap satın aldım demektir. I went to the market pazara gittim, I saw a friend bir arkadaşımı gördüm anlamına gelir. Bu fiiller geçmişte -ed almaz. What did you buy? sorusuyla ne satın alındığını öğrenebilirsin.",
+    "grammar": "Go → went, buy → bought, see → saw, have → had. Olumlu geçmiş cümlede ikinci biçim kullanılır. Did ile kurulan soru ve didn't ile kurulan olumsuz cümlede fiil yalın kalır: Did you go? I didn't go.",
+    "dialogue": [
+      [
+        "Sara",
+        "Where did you go yesterday?",
+        "Dün nereye gittin?"
+      ],
+      [
+        "Lina",
+        "I went to the market.",
+        "Pazara gittim."
+      ],
+      [
+        "Sara",
+        "What did you buy?",
+        "Ne satın aldın?"
+      ],
+      [
+        "Lina",
+        "I bought some apples.",
+        "Birkaç elma aldım."
+      ],
+      [
+        "Sara",
+        "Did you see Adam?",
+        "Adam'ı gördün mü?"
+      ],
+      [
+        "Lina",
+        "Yes, I saw him near the shop.",
+        "Evet, onu dükkânın yanında gördüm."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "went",
+        "gitti",
+        "We went home.",
+        "Eve gittik.",
+        "/wɛnt/"
+      ],
+      [
+        "bought",
+        "satın aldı",
+        "She bought a lamp.",
+        "Bir lamba satın aldı.",
+        "/bɔt/"
+      ],
+      [
+        "saw",
+        "gördü",
+        "I saw a bird.",
+        "Bir kuş gördüm.",
+        "/sɔ/"
+      ],
+      [
+        "had",
+        "sahipti / yedi",
+        "We had lunch.",
+        "Öğle yemeği yedik.",
+        "/hæd/"
+      ],
+      [
+        "market",
+        "pazar",
+        "The market is busy.",
+        "Pazar kalabalık.",
+        "/ˈmɑrkɪt/"
+      ],
+      [
+        "near",
+        "yakınında",
+        "It is near my home.",
+        "Evimin yakınında.",
+        "/nɪr/"
+      ]
+    ],
+    "practice": {
+      "question": "Yesterday I ___ a new bag.",
+      "options": [
+        "buy",
+        "buyed",
+        "bought"
+      ],
+      "correct": 2,
+      "explanation": "Buy fiilinin düzensiz geçmiş biçimi bought sözcüğüdür."
+    },
+    "extra": [
+      {
+        "question": "Did she ___ to the shop?",
+        "options": [
+          "go",
+          "went",
+          "goes"
+        ],
+        "correct": 0,
+        "explanation": "Did zaten geçmiş zamanı taşır; go yalın kalır."
+      },
+      {
+        "question": "Dün onu görmedim.",
+        "options": [
+          "I don't saw him yesterday.",
+          "I didn't see him yesterday.",
+          "I didn't saw him yesterday."
+        ],
+        "correct": 1,
+        "explanation": "Didn't sonrasında see fiilinin yalın biçimi kullanılır."
+      }
+    ],
+    "task": "Dün gittiğin bir yeri, gördüğün bir kişiyi ve satın aldığın bir şeyi yaz."
+  },
+  "A1-29": {
+    "objective": "Bir nesneyi taşımak veya yerleştirmek için kısa olumlu ve olumsuz yönergeler ver.",
+    "explanation": "Put the book here kitabı buraya koy demektir. Please open the window lütfen pencereyi aç anlamına gelir. Don't touch that ona dokunma demektir. Nesne daha önce belirtilmişse it veya them ile tekrar etmeden konuşabilirsin: Put them on the table.",
+    "grammar": "Emir cümlesi yalın fiille başlar; özne genellikle yazılmaz. Olumsuz emir Don't + yalın fiil biçimindedir. It tekil nesnenin, them çoğul nesnenin yerine geçer. Please isteği yumuşatır.",
+    "dialogue": [
+      [
+        "Rose",
+        "Please put the books on the shelf.",
+        "Lütfen kitapları rafa koy."
+      ],
+      [
+        "Adam",
+        "Here?",
+        "Buraya mı?"
+      ],
+      [
+        "Rose",
+        "Yes, put them there.",
+        "Evet, onları oraya koy."
+      ],
+      [
+        "Adam",
+        "Can I move this chair?",
+        "Bu sandalyeyi taşıyabilir miyim?"
+      ],
+      [
+        "Rose",
+        "Yes, but don't move the table.",
+        "Evet, ama masayı taşıma."
+      ],
+      [
+        "Adam",
+        "All right. I'll leave it here.",
+        "Peki. Onu burada bırakacağım."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "put",
+        "koymak",
+        "Put it on the desk.",
+        "Onu sıranın üzerine koy.",
+        "/pʊt/"
+      ],
+      [
+        "shelf",
+        "raf",
+        "The cup is on the shelf.",
+        "Fincan rafta.",
+        "/ʃɛlf/"
+      ],
+      [
+        "move",
+        "taşımak",
+        "Move the chair, please.",
+        "Sandalyeyi taşı lütfen.",
+        "/muːv/"
+      ],
+      [
+        "touch",
+        "dokunmak",
+        "Don't touch the glass.",
+        "Cama dokunma.",
+        "/tʌtʃ/"
+      ],
+      [
+        "them",
+        "onları",
+        "Bring them here.",
+        "Onları buraya getir.",
+        "/ðɛm/"
+      ],
+      [
+        "there",
+        "orada/oraya",
+        "Put it there.",
+        "Onu oraya koy.",
+        "/ðɛr/"
+      ]
+    ],
+    "practice": {
+      "question": "___ open the door. It is cold outside.",
+      "options": [
+        "Not",
+        "Don't",
+        "Doesn't"
+      ],
+      "correct": 1,
+      "explanation": "Olumsuz emir Don't ve yalın fiille kurulur."
+    },
+    "extra": [
+      {
+        "question": "The books are heavy. Put ___ here.",
+        "options": [
+          "it",
+          "he",
+          "them"
+        ],
+        "correct": 2,
+        "explanation": "Çoğul books nesnesinin yerine them gelir."
+      },
+      {
+        "question": "Lütfen ışığı aç.",
+        "options": [
+          "Please turn on the light.",
+          "Please turning on the light.",
+          "The light turns on please."
+        ],
+        "correct": 0,
+        "explanation": "Rica için please ve yalın fiil kullanılır."
+      }
+    ],
+    "task": "Bir odayı düzenlemek için üç rica ve iki olumsuz yönerge oluştur."
+  }
+});
+
 function renderAdditionalPractice(questions){
  return questions.map((q,i)=>`<div class="item" data-additional-practice="${i}"><p>${safe(q.question)}</p>${q.options.map((opt,j)=>`<button type="button" class="answer" data-additional-choice="${j}">${safe(opt)}</button>`).join("")}<p class="muted" role="status" aria-live="polite"></p></div>`).join("");
 }
@@ -4925,6 +5388,242 @@ const books=[
       ],
       "correct": 2,
       "explanation": "Sara sandalyeleri temizlemek için fırça getirmeyi planlar."
+    }
+  ]
+},
+{
+  "id": "chapter-21",
+  "title": "Saturday in the Garden",
+  "titleTr": "Bahçede Cumartesi",
+  "paragraphs": [
+    [
+      "On Saturday morning, Lina looks out of her window. The sky is blue, and there is no rain. She puts four books in her bag and walks to the library. Rose is already in the garden. Sara has a brush and a bucket of water. Paul arrives with a small table in his father's car.",
+      "Cumartesi sabahı Lina penceresinden dışarı bakar. Gökyüzü mavidir ve yağmur yoktur. Çantasına dört kitap koyar ve kütüphaneye yürür. Rose çoktan bahçededir. Sara'nın bir fırçası ve bir kova suyu vardır. Paul babasının arabasında küçük bir masayla gelir."
+    ],
+    [
+      "The friends clean the chairs first. One chair is very dirty, but Sara works on it for ten minutes. Lina puts the books on a dry shelf near the back door. At eleven, Rose brings cold water for everyone. They sit down for a short rest and look at their work.",
+      "Arkadaşlar önce sandalyeleri temizler. Bir sandalye çok kirlidir ama Sara on dakika onunla uğraşır. Lina kitapları arka kapının yakınındaki kuru bir rafa koyar. Saat on birde Rose herkes için soğuk su getirir. Kısa bir mola için otururlar ve yaptıkları işe bakarlar."
+    ]
+  ],
+  "words": [
+    [
+      "bucket",
+      "kova"
+    ],
+    [
+      "dirty",
+      "kirli"
+    ],
+    [
+      "dry",
+      "kuru"
+    ],
+    [
+      "rest",
+      "mola"
+    ],
+    [
+      "everyone",
+      "herkes"
+    ]
+  ],
+  "question": {
+    "prompt": "What does Sara clean?",
+    "options": [
+      "A chair.",
+      "A window.",
+      "A bicycle."
+    ],
+    "answer": 0,
+    "why": "Sara kirli sandalyeyi on dakika temizler."
+  },
+  "extra": [
+    {
+      "question": "Where does Lina put the books?",
+      "options": [
+        "In the car.",
+        "On a dry shelf.",
+        "Under a chair."
+      ],
+      "correct": 1,
+      "explanation": "Kitapları arka kapının yanındaki kuru rafa koyar."
+    }
+  ]
+},
+{
+  "id": "chapter-22",
+  "title": "The Small Table",
+  "titleTr": "Küçük Masa",
+  "paragraphs": [
+    [
+      "Paul puts the table between the two chairs. It is too small for all the books. Nina brings a bigger table from the library hall. The friends try both tables in the garden. The bigger table is useful, but it is heavy. Rose says the small one is easier to move.",
+      "Paul masayı iki sandalyenin arasına koyar. Bütün kitaplar için çok küçüktür. Nina kütüphane salonundan daha büyük bir masa getirir. Arkadaşlar bahçede iki masayı da dener. Büyük masa kullanışlıdır ama ağırdır. Rose küçük olanı taşımanın daha kolay olduğunu söyler."
+    ],
+    [
+      "Lina has an idea. They can put the small table next to the chairs and use the shelf for the other books. Paul moves the big table back into the hall. Nina puts a yellow flower on the small table. Now there is a place for a book and a cup of tea.",
+      "Lina'nın aklına bir fikir gelir. Küçük masayı sandalyelerin yanına koyabilir ve diğer kitaplar için rafı kullanabilirler. Paul büyük masayı salona geri taşır. Nina küçük masanın üzerine sarı bir çiçek koyar. Artık bir kitap ve bir fincan çay için yer vardır."
+    ]
+  ],
+  "words": [
+    [
+      "between",
+      "arasında"
+    ],
+    [
+      "useful",
+      "kullanışlı"
+    ],
+    [
+      "heavy",
+      "ağır"
+    ],
+    [
+      "easier",
+      "daha kolay"
+    ],
+    [
+      "flower",
+      "çiçek"
+    ]
+  ],
+  "question": {
+    "prompt": "Why does Rose like the small table?",
+    "options": [
+      "It is blue.",
+      "It is easier to move.",
+      "It has a drawer."
+    ],
+    "answer": 1,
+    "why": "Rose küçük masanın daha kolay taşındığını söyler."
+  },
+  "extra": [
+    {
+      "question": "What does Nina put on it?",
+      "options": [
+        "A flower.",
+        "A phone.",
+        "A bag."
+      ],
+      "correct": 0,
+      "explanation": "Nina masaya sarı bir çiçek koyar."
+    }
+  ]
+},
+{
+  "id": "chapter-23",
+  "title": "A Visit to the Market",
+  "titleTr": "Pazara Bir Ziyaret",
+  "paragraphs": [
+    [
+      "On Sunday, Lina meets Sara near the market. They want to buy something for the garden. Sara shows Lina a shop with small plants outside. The shopkeeper has red flowers, yellow flowers and green plants. Lina buys two small plants with her own money. Sara buys a little bag of soil.",
+      "Pazar günü Lina pazarın yakınında Sara ile buluşur. Bahçe için bir şey almak isterler. Sara Lina'ya dışında küçük bitkiler olan bir dükkân gösterir. Dükkân sahibinin kırmızı çiçekleri, sarı çiçekleri ve yeşil bitkileri vardır. Lina kendi parasıyla iki küçük bitki alır. Sara küçük bir torba toprak alır."
+    ],
+    [
+      "They go to the library and find Rose at her desk. Lina says, 'We went to the market and bought these for the garden.' Rose smiles. She finds two old pots in a cupboard. The friends put the plants in the pots and add some soil. They leave the pots near the garden door.",
+      "Kütüphaneye giderler ve Rose'u masasında bulurlar. Lina, 'Pazara gittik ve bunları bahçe için aldık,' der. Rose gülümser. Bir dolapta iki eski saksı bulur. Arkadaşlar bitkileri saksılara koyar ve biraz toprak ekler. Saksıları bahçe kapısının yanında bırakırlar."
+    ]
+  ],
+  "words": [
+    [
+      "plant",
+      "bitki"
+    ],
+    [
+      "shopkeeper",
+      "dükkân sahibi"
+    ],
+    [
+      "soil",
+      "toprak"
+    ],
+    [
+      "pot",
+      "saksı"
+    ],
+    [
+      "cupboard",
+      "dolap"
+    ]
+  ],
+  "question": {
+    "prompt": "What did Lina buy?",
+    "options": [
+      "Two plants.",
+      "Two pots.",
+      "Two chairs."
+    ],
+    "answer": 0,
+    "why": "Lina kendi parasıyla iki küçük bitki alır."
+  },
+  "extra": [
+    {
+      "question": "Where does Rose find the pots?",
+      "options": [
+        "In a cupboard.",
+        "In the street.",
+        "In a car."
+      ],
+      "correct": 0,
+      "explanation": "Rose eski saksıları bir dolapta bulur."
+    }
+  ]
+},
+{
+  "id": "chapter-24",
+  "title": "The First Reader Outside",
+  "titleTr": "Dışarıdaki İlk Okur",
+  "paragraphs": [
+    [
+      "On Monday, a boy comes into the library with his grandmother. His name is Tom. He sees the garden through the back door and asks if he can read there. Rose gives him a picture book and shows him the small table. 'Please put the book on the table when you finish,' she says.",
+      "Pazartesi günü bir çocuk büyükannesiyle kütüphaneye girer. Adı Tom'dur. Arka kapıdan bahçeyi görür ve orada okuyup okuyamayacağını sorar. Rose ona resimli bir kitap verir ve küçük masayı gösterir. 'Bitirince lütfen kitabı masanın üzerine koy,' der."
+    ],
+    [
+      "Tom sits next to the yellow flower and opens his book. His grandmother reads a newspaper in the other chair. Lina comes to the library after lunch and sees them. She takes out her phone and looks at her old photo of the garden. The garden is different now. She is happy because people are using it.",
+      "Tom sarı çiçeğin yanına oturur ve kitabını açar. Büyükannesi diğer sandalyede gazete okur. Lina öğle yemeğinden sonra kütüphaneye gelir ve onları görür. Telefonunu çıkarır ve bahçenin eski fotoğrafına bakar. Bahçe artık farklıdır. İnsanlar bahçeyi kullandığı için mutludur."
+    ]
+  ],
+  "words": [
+    [
+      "grandmother",
+      "büyükanne"
+    ],
+    [
+      "picture book",
+      "resimli kitap"
+    ],
+    [
+      "finish",
+      "bitirmek"
+    ],
+    [
+      "newspaper",
+      "gazete"
+    ],
+    [
+      "different",
+      "farklı"
+    ]
+  ],
+  "question": {
+    "prompt": "Who reads a newspaper?",
+    "options": [
+      "Tom.",
+      "Rose.",
+      "Tom's grandmother."
+    ],
+    "answer": 2,
+    "why": "Tom'un büyükannesi diğer sandalyede gazete okur."
+  },
+  "extra": [
+    {
+      "question": "Why is Lina happy?",
+      "options": [
+        "People are using the garden.",
+        "She has a new phone.",
+        "It is her birthday."
+      ],
+      "correct": 0,
+      "explanation": "Bahçe artık insanlar tarafından kullanıldığı için mutludur."
     }
   ]
 }
