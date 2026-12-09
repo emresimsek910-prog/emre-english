@@ -1648,3 +1648,125 @@ globalThis.EE_PATH_BANK.A1.push(...[
     ]
   }
 ]);
+
+// Original A1 units, 2026-12-09.
+globalThis.EE_PATH_BANK.A1.push(...[
+  {
+    "id": "A1-path-15",
+    "title": "Tren ve karşılaştırma",
+    "goal": "Bilet al, kalkış saatini sor ve iki eşyayı karşılaştır.",
+    "example": [
+      "The train leaves at six. This bag is smaller.",
+      "Tren altıda kalkar. Bu çanta daha küçük."
+    ],
+    "lessons": [
+      26,
+      27
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "Which ___ does the train leave from?",
+        "options": [
+          "platform",
+          "kitchen",
+          "flower"
+        ],
+        "correct": 0,
+        "explanation": "Platform trenin kalktığı peronu ifade eder."
+      },
+      {
+        "kind": "reply",
+        "question": "Single or return?",
+        "options": [
+          "It is raining.",
+          "Return, please.",
+          "The chair is old."
+        ],
+        "correct": 1,
+        "explanation": "Gişedeki bilet türü sorusuna return ile cevap verilir."
+      },
+      {
+        "kind": "choose",
+        "question": "Bu oda daha aydınlık.",
+        "options": [
+          "This room is bright.",
+          "This room is more brighter.",
+          "This room is brighter."
+        ],
+        "correct": 2,
+        "explanation": "Brighter kısa sıfatın karşılaştırma biçimidir."
+      },
+      {
+        "kind": "meaning",
+        "question": "My bag is heavier than yours. ne demek?",
+        "options": [
+          "Çantam seninkinden daha ağır.",
+          "Çantam seninkinden daha hafif.",
+          "Çantan burada."
+        ],
+        "correct": 0,
+        "explanation": "Heavier than ağırlık karşılaştırması yapar."
+      }
+    ]
+  },
+  {
+    "id": "A1-path-16",
+    "title": "Geçmiş ve yönergeler",
+    "goal": "Düzensiz geçmiş zamanla alışveriş anlat ve nesneler için yönerge ver.",
+    "example": [
+      "I bought a book. Put it on the desk, please.",
+      "Bir kitap aldım. Lütfen onu masaya koy."
+    ],
+    "lessons": [
+      28,
+      29
+    ],
+    "exercises": [
+      {
+        "kind": "complete",
+        "question": "We ___ our teacher at the market yesterday.",
+        "options": [
+          "see",
+          "saw",
+          "seen"
+        ],
+        "correct": 1,
+        "explanation": "See fiilinin geçmiş zaman biçimi saw olur."
+      },
+      {
+        "kind": "choose",
+        "question": "Pazara gitmedim.",
+        "options": [
+          "I didn't went to the market.",
+          "I don't went to the market.",
+          "I didn't go to the market."
+        ],
+        "correct": 2,
+        "explanation": "Didn't ile yalın go biçimi gerekir."
+      },
+      {
+        "kind": "reply",
+        "question": "Where should I put these cups?",
+        "options": [
+          "On the shelf, please.",
+          "I bought a ticket.",
+          "Yesterday morning."
+        ],
+        "correct": 0,
+        "explanation": "Konum sorusuna rafın üzerinde diyerek cevap verilir."
+      },
+      {
+        "kind": "meaning",
+        "question": "Don't move these boxes. ne demek?",
+        "options": [
+          "Bu kutuları aç.",
+          "Bu kutuları taşıma.",
+          "Bu kutuları satın al."
+        ],
+        "correct": 1,
+        "explanation": "Don't move taşımamaya yönelik olumsuz emirdir."
+      }
+    ]
+  }
+]);
