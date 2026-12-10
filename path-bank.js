@@ -1770,3 +1770,64 @@ globalThis.EE_PATH_BANK.A1.push(...[
     ]
   }
 ]);
+
+// Original A1 unit, 2026-12-10.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-17",
+  "title": "Miktarlar ve en iyi seçim",
+  "goal": "Sayılabilen miktarları sor ve üstünlük sıfatlarıyla seçim yap.",
+  "example": [
+    "How many cups do we have? This is the best seat.",
+    "Kaç fincanımız var? Bu en iyi koltuk."
+  ],
+  "lessons": [
+    30,
+    31
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "How ___ rice do we have?",
+      "options": [
+        "many",
+        "much",
+        "few"
+      ],
+      "correct": 1,
+      "explanation": "Rice sayılamayan isimdir; how much kullanılır."
+    },
+    {
+      "kind": "choose",
+      "question": "Biraz su istiyorum.",
+      "options": [
+        "I want a little water.",
+        "I want a few water.",
+        "I want many water."
+      ],
+      "correct": 0,
+      "explanation": "Water sayılamayan isimdir; a little ile miktar belirtilir."
+    },
+    {
+      "kind": "reply",
+      "question": "Which room is the warmest?",
+      "options": [
+        "Three rooms.",
+        "I bought milk.",
+        "The room upstairs."
+      ],
+      "correct": 2,
+      "explanation": "Which room sorusu bir odayı seçmeni ister."
+    },
+    {
+      "kind": "meaning",
+      "question": "This is the worst seat. ne demek?",
+      "options": [
+        "Bu en iyi koltuk.",
+        "Bu en kötü koltuk.",
+        "Bu en büyük koltuk."
+      ],
+      "correct": 1,
+      "explanation": "Worst, bad sıfatının üstünlük biçimidir."
+    }
+  ]
+});
