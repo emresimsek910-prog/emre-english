@@ -99,7 +99,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script src="./exam-bank.js?v=8"></script>
 <script src="./reader.js?v=8"></script>
-<script src="./path-bank.js?v=14"></script>
+<script src="./path-bank.js?v=15"></script>
 <script src="./pathway.js?v=11"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
@@ -152,7 +152,9 @@ A1:[
 ["At the train station","Tren istasyonunda","A ticket to York, please York'a bir bilet lütfen demektir. A single ticket tek yön, a return ticket gidiş dönüş biletidir. What time does the train leave? trenin kalkış saatini sorar. Which platform? hangi peron demektir. The train leaves at ten ifadesi tarifedeki zamanı anlatır.","ticket","bilet","Here is your ticket."],
 ["A bigger room","Daha büyük bir oda","This room is bigger than that room bu oda diğer odadan daha büyük demektir. Smaller daha küçük, cheaper daha ucuz, brighter daha aydınlık anlamına gelir. Than karşılaştırılan ikinci şeyi belirtir. Is this room quieter? odanın daha sessiz olup olmadığını sorar.","bigger","daha büyük","This table is bigger."],
 ["What did you buy?","Ne satın aldın?","I bought a book bir kitap satın aldım demektir. I went to the market pazara gittim, I saw a friend bir arkadaşımı gördüm anlamına gelir. Bu fiiller geçmişte -ed almaz. What did you buy? sorusuyla ne satın alındığını öğrenebilirsin.","went","gitti","We went home."],
-["Please put it here","Lütfen buraya koy","Put the book here kitabı buraya koy demektir. Please open the window lütfen pencereyi aç anlamına gelir. Don't touch that ona dokunma demektir. Nesne daha önce belirtilmişse it veya them ile tekrar etmeden konuşabilirsin: Put them on the table.","put","koymak","Put it on the desk."]
+["Please put it here","Lütfen buraya koy","Put the book here kitabı buraya koy demektir. Please open the window lütfen pencereyi aç anlamına gelir. Don't touch that ona dokunma demektir. Nesne daha önce belirtilmişse it veya them ile tekrar etmeden konuşabilirsin: Put them on the table.","put","koymak","Put it on the desk."],
+["How much and how many?","Ne kadar ve kaç tane?","How many apples? kaç elma demektir; elmalar tek tek sayılabilir. How much water? ne kadar su demektir. Süt ve pirinç gibi maddeler genelde bir kap veya ölçü ile sayılır: two bottles of water. A few apples birkaç elma, a little water biraz su anlamına gelir.","cup","fincan","There are six cups."],
+["The best seat","En iyi koltuk","This is the smallest room bu en küçük oda demektir. Kısa sıfatlarda genellikle -est, uzun sıfatlarda the most kullanılır. The most comfortable chair en rahat sandalye demektir. Good sıfatının üstünlük biçimi best, bad sıfatınınki worst olur.","best","en iyi","This is the best seat."]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -3744,6 +3746,235 @@ Object.assign(lessonDetails, {
       }
     ],
     "task": "Bir odayı düzenlemek için üç rica ve iki olumsuz yönerge oluştur."
+  },
+
+  "A1-30": {
+    "objective": "Sayılabilen ve sayılamayan isimlerle miktar soruları sor ve cevapla.",
+    "explanation": "How many apples? kaç elma demektir; elmalar tek tek sayılabilir. How much water? ne kadar su demektir. Süt ve pirinç gibi maddeler genelde bir kap veya ölçü ile sayılır: two bottles of water. A few apples birkaç elma, a little water biraz su anlamına gelir.",
+    "grammar": "How many + çoğul sayılabilen isim; how much + sayılamayan isim. A few çoğul isimlerle, a little sayılamayan isimlerle kullanılır. How much is it? ise fiyat sorusudur.",
+    "dialogue": [
+      [
+        "Lina",
+        "How many cups do we need?",
+        "Kaç fincana ihtiyacımız var?"
+      ],
+      [
+        "Rose",
+        "We need six cups.",
+        "Altı fincana ihtiyacımız var."
+      ],
+      [
+        "Lina",
+        "How much milk do we have?",
+        "Ne kadar sütümüz var?"
+      ],
+      [
+        "Rose",
+        "We have a little milk.",
+        "Biraz sütümüz var."
+      ],
+      [
+        "Lina",
+        "Do we need more sugar?",
+        "Daha fazla şekere ihtiyacımız var mı?"
+      ],
+      [
+        "Rose",
+        "No, but we need two bottles of water.",
+        "Hayır, ama iki şişe suya ihtiyacımız var."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "cup",
+        "fincan",
+        "There are six cups.",
+        "Altı fincan var.",
+        "/kʌp/"
+      ],
+      [
+        "milk",
+        "süt",
+        "We need a little milk.",
+        "Biraz süte ihtiyacımız var.",
+        "/mɪlk/"
+      ],
+      [
+        "sugar",
+        "şeker",
+        "How much sugar do you want?",
+        "Ne kadar şeker istiyorsun?",
+        "/ˈʃʊɡɚ/"
+      ],
+      [
+        "bottle",
+        "şişe",
+        "I have two bottles of water.",
+        "İki şişe suyum var.",
+        "/ˈbɑtəl/"
+      ],
+      [
+        "few",
+        "az sayıda",
+        "We have a few apples.",
+        "Birkaç elmamız var.",
+        "/fjuː/"
+      ],
+      [
+        "little",
+        "az miktarda",
+        "There is a little rice.",
+        "Biraz pirinç var.",
+        "/ˈlɪtəl/"
+      ]
+    ],
+    "practice": {
+      "question": "How ___ chairs do we need?",
+      "options": [
+        "much",
+        "many",
+        "little"
+      ],
+      "correct": 1,
+      "explanation": "Chairs sayılabilen çoğul isimdir; how many kullanılır."
+    },
+    "extra": [
+      {
+        "question": "We have ___ milk in the fridge.",
+        "options": [
+          "a few",
+          "three",
+          "a little"
+        ],
+        "correct": 2,
+        "explanation": "Milk sayılamayan isimdir; a little miktar bildirir."
+      },
+      {
+        "question": "İki şişe su.",
+        "options": [
+          "Two bottles of water.",
+          "Two waters of bottle.",
+          "Two bottle of water."
+        ],
+        "correct": 0,
+        "explanation": "Bottle sayılır ve two ile çoğul bottles biçimini alır."
+      }
+    ],
+    "task": "Evindeki üç sayılabilen ve üç sayılamayan nesne veya maddeyi yaz; her biri için miktar sorusu oluştur."
+  },
+  "A1-31": {
+    "objective": "Üç veya daha fazla yer ve nesne arasında üstünlük derecesiyle seçim yap.",
+    "explanation": "This is the smallest room bu en küçük oda demektir. Kısa sıfatlarda genellikle -est, uzun sıfatlarda the most kullanılır. The most comfortable chair en rahat sandalye demektir. Good sıfatının üstünlük biçimi best, bad sıfatınınki worst olur.",
+    "grammar": "The + sıfat-est veya the most + sıfat üstünlük bildirir. Big → biggest, happy → happiest. Good → best, bad → worst düzensizdir. In the room gibi bir ifade karşılaştırma grubunu belirtir.",
+    "dialogue": [
+      [
+        "Adam",
+        "Which seat is the best?",
+        "En iyi koltuk hangisi?"
+      ],
+      [
+        "Lina",
+        "The seat by the window is the brightest.",
+        "Pencerenin yanındaki koltuk en aydınlık olanı."
+      ],
+      [
+        "Adam",
+        "But it is the coldest seat.",
+        "Ama en soğuk koltuk o."
+      ],
+      [
+        "Lina",
+        "This chair is the most comfortable.",
+        "Bu sandalye en rahat olanı."
+      ],
+      [
+        "Adam",
+        "Is it the biggest chair here?",
+        "Buradaki en büyük sandalye mi?"
+      ],
+      [
+        "Lina",
+        "Yes. You can sit here.",
+        "Evet. Buraya oturabilirsin."
+      ]
+    ],
+    "vocabulary": [
+      [
+        "best",
+        "en iyi",
+        "This is the best seat.",
+        "Bu en iyi koltuk.",
+        "/bɛst/"
+      ],
+      [
+        "worst",
+        "en kötü",
+        "Monday was the worst day.",
+        "Pazartesi en kötü gündü.",
+        "/wɝst/"
+      ],
+      [
+        "brightest",
+        "en aydınlık",
+        "This is the brightest room.",
+        "Bu en aydınlık oda.",
+        "/ˈbraɪtəst/"
+      ],
+      [
+        "coldest",
+        "en soğuk",
+        "January is the coldest month here.",
+        "Ocak burada en soğuk aydır.",
+        "/ˈkoʊldəst/"
+      ],
+      [
+        "comfortable",
+        "rahat",
+        "This chair is comfortable.",
+        "Bu sandalye rahat.",
+        "/ˈkʌmfɚtəbəl/"
+      ],
+      [
+        "biggest",
+        "en büyük",
+        "That is the biggest table.",
+        "Şu en büyük masa.",
+        "/ˈbɪɡəst/"
+      ]
+    ],
+    "practice": {
+      "question": "This is ___ chair in the room.",
+      "options": [
+        "the most comfortable",
+        "the comfortablest",
+        "most comfortable than"
+      ],
+      "correct": 0,
+      "explanation": "Comfortable uzun bir sıfattır; the most ile üstünlük kurulur."
+    },
+    "extra": [
+      {
+        "question": "Good → better → ___",
+        "options": [
+          "goodest",
+          "best",
+          "more good"
+        ],
+        "correct": 1,
+        "explanation": "Good sıfatının düzensiz üstünlük biçimi best olur."
+      },
+      {
+        "question": "Bu en büyük kutu.",
+        "options": [
+          "This is the bigger box.",
+          "This box is more big.",
+          "This is the biggest box."
+        ],
+        "correct": 2,
+        "explanation": "Big sıfatı üstünlükte son g harfini çiftler ve -est alır."
+      }
+    ],
+    "task": "Üç oda veya üç eşya seç. En küçük, en büyük, en rahat ve en iyi olanı İngilizce cümlelerle anlat."
   }
 });
 
@@ -5624,6 +5855,124 @@ const books=[
       ],
       "correct": 0,
       "explanation": "Bahçe artık insanlar tarafından kullanıldığı için mutludur."
+    }
+  ]
+},
+{
+  "id": "chapter-25",
+  "title": "Cups for the Garden",
+  "titleTr": "Bahçe İçin Fincanlar",
+  "paragraphs": [
+    [
+      "On Wednesday, Rose wants to put some drinks on a small table for the reading club. She looks in the kitchen and finds three cups. There are six people in the club, so three cups are not enough. Lina comes in with Adam. They count the chairs in the garden and make a list of things to bring.",
+      "Çarşamba günü Rose okuma kulübü için küçük bir masaya içecekler koymak ister. Mutfağa bakar ve üç fincan bulur. Kulüpte altı kişi vardır, bu yüzden üç fincan yeterli değildir. Lina, Adam ile içeri girer. Bahçedeki sandalyeleri sayarlar ve getirilecek şeylerin bir listesini yaparlar."
+    ],
+    [
+      "Adam brings four clean cups from his home. Lina buys two bottles of water from the shop near the library. Rose puts the cups on a tray. When the club arrives, each person has a drink. One cup stays on the tray for a new visitor. Lina writes 'Welcome' on a small card and puts it beside the water.",
+      "Adam evinden dört temiz fincan getirir. Lina kütüphanenin yakınındaki dükkândan iki şişe su alır. Rose fincanları bir tepsiye koyar. Kulüp üyeleri geldiğinde herkes bir içecek alır. Bir fincan yeni bir ziyaretçi için tepside kalır. Lina küçük bir karta 'Hoş geldiniz' yazar ve suyun yanına koyar."
+    ]
+  ],
+  "words": [
+    [
+      "enough",
+      "yeterli"
+    ],
+    [
+      "count",
+      "saymak"
+    ],
+    [
+      "tray",
+      "tepsi"
+    ],
+    [
+      "each",
+      "her biri"
+    ],
+    [
+      "beside",
+      "yanında"
+    ]
+  ],
+  "question": {
+    "prompt": "How many cups does Adam bring?",
+    "options": [
+      "Three.",
+      "Four.",
+      "Six."
+    ],
+    "answer": 1,
+    "why": "Adam evinden dört temiz fincan getirir."
+  },
+  "extra": [
+    {
+      "question": "Why does one cup stay on the tray?",
+      "options": [
+        "For a new visitor.",
+        "For a flower.",
+        "For the shopkeeper."
+      ],
+      "correct": 0,
+      "explanation": "Bir fincan yeni bir ziyaretçi için tepside bırakılır."
+    }
+  ]
+},
+{
+  "id": "chapter-26",
+  "title": "The Best Place to Read",
+  "titleTr": "Okumak İçin En İyi Yer",
+  "paragraphs": [
+    [
+      "The next afternoon, Tom returns with his grandmother. The sun is very bright in the garden. Tom tries the chair next to the flowers, but he cannot see the words in his book well. Lina shows him a seat under a tree. It is cooler there, and the light is not so strong.",
+      "Ertesi öğleden sonra Tom büyükannesiyle geri gelir. Bahçede güneş çok parlaktır. Tom çiçeklerin yanındaki sandalyeyi dener ama kitabındaki kelimeleri iyi göremez. Lina ona bir ağacın altında bir oturma yeri gösterir. Orası daha serindir ve ışık o kadar güçlü değildir."
+    ],
+    [
+      "Tom moves his book to the new seat and smiles. He says it is the best place for him. His grandmother likes the sunny chair because she feels cold today. Rose sees them from the door and decides to put another chair under the tree. Now visitors can choose a place that is right for them.",
+      "Tom kitabını yeni oturma yerine götürür ve gülümser. Buranın kendisi için en iyi yer olduğunu söyler. Büyükannesi bugün üşüdüğü için güneşli sandalyeyi sever. Rose onları kapıdan görür ve ağacın altına bir sandalye daha koymaya karar verir. Artık ziyaretçiler kendilerine uygun bir yer seçebilir."
+    ]
+  ],
+  "words": [
+    [
+      "bright",
+      "parlak"
+    ],
+    [
+      "tree",
+      "ağaç"
+    ],
+    [
+      "cooler",
+      "daha serin"
+    ],
+    [
+      "sunny",
+      "güneşli"
+    ],
+    [
+      "choose",
+      "seçmek"
+    ]
+  ],
+  "question": {
+    "prompt": "Where does Tom read in the end?",
+    "options": [
+      "At home.",
+      "Under a tree.",
+      "In the kitchen."
+    ],
+    "answer": 1,
+    "why": "Lina ağacın altında bir yer gösterir ve Tom oraya geçer."
+  },
+  "extra": [
+    {
+      "question": "Why does his grandmother like the sunny chair?",
+      "options": [
+        "She wants to sleep.",
+        "She feels cold today.",
+        "She cannot read."
+      ],
+      "correct": 1,
+      "explanation": "Büyükannesi bugün üşüdüğü için güneşli sandalyeyi tercih eder."
     }
   ]
 }
