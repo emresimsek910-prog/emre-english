@@ -1831,3 +1831,64 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-11.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-18",
+  "title": "Kurallar ve belirsiz ifadeler",
+  "goal": "Kuralları anlat, belirsiz kişiler ve nesneler hakkında soru sor.",
+  "example": [
+    "You must return the book. Is anyone here?",
+    "Kitabı geri vermelisin. Burada kimse var mı?"
+  ],
+  "lessons": [
+    32,
+    33
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "We must ___ our hands.",
+      "options": [
+        "wash",
+        "washing",
+        "to wash"
+      ],
+      "correct": 0,
+      "explanation": "Must sonrasında yalın fiil kullanılır."
+    },
+    {
+      "kind": "choose",
+      "question": "Burada sigara içmemelisin.",
+      "options": [
+        "You must smoke here.",
+        "You mustn't smoke here.",
+        "You don't have to smoke here."
+      ],
+      "correct": 1,
+      "explanation": "Mustn't bir yasağı belirtir."
+    },
+    {
+      "kind": "reply",
+      "question": "Is anyone in the kitchen?",
+      "options": [
+        "It's a table.",
+        "I have two.",
+        "Yes, Adam is there."
+      ],
+      "correct": 2,
+      "explanation": "Anyone sorusu herhangi bir kişinin orada olup olmadığını sorar."
+    },
+    {
+      "kind": "meaning",
+      "question": "I have something for you. ne demek?",
+      "options": [
+        "Senin için bir şeyim var.",
+        "Seni kimse görmedi.",
+        "Hiçbir şey istemiyorum."
+      ],
+      "correct": 0,
+      "explanation": "Something olumlu cümlede belirsiz bir nesneyi anlatır."
+    }
+  ]
+});
