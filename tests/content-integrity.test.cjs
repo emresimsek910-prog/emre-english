@@ -307,3 +307,7 @@ for(const id of ["chapter-21","chapter-22","chapter-23","chapter-24"])assert.ok(
 for(let i=30;i<32;i++)assert.ok(details["A1-"+i],"New lesson missing");
 assert.ok(blueDoor.chapters.length>=26);
 for(const id of ["chapter-25","chapter-26"])assert.ok(blueDoor.chapters.some(ch=>ch.id===id));
+
+for(let i=32;i<34;i++)assert.ok(details["A1-"+i],"New lesson missing");
+assert.ok(blueDoor.chapters.length>=28);
+for(const id of ["chapter-27","chapter-28"])assert.ok(blueDoor.chapters.some(ch=>ch.id===id));
