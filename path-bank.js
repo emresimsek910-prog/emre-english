@@ -1892,3 +1892,64 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-12.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-19",
+  "title": "Seçimler ve sıralı yönergeler",
+  "goal": "Nesneler arasında seçim yap ve basit işlemleri adım adım açıkla.",
+  "example": [
+    "I like the green ones. First, choose your paper.",
+    "Yeşil olanları beğeniyorum. Önce kâğıdını seç."
+  ],
+  "lessons": [
+    34,
+    35
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "These bags are nice. I like the red ___.",
+      "options": [
+        "one",
+        "ones",
+        "it"
+      ],
+      "correct": 1,
+      "explanation": "Birden fazla çantanın yerini ones tutar."
+    },
+    {
+      "kind": "choose",
+      "question": "Bu kısa olanı istiyorum. (Bir kalem)",
+      "options": [
+        "I want this short one.",
+        "I want these short ones.",
+        "I want short this."
+      ],
+      "correct": 0,
+      "explanation": "Tekil kalem için this short one uygundur."
+    },
+    {
+      "kind": "reply",
+      "question": "What do I do after I fold the paper?",
+      "options": [
+        "It is yellow.",
+        "I am fine.",
+        "Next, draw a picture."
+      ],
+      "correct": 2,
+      "explanation": "Next sıradaki yönergeyi bildirir."
+    },
+    {
+      "kind": "meaning",
+      "question": "Finally, write your name on the back. ne demek?",
+      "options": [
+        "Önce adını öne yaz.",
+        "En sonunda arkasına adını yaz.",
+        "Sonra adını sil."
+      ],
+      "correct": 1,
+      "explanation": "Finally son adımı, on the back arka yüzü belirtir."
+    }
+  ]
+});
