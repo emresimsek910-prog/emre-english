@@ -1953,3 +1953,64 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-13.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-20",
+  "title": "Kişiler, nedenler ve sonuçlar",
+  "goal": "Nesne zamirlerini doğru kullan ve basit neden-sonuç bağlantıları kur.",
+  "example": [
+    "I know them. We stay inside because it is raining.",
+    "Onları tanıyorum. Yağmur yağdığı için içeride kalıyoruz."
+  ],
+  "lessons": [
+    36,
+    37
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "My sisters are here. I can see ___.",
+      "options": [
+        "they",
+        "their",
+        "them"
+      ],
+      "correct": 2,
+      "explanation": "See fiilinin çoğul nesnesi them olur."
+    },
+    {
+      "kind": "choose",
+      "question": "Ona (erkek) bir kitap ver.",
+      "options": [
+        "Give him a book.",
+        "Give he a book.",
+        "Give his a book."
+      ],
+      "correct": 0,
+      "explanation": "Give fiilinden sonra alıcıyı belirten him kullanılır."
+    },
+    {
+      "kind": "reply",
+      "question": "Why are you wearing boots?",
+      "options": [
+        "They are under the bed.",
+        "Because it is raining.",
+        "I have two bags."
+      ],
+      "correct": 1,
+      "explanation": "Why sorusu sebep ister; yağmur sebebi açıklar."
+    },
+    {
+      "kind": "meaning",
+      "question": "I am hungry, so I make a sandwich. ne demek?",
+      "options": [
+        "Sandviç yaptığım için açım.",
+        "Açım ama yemek yapmıyorum.",
+        "Açım, bu yüzden sandviç yapıyorum."
+      ],
+      "correct": 2,
+      "explanation": "So, açlığın sonucunda sandviç yapıldığını bildirir."
+    }
+  ]
+});
