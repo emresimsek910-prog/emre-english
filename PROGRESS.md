@@ -1,19 +1,24 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-12 (Türkiye)
+Son kaynak denetimi: 2026-12-13 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 36 | 100 | 3 | 20 | 36 | 2000 | 3 |
+| A1 | 38 | 100 | 3 | 20 | 38 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **61** | **600** | **8** | **120** | **51** | **12.000** | **18** |
+| **TOPLAM** | **63** | **600** | **8** | **120** | **53** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-13
+- A1-36…A1-37: özne/nesne zamirleri ve because/so ile neden-sonuç; 12 iki dilli diyalog satırı, 12 örnekli Amerikan IPA kaydı, 6 açıklamalı soru ve 2 üretim görevi.
+- Mavi Kapılı Kütüphane 31–32: 243 İngilizce kelime, tam Türkçe çeviri, 10 kelime açıklaması ve 4 okuma sorusu; 32/100 bölüm. 100 bölümlük tamamlanmış kitap: 0/120.
+- 1 yeni ünite, 4 mini soru; toplam 35 ünite ve 140 mini soru. PWA önbelleği v19, katalog v18. Eski kimlikler korunur. Yapısal ön kontrol başarılı; bu dalın CI ve WebKit sonucu ayrıca doğrulanmalıdır. Önceki PR #13 kalite kontrolü GitHub tarafından başarılı raporlandı. Fiziksel cihaz ve uzman değerlendirmesi bekliyor.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-12
 - A1-34…A1-35: one/ones ile seçim ve first/then/next/finally ile sıralı yönerge; 12 iki dilli diyalog satırı, 12 örnekli Amerikan IPA kaydı, 6 açıklamalı soru, 2 üretim görevi.
@@ -127,7 +132,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 61 yapılandırılmış ders ve kelime listeleri
+- [x] 63 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -148,8 +153,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-36 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 31. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-38 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 33. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 
