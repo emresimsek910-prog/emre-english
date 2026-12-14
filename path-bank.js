@@ -2014,3 +2014,64 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-14.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-21",
+  "title": "Süreler ve kıyafet denemek",
+  "goal": "Süre sor, beden ve yeterlilik hakkında günlük cümleler kur.",
+  "example": [
+    "It takes ten minutes. This coat is too big.",
+    "On dakika sürüyor. Bu mont fazla büyük."
+  ],
+  "lessons": [
+    38,
+    39
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "It ___ an hour to clean the room.",
+      "options": [
+        "takes",
+        "take",
+        "taking"
+      ],
+      "correct": 0,
+      "explanation": "It ile geniş zamanda takes kullanılır."
+    },
+    {
+      "kind": "reply",
+      "question": "How long does it take to walk to the park?",
+      "options": [
+        "At six.",
+        "About fifteen minutes.",
+        "On Monday."
+      ],
+      "correct": 1,
+      "explanation": "Süre sorulduğu için dakika cinsinden yanıt uygundur."
+    },
+    {
+      "kind": "choose",
+      "question": "Bu pantolon yeterince uzun değil.",
+      "options": [
+        "These trousers are too long.",
+        "These trousers are long too.",
+        "These trousers are not long enough."
+      ],
+      "correct": 2,
+      "explanation": "Enough sıfattan sonra gelir; not long enough yeterince uzun değil demektir."
+    },
+    {
+      "kind": "meaning",
+      "question": "Can I try them on? ne demek?",
+      "options": [
+        "Onları deneyebilir miyim?",
+        "Onları taşıyabilir miyim?",
+        "Onları yıkayabilir miyim?"
+      ],
+      "correct": 0,
+      "explanation": "Try them on, çoğul kıyafetleri üzerinde denemek anlamındadır."
+    }
+  ]
+});
