@@ -2075,3 +2075,64 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-15.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-22",
+  "title": "Otel ve hareket yönleri",
+  "goal": "Otelde giriş işlemlerini yap ve hareketin yönünü basit edatlarla anlat.",
+  "example": [
+    "I'd like to check in. Walk through the gate.",
+    "Giriş yapmak istiyorum. Kapıdan geç."
+  ],
+  "lessons": [
+    40,
+    41
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "I'd like ___ a room for one night.",
+      "options": [
+        "booking",
+        "to book",
+        "booked"
+      ],
+      "correct": 1,
+      "explanation": "I'd like to sonrasında yalın fiil gelir: to book."
+    },
+    {
+      "kind": "reply",
+      "question": "Is breakfast included in the room price?",
+      "options": [
+        "Yes, it is.",
+        "It is on the table.",
+        "I walk to the hotel."
+      ],
+      "correct": 0,
+      "explanation": "Is ile başlayan evet/hayır sorusuna Yes, it is ile cevap verilebilir."
+    },
+    {
+      "kind": "choose",
+      "question": "Köprünün karşısına yürü.",
+      "options": [
+        "Walk into the bridge.",
+        "Walk past the bridge.",
+        "Walk across the bridge."
+      ],
+      "correct": 2,
+      "explanation": "Across bir uçtan diğerine geçmeyi ifade eder."
+    },
+    {
+      "kind": "meaning",
+      "question": "She comes out of the shop. ne demek?",
+      "options": [
+        "Dükkânın içine giriyor.",
+        "Dükkândan çıkıyor.",
+        "Dükkânın önünden geçiyor."
+      ],
+      "correct": 1,
+      "explanation": "Out of iç mekândan dışarıya doğru hareketi anlatır."
+    }
+  ]
+});
