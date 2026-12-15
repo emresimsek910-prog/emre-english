@@ -1,19 +1,25 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-14 (Türkiye)
+Son kaynak denetimi: 2026-12-15 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 40 | 100 | 3 | 20 | 40 | 2000 | 3 |
+| A1 | 42 | 100 | 3 | 20 | 42 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **65** | **600** | **8** | **120** | **55** | **12.000** | **18** |
+| **TOPLAM** | **67** | **600** | **8** | **120** | **57** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-15
+- A1-40…A1-41: otelde giriş ve hareket edatları; 12 iki dilli diyalog satırı, 12 örnekli IPA kaydı, 6 açıklamalı soru, 2 üretim görevi.
+- Mavi Kapılı Kütüphane 35–36: 262 İngilizce kelime, tam Türkçe çeviri, 10 kelime açıklaması ve 4 okuma sorusu; 36/100 bölüm. 100 bölümlük tamamlanmış kitap: 0/120.
+- 1 yeni ünite, 4 mini soru; toplam 37 ünite, 148 mini soru. PWA önbelleği v21, katalog v20. Önceki kimlikler korunur.
+- PR #15'in ilk CI çalışmasında öğrenme yolu testi eski ünite sayısına (20) bağlı kaldığı için başarısız oldu. Test sayımları, yeni ünite eşlemesi ve önbellek URL beklentisi PR #15 dalında düzeltildi. Bu pakette de güncellendi. Yeni içerik JSON ve soru yapısı ön kontrolünden geçti; tam CI, fiziksel cihaz ve uzman değerlendirmesi ayrıca doğrulanmalıdır.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-14
 - A1-38…A1-39: süre sorma ve kıyafet deneme (too/enough, try on); 12 iki dilli diyalog satırı, 12 örnekli Amerikan IPA kaydı, 6 açıklamalı soru ve 2 üretim görevi.
@@ -137,7 +143,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 65 yapılandırılmış ders ve kelime listeleri
+- [x] 67 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -158,8 +164,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-40 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 35. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-42 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 37. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 
