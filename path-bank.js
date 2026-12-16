@@ -2136,3 +2136,64 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-16.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-23",
+  "title": "Sahipler ve belirli nesneler",
+  "goal": "Sahiplik eklerini kullan ve yeni tanıtılan nesneleri bilinen nesnelerden ayır.",
+  "example": [
+    "This is Mira's bag. There is an apple in the bag.",
+    "Bu Mira'nın çantası. Çantada bir elma var."
+  ],
+  "lessons": [
+    42,
+    43
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "The girls share a room. It is the ___ room.",
+      "options": [
+        "girl's",
+        "girls'",
+        "girls"
+      ],
+      "correct": 1,
+      "explanation": "Girls birden fazla kızı gösterir; kesme işareti s sonrasına gelir."
+    },
+    {
+      "kind": "choose",
+      "question": "Bir portakala ihtiyacım var.",
+      "options": [
+        "I need a orange.",
+        "I need oranges the.",
+        "I need an orange."
+      ],
+      "correct": 2,
+      "explanation": "Orange sesli sesle başlar; tekil belirsiz isim için an kullanılır."
+    },
+    {
+      "kind": "reply",
+      "question": "Whose pencil is on the chair?",
+      "options": [
+        "It's Mina's.",
+        "It's seven o'clock.",
+        "It's sunny."
+      ],
+      "correct": 0,
+      "explanation": "Whose sahip sorar. Mina's, Mina'nın kalemi anlamında kullanılmıştır."
+    },
+    {
+      "kind": "meaning",
+      "question": "I saw a dog. The dog was small. Ne demek?",
+      "options": [
+        "Bir köpek gördüm. Köpek küçüktü.",
+        "İki köpek gördüm. Biri küçüktü.",
+        "Küçük bir kedim var."
+      ],
+      "correct": 0,
+      "explanation": "A dog ilk tanıtım, the dog aynı köpeğe ikinci göndermedir."
+    }
+  ]
+});
