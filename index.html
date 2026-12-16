@@ -99,7 +99,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script src="./exam-bank.js?v=8"></script>
 <script src="./reader.js?v=8"></script>
-<script src="./path-bank.js?v=20"></script>
+<script src="./path-bank.js?v=21"></script>
 <script src="./pathway.js?v=11"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
@@ -164,7 +164,9 @@ A1:[
 ["How long does it take?","Ne kadar sürüyor?","How long does it take to walk to school? Okula yürümek ne kadar sürüyor? demektir. It takes ten minutes on dakika sürdüğünü belirtir. Bir kişi eklemek için It takes me ten minutes to walk there diyebilirsin. How long süreyi, what time ise saat kaçta olduğunu sorar.","minute","dakika","Wait a minute, please."],
 ["Can I try it on?","Bunu deneyebilir miyim?","Can I try this on? Bunu üzerimde deneyebilir miyim? anlamına gelir. It is too big fazla büyük olduğunu, It isn't big enough ise yeterince büyük olmadığını anlatır. Do you have it in a smaller size? Daha küçük bedeni var mı? sorusudur. It fits me well kıyafetin üzerine iyi oturduğunu söyler.","try on","üzerinde denemek","Can I try it on?"],
 ["Checking in at a hotel","Otelde giriş işlemleri","I have a reservation ile önceden yer ayırttığını belirt. I'd like to check in giriş yapmak istediğini söyler. Is breakfast included? kahvaltının fiyata dahil olup olmadığını sorar. What time is check-out? çıkış saatini öğrenmek için kullanılır.","reservation","rezervasyon","I have a reservation."],
-["Across, through and past","Hareket yönleri ve edatları","Walk across the street karşıya geç, go through the door kapıdan geç, walk past the bank bankanın önünden geç demektir. Into bir yerin içine, out of bir yerin dışına doğru hareketi anlatır.","across","bir yandan diğer yana","Walk across the bridge."]
+["Across, through and past","Hareket yönleri ve edatları","Walk across the street karşıya geç, go through the door kapıdan geç, walk past the bank bankanın önünden geç demektir. Into bir yerin içine, out of bir yerin dışına doğru hareketi anlatır.","across","bir yandan diğer yana","Walk across the bridge."],
+["Whose notebook?","İsimlerle sahiplik: 's ve s'","Lina's notebook Lina'nın defteri demektir. İki öğrenciye ait masayı the students' table diye anlatabilirsin. Çoğul olup s ile bitmeyen children gibi isimlerde 's eklenir.","owner","sahip","Who is the owner of this bag?"],
+["A, an and the","Bir nesneyi tanıtma: a, an, the","I found a key. The key is blue. İlk kez tanıtılan tekil sayılabilir nesne için a/an, hangi nesne olduğu biliniyorsa the kullanılır. An umbrella sesli sesle başlar.","umbrella","şemsiye","I need an umbrella."]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -5125,7 +5127,235 @@ Object.assign(lessonDetails, {
       }
     ],
     "task": "Evden bir parka hayalî yol tarifi yaz. Across, through ve past ile üç farklı adım, into veya out of ile bir hareket cümlesi kur."
-  }
+  },
+"A1-42": {
+  "objective": "Bir eşyanın kime ait olduğunu isimlerden sonra kesme işareti kullanarak söyle ve tekil/çoğul sahipleri ayırt et.",
+  "explanation": "Türkçede Lina'nın çantası deriz; İngilizcede aynı ilişkiyi Lina's bag ile kurarız. Sahip önce, sahip olunan şey sonra gelir. My sister's room bir kız kardeşimin odasıdır; my sisters' room birden fazla kız kardeşimin paylaştığı odadır. Children düzensiz çoğuldur, bu yüzden children's toys biçiminde yazılır. Whose notebook is this? sorusuna It is Nora's notebook veya It's Nora's diye cevap verilebilir.",
+  "grammar": "Tekil isim + 's + isim: the teacher's desk. Düzenli çoğul s ile bitiyorsa yalnızca kesme işareti ekle: the teachers' room. Düzensiz çoğul: the men's coats. Kesme işaretsiz books sadece çoğuldur; book's cover kitabın kapağıdır. It's (it is) ile its (onun) farklıdır. 's eki son sese göre /s/, /z/ veya /ɪz/ okunabilir: Jack's, Lina's, Rose's.",
+  "dialogue": [
+    [
+      "Adam",
+      "Whose notebook is this?",
+      "Bu kimin defteri?"
+    ],
+    [
+      "Lina",
+      "It's Nora's notebook.",
+      "Bu Nora'nın defteri."
+    ],
+    [
+      "Adam",
+      "What about these two bags?",
+      "Peki bu iki çanta?"
+    ],
+    [
+      "Lina",
+      "They are the children's bags.",
+      "Onlar çocukların çantaları."
+    ],
+    [
+      "Adam",
+      "Is this the teachers' table?",
+      "Bu öğretmenlerin masası mı?"
+    ],
+    [
+      "Lina",
+      "No, it's Rose's desk.",
+      "Hayır, bu Rose'un çalışma masası."
+    ]
+  ],
+  "vocabulary": [
+    [
+      "owner",
+      "sahip",
+      "The owner is outside.",
+      "Sahibi dışarıda.",
+      "/ˈoʊnɚ/"
+    ],
+    [
+      "notebook",
+      "defter",
+      "Nora's notebook is red.",
+      "Nora'nın defteri kırmızı.",
+      "/ˈnoʊtˌbʊk/"
+    ],
+    [
+      "desk",
+      "çalışma masası",
+      "The teacher's desk is clean.",
+      "Öğretmenin çalışma masası temiz.",
+      "/dɛsk/"
+    ],
+    [
+      "children",
+      "çocuklar",
+      "The children's books are here.",
+      "Çocukların kitapları burada.",
+      "/ˈtʃɪldrən/"
+    ],
+    [
+      "label",
+      "etiket",
+      "Write your name on the label.",
+      "Adını etikete yaz.",
+      "/ˈleɪbəl/"
+    ],
+    [
+      "whose",
+      "kimin",
+      "Whose keys are these?",
+      "Bunlar kimin anahtarları?",
+      "/huz/"
+    ]
+  ],
+  "practice": {
+    "question": "The toys belong to the children. They are the ___ toys.",
+    "options": [
+      "childrens",
+      "childrens'",
+      "children's"
+    ],
+    "correct": 2,
+    "explanation": "Children zaten düzensiz çoğuldur ve s ile bitmez; sahiplik için 's eklenir."
+  },
+  "extra": [
+    {
+      "question": "İki öğretmenin paylaştığı oda hangisidir?",
+      "options": [
+        "the teacher's room",
+        "the teachers' room",
+        "the teachers room"
+      ],
+      "correct": 1,
+      "explanation": "Teachers düzenli çoğuldur; sahiplik için s harfinden sonra kesme işareti gelir."
+    },
+    {
+      "question": "This is Adam's bike. Ne demek?",
+      "options": [
+        "Bu Adam'ın bisikleti.",
+        "Bunlar Adam'ın bisikletleri.",
+        "Adam bisiklet sürüyor."
+      ],
+      "correct": 0,
+      "explanation": "Adam's kişinin sahipliğini belirtir, bike ise tekil bisiklettir."
+    }
+  ],
+  "task": "Odanda bulunan üç eşyayı seç. Bir kişinin, iki arkadaşın ve çocukların sahipliğini ayrı ayrı yaz. Ardından Whose ile bir soru oluştur ve tam cümleyle yanıtla."
+},
+"A1-43": {
+  "objective": "Tekil sayılabilir isimleri a/an ile tanıt, bilinen nesneleri the ile belirt ve genel çoğulları ayırt et.",
+  "explanation": "I see a bird, bir kuş görüyorum demektir; hangi kuş olduğu henüz belli değildir. The bird is on the roof dediğimizde artık az önceki kuşu kastederiz. A bag ve an apple arasında seçim yazılı harfe değil ilk söylenen sese bağlıdır: an hour (h okunmaz), a university (başta /j/ sesi). Genel olarak Books are useful derken books çoğul olduğu için a kullanmayız; the books on this table ise belirli kitapları gösterir.",
+  "grammar": "A/an + tekil sayılabilir isim: a chair, an egg. The + tekil/çoğul/sayılamayan isim olabilir: the chair, the chairs, the water in this bottle. Genel anlamda çoğul ve sayılamayan isimler çoğu zaman artikelsizdir: I like apples. I drink milk. My bag veya this bag önünde ayrıca a/the kullanma. İlk tanıtım ile sonraki gönderimi karşılaştır: I have a ticket. The ticket is in my pocket.",
+  "dialogue": [
+    [
+      "Leo",
+      "Look! There is an umbrella by the door.",
+      "Bak! Kapının yanında bir şemsiye var."
+    ],
+    [
+      "Lina",
+      "Is the umbrella wet?",
+      "Şemsiye ıslak mı?"
+    ],
+    [
+      "Leo",
+      "No, but there is a small label on it.",
+      "Hayır ama üzerinde küçük bir etiket var."
+    ],
+    [
+      "Lina",
+      "What does the label say?",
+      "Etikette ne yazıyor?"
+    ],
+    [
+      "Leo",
+      "It says 'Nora'. There is a phone number too.",
+      "'Nora' yazıyor. Bir telefon numarası da var."
+    ],
+    [
+      "Lina",
+      "Let's call Nora about the umbrella.",
+      "Nora'yı şemsiye hakkında arayalım."
+    ]
+  ],
+  "vocabulary": [
+    [
+      "umbrella",
+      "şemsiye",
+      "I carry an umbrella.",
+      "Bir şemsiye taşıyorum.",
+      "/ʌmˈbrɛlə/"
+    ],
+    [
+      "hour",
+      "saat (süre)",
+      "We have an hour.",
+      "Bir saatimiz var.",
+      "/aʊɚ/"
+    ],
+    [
+      "university",
+      "üniversite",
+      "There is a university near here.",
+      "Buralarda bir üniversite var.",
+      "/ˌjunəˈvɝsəti/"
+    ],
+    [
+      "roof",
+      "çatı",
+      "A bird is on the roof.",
+      "Çatıda bir kuş var.",
+      "/ruf/"
+    ],
+    [
+      "wet",
+      "ıslak",
+      "The floor is wet.",
+      "Yer ıslak.",
+      "/wɛt/"
+    ],
+    [
+      "pocket",
+      "cep",
+      "The key is in my pocket.",
+      "Anahtar cebimde.",
+      "/ˈpɑkət/"
+    ]
+  ],
+  "practice": {
+    "question": "I need ___ hour to finish this picture.",
+    "options": [
+      "a",
+      "an",
+      "many"
+    ],
+    "correct": 1,
+    "explanation": "Hour kelimesinde h okunmaz; ilk ses bir sesli olduğu için an kullanılır."
+  },
+  "extra": [
+    {
+      "question": "I found a coin. ___ coin is silver.",
+      "options": [
+        "An",
+        "A",
+        "The"
+      ],
+      "correct": 2,
+      "explanation": "İkinci cümlede ilk cümlede tanıtılan belirli paradan söz edildiği için the gerekir."
+    },
+    {
+      "question": "Genel olarak süt sevdiğini nasıl söylersin?",
+      "options": [
+        "I like milk.",
+        "I like a milk.",
+        "I like an milk."
+      ],
+      "correct": 0,
+      "explanation": "Milk genel anlamda sayılamaz; a/an kullanılmaz."
+    }
+  ],
+  "task": "Bir masada hayalî üç nesne tanıt: a veya an kullan. Her nesne için ikinci bir cümlede the ile rengini veya yerini açıkla. Son olarak sevdiğin bir yiyeceği genel anlamda söyle."
+}
 });
 
 function renderAdditionalPractice(questions){
@@ -7713,6 +7943,124 @@ const books=[
       ],
       "correct": 0,
       "explanation": "Nora'nın hikâyesi yuva arayan bir kuşu anlatır."
+    }
+  ]
+},
+{
+  "id": "chapter-37",
+  "title": "Names on the Bags",
+  "titleTr": "Çantaların Üzerindeki İsimler",
+  "paragraphs": [
+    [
+      "After Nora's story, the children go back into the library. There are three bags under a long table. Leo picks up a green bag, but Lina stops him. \"That is Ada's bag,\" she says. Leo puts it down. His own bag is yellow, with a picture of a small boat. Adam finds it near Rose's desk. A third bag is open, and two pencils are on the floor.",
+      "Nora'nın hikâyesinden sonra çocuklar kütüphaneye geri girer. Uzun bir masanın altında üç çanta vardır. Leo yeşil bir çantayı alır ama Lina onu durdurur. Lina, “O Ada'nın çantası,” der. Leo onu bırakır. Kendi çantası sarıdır ve üzerinde küçük bir tekne resmi vardır. Adam onu Rose'un çalışma masasının yanında bulur. Üçüncü bir çanta açıktır ve yerde iki kalem vardır."
+    ],
+    [
+      "Rose asks the children to write their names on small labels. Ada writes her name in blue. Leo draws a boat next to his name. The children put the labels on their bags. Nora has an idea: she wants to make a small box for things without names. Lina finds an empty box in the kitchen and puts it on the desk. Rose smiles and writes 'Lost and Found' on a card.",
+      "Rose çocuklardan isimlerini küçük etiketlere yazmalarını ister. Ada adını mavi renkle yazar. Leo adının yanına bir tekne çizer. Çocuklar etiketleri çantalarına koyar. Nora'nın bir fikri vardır: üzerinde isim olmayan eşyalar için küçük bir kutu yapmak ister. Lina mutfakta boş bir kutu bulur ve onu masaya koyar. Rose gülümser ve bir karta “Kayıp Eşya” yazar."
+    ]
+  ],
+  "words": [
+    [
+      "pick up",
+      "yerden almak"
+    ],
+    [
+      "own",
+      "kendi"
+    ],
+    [
+      "boat",
+      "tekne"
+    ],
+    [
+      "empty",
+      "boş"
+    ],
+    [
+      "lost and found",
+      "kayıp eşya bölümü"
+    ]
+  ],
+  "question": {
+    "prompt": "What color is Leo's own bag?",
+    "options": [
+      "Green.",
+      "Yellow.",
+      "Blue."
+    ],
+    "answer": 1,
+    "why": "Leo'nun kendi çantası sarıdır ve üzerinde tekne resmi vardır."
+  },
+  "extra": [
+    {
+      "question": "Why do they make a box?",
+      "options": [
+        "To keep things without names.",
+        "To carry lunch.",
+        "To plant flowers."
+      ],
+      "correct": 0,
+      "explanation": "Nora isimsiz bulunan eşyaları bir arada tutmak için kutu önerir."
+    }
+  ]
+},
+{
+  "id": "chapter-38",
+  "title": "An Umbrella for Nora",
+  "titleTr": "Nora'nın Şemsiyesi",
+  "paragraphs": [
+    [
+      "On Saturday morning, Lina opens the library with Rose. The sky is gray, and there are small drops of rain on the window. Near the blue door, Lina sees an umbrella. The umbrella is purple and has a wooden handle. There is no name on it. Lina takes it to the lost and found box, but it is too big for the box. She puts it next to the desk instead.",
+      "Cumartesi sabahı Lina, Rose ile birlikte kütüphaneyi açar. Gökyüzü gridir ve pencerede küçük yağmur damlaları vardır. Lina mavi kapının yanında bir şemsiye görür. Şemsiye mordur ve ahşap bir sapı vardır. Üzerinde isim yoktur. Lina onu kayıp eşya kutusuna götürür ama şemsiye kutuya sığmayacak kadar büyüktür. Bunun yerine onu masanın yanına koyar."
+    ],
+    [
+      "At eleven, Nora comes to collect her red notebook. She looks at the rain and says, \"Oh, I can't find my umbrella!\" Rose asks her what color it is. Nora says it is purple and has a wooden handle. Lina shows her the umbrella. Nora thanks her and opens it outside. Before she leaves, she gives Lina a small card with her phone number. \"Call me if you need another story,\" she says.",
+      "Saat on birde Nora kırmızı defterini almaya gelir. Yağmura bakar ve “Ah, şemsiyemi bulamıyorum!” der. Rose ona şemsiyenin ne renk olduğunu sorar. Nora mor olduğunu ve ahşap bir sapı bulunduğunu söyler. Lina ona şemsiyeyi gösterir. Nora teşekkür eder ve şemsiyeyi dışarıda açar. Ayrılmadan önce Lina'ya telefon numarasının yazılı olduğu küçük bir kart verir. “Başka bir hikâyeye ihtiyacın olursa beni ara,” der."
+    ]
+  ],
+  "words": [
+    [
+      "drop",
+      "damla"
+    ],
+    [
+      "purple",
+      "mor"
+    ],
+    [
+      "handle",
+      "sap"
+    ],
+    [
+      "instead",
+      "onun yerine"
+    ],
+    [
+      "collect",
+      "alıp götürmek"
+    ]
+  ],
+  "question": {
+    "prompt": "Where does Lina put the umbrella?",
+    "options": [
+      "Inside the box.",
+      "In the garden.",
+      "Next to the desk."
+    ],
+    "answer": 2,
+    "why": "Şemsiye kutuya sığmadığı için Lina onu çalışma masasının yanına koyar."
+  },
+  "extra": [
+    {
+      "question": "What does Nora give Lina?",
+      "options": [
+        "A card with her phone number.",
+        "A new umbrella.",
+        "A green bag."
+      ],
+      "correct": 0,
+      "explanation": "Nora ayrılmadan önce Lina'ya telefon numarasının yazılı olduğu kartı verir."
     }
   ]
 }
