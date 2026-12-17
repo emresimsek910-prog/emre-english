@@ -2197,3 +2197,64 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-17.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-24",
+  "title": "Postanede ve anlaşılır konuşma",
+  "goal": "Bir gönderi hakkında soru sor ve eylemin nasıl yapıldığını basit zarflarla belirt.",
+  "example": [
+    "I'd like to send this parcel. Please speak slowly.",
+    "Bu paketi göndermek istiyorum. Lütfen yavaş konuş."
+  ],
+  "lessons": [
+    44,
+    45
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "Do I need ___ write my name on this parcel?",
+      "options": [
+        "at",
+        "to",
+        "for"
+      ],
+      "correct": 1,
+      "explanation": "Need ardından eylem gelirse need to + yalın fiil kullanılır."
+    },
+    {
+      "kind": "reply",
+      "question": "How much is this envelope?",
+      "options": [
+        "It's fifty pence.",
+        "It's in my bag.",
+        "It's for Nora."
+      ],
+      "correct": 0,
+      "explanation": "How much is fiyat sorar; para miktarı doğru yanıttır."
+    },
+    {
+      "kind": "choose",
+      "question": "Çocuk hızlı koşuyor.",
+      "options": [
+        "The boy runs fastly.",
+        "The boy is running fastly.",
+        "The boy runs fast."
+      ],
+      "correct": 2,
+      "explanation": "Fast sıfat ve zarf olarak aynı biçimde kullanılabilir."
+    },
+    {
+      "kind": "meaning",
+      "question": "He writes his name clearly. ne demek?",
+      "options": [
+        "Adını siler.",
+        "Adını anlaşılır biçimde yazar.",
+        "Adını unutur."
+      ],
+      "correct": 1,
+      "explanation": "Clearly yazma eyleminin nasıl yapıldığını belirtir."
+    }
+  ]
+});
