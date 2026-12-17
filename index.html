@@ -99,7 +99,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script src="./exam-bank.js?v=8"></script>
 <script src="./reader.js?v=8"></script>
-<script src="./path-bank.js?v=21"></script>
+<script src="./path-bank.js?v=22"></script>
 <script src="./pathway.js?v=11"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
@@ -166,7 +166,9 @@ A1:[
 ["Checking in at a hotel","Otelde giriş işlemleri","I have a reservation ile önceden yer ayırttığını belirt. I'd like to check in giriş yapmak istediğini söyler. Is breakfast included? kahvaltının fiyata dahil olup olmadığını sorar. What time is check-out? çıkış saatini öğrenmek için kullanılır.","reservation","rezervasyon","I have a reservation."],
 ["Across, through and past","Hareket yönleri ve edatları","Walk across the street karşıya geç, go through the door kapıdan geç, walk past the bank bankanın önünden geç demektir. Into bir yerin içine, out of bir yerin dışına doğru hareketi anlatır.","across","bir yandan diğer yana","Walk across the bridge."],
 ["Whose notebook?","İsimlerle sahiplik: 's ve s'","Lina's notebook Lina'nın defteri demektir. İki öğrenciye ait masayı the students' table diye anlatabilirsin. Çoğul olup s ile bitmeyen children gibi isimlerde 's eklenir.","owner","sahip","Who is the owner of this bag?"],
-["A, an and the","Bir nesneyi tanıtma: a, an, the","I found a key. The key is blue. İlk kez tanıtılan tekil sayılabilir nesne için a/an, hangi nesne olduğu biliniyorsa the kullanılır. An umbrella sesli sesle başlar.","umbrella","şemsiye","I need an umbrella."]
+["A, an and the","Bir nesneyi tanıtma: a, an, the","I found a key. The key is blue. İlk kez tanıtılan tekil sayılabilir nesne için a/an, hangi nesne olduğu biliniyorsa the kullanılır. An umbrella sesli sesle başlar.","umbrella","şemsiye","I need an umbrella."],
+["At the post office","Postanede mektup göndermek","I'd like to send this letter. How much does it cost? Where do I write the address? Bu kalıplarla gönderi hakkında soru sor.","stamp","pul","I need a stamp."],
+["How do you do it?","Tarz zarfları: slowly, well, fast","She walks slowly. He carries the box carefully. Eylemin nasıl yapıldığını zarfla anlat; good sıfatı well zarfına dönüşür, fast değişmez.","carefully","dikkatlice","Read the note carefully."]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -5355,6 +5357,234 @@ Object.assign(lessonDetails, {
     }
   ],
   "task": "Bir masada hayalî üç nesne tanıt: a veya an kullan. Her nesne için ikinci bir cümlede the ile rengini veya yerini açıkla. Son olarak sevdiğin bir yiyeceği genel anlamda söyle."
+},
+"A1-44": {
+  "objective": "Postanede mektup veya paket göndermek için adres, pul ve ücret hakkında basit sorular sor.",
+  "explanation": "I'd like to send this letter to Ankara, bu mektubu Ankara'ya göndermek istiyorum demektir. Bir nesnenin fiyatını How much is this stamp? ile, gönderme ücretini How much does it cost to send this? ile sor. Görevli adresi zarfın önüne yazmanı isteyebilir. Bir şeyin eksik olup olmadığını Do I need a stamp? ile öğrenebilirsin.",
+  "grammar": "Would like to + yalın fiil: I'd like to send a parcel. Need + isim: I need a stamp. Need to + fiil: I need to write the address. To + yer hedef bildirir: send it to Izmir. How much does it cost? sorusunda does sonrasında cost yalın kalır.",
+  "dialogue": [
+    [
+      "Lina",
+      "I'd like to send this letter to Nora.",
+      "Bu mektubu Nora'ya göndermek istiyorum."
+    ],
+    [
+      "Clerk",
+      "Do you have her address?",
+      "Onun adresi sende var mı?"
+    ],
+    [
+      "Lina",
+      "Yes. Where do I write it?",
+      "Evet. Nereye yazayım?"
+    ],
+    [
+      "Clerk",
+      "On the front of the envelope, please.",
+      "Zarfın ön yüzüne, lütfen."
+    ],
+    [
+      "Lina",
+      "How much does a stamp cost?",
+      "Bir pul ne kadar?"
+    ],
+    [
+      "Clerk",
+      "It's two pounds. Put it in the top right corner.",
+      "İki sterlin. Sağ üst köşeye yapıştır."
+    ]
+  ],
+  "vocabulary": [
+    [
+      "letter",
+      "mektup",
+      "I write a letter to my aunt.",
+      "Teyzeme bir mektup yazıyorum.",
+      "/ˈlɛtɚ/"
+    ],
+    [
+      "stamp",
+      "pul",
+      "I need two stamps.",
+      "İki pula ihtiyacım var.",
+      "/stæmp/"
+    ],
+    [
+      "envelope",
+      "zarf",
+      "The letter is in the envelope.",
+      "Mektup zarfın içinde.",
+      "/ˈɛnvəˌloʊp/"
+    ],
+    [
+      "parcel",
+      "posta paketi",
+      "This parcel is for my sister.",
+      "Bu paket kız kardeşim için.",
+      "/ˈpɑrsəl/"
+    ],
+    [
+      "address",
+      "adres",
+      "Please write your address.",
+      "Lütfen adresinizi yazın.",
+      "/əˈdrɛs/"
+    ],
+    [
+      "corner",
+      "köşe",
+      "The stamp is in the corner.",
+      "Pul köşede.",
+      "/ˈkɔrnɚ/"
+    ]
+  ],
+  "practice": {
+    "question": "How much does it ___ to send a letter?",
+    "options": [
+      "costs",
+      "cost",
+      "costing"
+    ],
+    "correct": 1,
+    "explanation": "Does yardımcı fiilinden sonra cost yalın biçimde kullanılır."
+  },
+  "extra": [
+    {
+      "question": "Bir pul satın almak istiyorum.",
+      "options": [
+        "I'd like to buy a stamp.",
+        "I'd like buying a stamp yesterday.",
+        "I need buy a stamp."
+      ],
+      "correct": 0,
+      "explanation": "Bir isteği I'd like to + yalın fiil ile nazikçe belirtebilirsin."
+    },
+    {
+      "question": "Where do I write the address?",
+      "options": [
+        "Two pounds.",
+        "On the envelope.",
+        "Tomorrow morning."
+      ],
+      "correct": 1,
+      "explanation": "Where yer sorar; on the envelope yer bildiren uygun yanıttır."
+    }
+  ],
+  "task": "Hayalî bir arkadaşına mektup gönder. Görevliye ne göndermek istediğini söyle, ücretini ve adresi nereye yazacağını sor. Soruları sesli oku ve yanıtlarını yaz."
+},
+"A1-45": {
+  "objective": "Bir hareketin nasıl yapıldığını slowly, carefully, quietly, well ve fast gibi zarflarla anlat.",
+  "explanation": "A quiet room sessiz bir oda demektir; Lina closes the door quietly ise Lina kapıyı sessizce kapatır anlamına gelir. Quiet ismi nitelerken quietly eylemin nasıl yapıldığını anlatır. Birçok sıfata -ly ekleyerek zarf yaparız: slow → slowly, careful → carefully. Her kelime bu kurala uymaz: good → well; fast zarf olarak da fast kalır. Could you speak more slowly, please? daha yavaş konuşur musunuz demektir.",
+  "grammar": "Özne + fiil + tarz zarfı: She walks slowly. Nesne varsa başlangıç için güvenli sıra özne + fiil + nesne + zarf: He reads the note carefully. Be ile durum bildirirken sıfat kullan: She is quiet. Eylem için zarf: She speaks quietly. Good sıfat, well burada zarftır: a good singer / sings well. Fastly kullanma.",
+  "dialogue": [
+    [
+      "Rose",
+      "Please close the door quietly.",
+      "Lütfen kapıyı sessizce kapat."
+    ],
+    [
+      "Leo",
+      "Sorry. Is the baby asleep?",
+      "Özür dilerim. Bebek uyuyor mu?"
+    ],
+    [
+      "Rose",
+      "Yes. Can you read this note slowly?",
+      "Evet. Bu notu yavaşça okuyabilir misin?"
+    ],
+    [
+      "Leo",
+      "Of course. I can read it clearly.",
+      "Elbette. Onu anlaşılır biçimde okuyabilirim."
+    ],
+    [
+      "Rose",
+      "Good! You read English very well.",
+      "Güzel! İngilizceyi çok iyi okuyorsun."
+    ],
+    [
+      "Leo",
+      "Thank you. I practice every day.",
+      "Teşekkür ederim. Her gün alıştırma yapıyorum."
+    ]
+  ],
+  "vocabulary": [
+    [
+      "slowly",
+      "yavaşça",
+      "Please speak slowly.",
+      "Lütfen yavaş konuş.",
+      "/ˈsloʊli/"
+    ],
+    [
+      "carefully",
+      "dikkatlice",
+      "Carry the glass carefully.",
+      "Bardağı dikkatlice taşı.",
+      "/ˈkɛrfəli/"
+    ],
+    [
+      "quietly",
+      "sessizce",
+      "We walk quietly.",
+      "Sessizce yürüyoruz.",
+      "/ˈkwaɪətli/"
+    ],
+    [
+      "clearly",
+      "anlaşılır biçimde",
+      "Say your name clearly.",
+      "Adını anlaşılır biçimde söyle.",
+      "/ˈklɪrli/"
+    ],
+    [
+      "well",
+      "iyi (zarf)",
+      "She plays the piano well.",
+      "Piyanoyu iyi çalıyor.",
+      "/wɛl/"
+    ],
+    [
+      "fast",
+      "hızlı; hızlıca",
+      "The boy runs fast.",
+      "Çocuk hızlı koşuyor.",
+      "/fæst/"
+    ]
+  ],
+  "practice": {
+    "question": "Please carry the hot tea ___.",
+    "options": [
+      "careful",
+      "carefully",
+      "care"
+    ],
+    "correct": 1,
+    "explanation": "Carry eyleminin nasıl yapıldığını carefully zarfı anlatır."
+  },
+  "extra": [
+    {
+      "question": "My brother is a good swimmer. He swims ___.",
+      "options": [
+        "good",
+        "goodly",
+        "well"
+      ],
+      "correct": 2,
+      "explanation": "Good sıfatının burada kullanılan zarf biçimi well olur."
+    },
+    {
+      "question": "Kapıyı sessizce kapatıyor.",
+      "options": [
+        "She closes the door quietly.",
+        "She is a quiet door.",
+        "She closes the quietly door."
+      ],
+      "correct": 0,
+      "explanation": "Quietly eylemin tarzını bildirir ve burada nesneden sonra gelir."
+    }
+  ],
+  "task": "Evde yaptığın dört eylemi seç. Her biri için farklı bir tarz zarfı ile cümle yaz. Birini sıfatlı cümleye dönüştür: The room is quiet / I work quietly. Hepsini sesli oku."
 }
 });
 
@@ -8061,6 +8291,124 @@ const books=[
       ],
       "correct": 0,
       "explanation": "Nora ayrılmadan önce Lina'ya telefon numarasının yazılı olduğu kartı verir."
+    }
+  ]
+},
+{
+  "id": "chapter-39",
+  "title": "A Letter for Nora",
+  "titleTr": "Nora'ya Bir Mektup",
+  "paragraphs": [
+    [
+      "On Monday, Lina looks at the card from Nora. She wants to ask Nora to come to the library again. Adam brings her a sheet of paper and a white envelope. Lina writes a short letter in English. She tells Nora about the children and asks her to visit on Friday. At the bottom of the letter, Lina draws a small blue door.",
+      "Pazartesi günü Lina, Nora'nın verdiği karta bakar. Nora'dan yeniden kütüphaneye gelmesini istemek ister. Adam ona bir yaprak kâğıt ve beyaz bir zarf getirir. Lina İngilizce kısa bir mektup yazar. Nora'ya çocuklardan söz eder ve cuma günü gelmesini ister. Mektubun altına küçük mavi bir kapı çizer."
+    ],
+    [
+      "Lina knows Nora's phone number, but she does not know her address. She calls Nora and asks for it. Then she walks to the post office with Adam. A man at the counter gives her a stamp. Lina puts the stamp on the envelope and pays. Outside, she sees a red postbox. She puts the letter inside. On the way home, Adam asks, \"Why a letter?\" Lina smiles. \"Because Nora likes things on paper,\" she says.",
+      "Lina Nora'nın telefon numarasını bilir ama adresini bilmez. Nora'yı arar ve adresini sorar. Sonra Adam ile postaneye yürür. Gişedeki adam ona bir pul verir. Lina pulu zarfa yapıştırır ve ödeme yapar. Dışarıda kırmızı bir posta kutusu görür. Mektubu içine atar. Eve giderken Adam, “Neden mektup?” diye sorar. Lina gülümser. “Çünkü Nora kâğıt üzerindeki şeyleri sever,” der."
+    ]
+  ],
+  "words": [
+    [
+      "sheet",
+      "yaprak (kâğıt)"
+    ],
+    [
+      "bottom",
+      "alt kısım"
+    ],
+    [
+      "counter",
+      "gişe"
+    ],
+    [
+      "postbox",
+      "posta kutusu"
+    ],
+    [
+      "on the way",
+      "yol üzerinde"
+    ]
+  ],
+  "question": {
+    "prompt": "What day does Lina ask Nora to visit?",
+    "options": [
+      "Monday.",
+      "Friday.",
+      "Sunday."
+    ],
+    "answer": 1,
+    "why": "Lina mektubunda Nora'yı cuma günü kütüphaneye davet eder."
+  },
+  "extra": [
+    {
+      "question": "Why does Lina send a letter?",
+      "options": [
+        "Nora likes things on paper.",
+        "Lina has no paper.",
+        "Adam wants a stamp."
+      ],
+      "correct": 0,
+      "explanation": "Lina, Nora'nın kâğıt üzerindeki şeyleri sevdiğini söyler."
+    }
+  ]
+},
+{
+  "id": "chapter-40",
+  "title": "A Quiet Friday",
+  "titleTr": "Sessiz Bir Cuma",
+  "paragraphs": [
+    [
+      "On Friday afternoon, Nora arrives at the library with a brown bag. She takes out three small books and a photograph of a garden. Leo wants to tell her a story, but he speaks very fast. Nora smiles and asks him to speak more slowly. Leo starts again. This time, he says each word clearly. Nora listens and asks him a question about the garden in his story.",
+      "Cuma öğleden sonra Nora kahverengi bir çantayla kütüphaneye gelir. Üç küçük kitap ve bir bahçe fotoğrafı çıkarır. Leo ona bir hikâye anlatmak ister ama çok hızlı konuşur. Nora gülümser ve ondan daha yavaş konuşmasını ister. Leo yeniden başlar. Bu kez her kelimeyi anlaşılır biçimde söyler. Nora dinler ve ona hikâyesindeki bahçe hakkında bir soru sorar."
+    ],
+    [
+      "Near the window, Rose is putting books on a shelf. Ada helps her. She carries the books carefully because one of them is very old. Lina puts four chairs in a circle. Everyone sits down, and Nora opens her first book. She reads the first page quietly. When she finishes, Leo raises his hand. He wants to read the next page. Nora gives him the book. He reads slowly, and this time everyone can understand him.",
+      "Rose pencerenin yanında kitapları rafa yerleştiriyordur. Ada ona yardım eder. Kitapları dikkatlice taşır çünkü onlardan biri çok eskidir. Lina dört sandalyeyi daire biçiminde dizer. Herkes oturur ve Nora ilk kitabını açar. İlk sayfayı sessizce okur. Bitirdiğinde Leo elini kaldırır. Sonraki sayfayı okumak ister. Nora kitabı ona verir. Leo yavaşça okur ve bu kez herkes onu anlayabilir."
+    ]
+  ],
+  "words": [
+    [
+      "photograph",
+      "fotoğraf"
+    ],
+    [
+      "shelf",
+      "raf"
+    ],
+    [
+      "circle",
+      "daire"
+    ],
+    [
+      "raise",
+      "kaldırmak"
+    ],
+    [
+      "understand",
+      "anlamak"
+    ]
+  ],
+  "question": {
+    "prompt": "Why does Ada carry the books carefully?",
+    "options": [
+      "One book is very old.",
+      "The books are wet.",
+      "She is outside."
+    ],
+    "answer": 0,
+    "why": "Ada kitaplardan birinin çok eski olması nedeniyle onları dikkatlice taşır."
+  },
+  "extra": [
+    {
+      "question": "Who reads the next page?",
+      "options": [
+        "Rose.",
+        "Ada.",
+        "Leo."
+      ],
+      "correct": 2,
+      "explanation": "Nora ilk sayfayı bitirince Leo elini kaldırıp sonraki sayfayı okur."
     }
   ]
 }

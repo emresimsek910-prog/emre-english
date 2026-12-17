@@ -341,3 +341,9 @@ assert.ok(blueDoor.chapters.length>=38);
 for(const id of ["chapter-37","chapter-38"])assert.ok(blueDoor.chapters.some(ch=>ch.id===id));
 assert.equal(details["A1-42"].practice.options[details["A1-42"].practice.correct],"children's");
 assert.equal(details["A1-43"].practice.options[details["A1-43"].practice.correct],"an");
+
+for(let i=44;i<46;i++)assert.ok(details["A1-"+i],"New lesson missing");
+assert.ok(blueDoor.chapters.length>=40);
+for(const id of ["chapter-39","chapter-40"])assert.ok(blueDoor.chapters.some(ch=>ch.id===id));
+assert.equal(details["A1-44"].practice.options[details["A1-44"].practice.correct],"cost");
+assert.equal(details["A1-45"].practice.options[details["A1-45"].practice.correct],"carefully");
