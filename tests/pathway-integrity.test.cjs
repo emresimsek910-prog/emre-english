@@ -7,7 +7,7 @@ const bank=globalThis.EE_PATH_BANK,model=globalThis.EEPath;
 const lvls=["A1","A2","B1","B2","C1","C2"],keys=new Set(),questions=new Set();
 for(const lv of lvls){
  const units=model.allUnits(lv);
- assert.equal(units.length,lv==="A1"?24:3);assert.deepEqual(units.flatMap(u=>u.lessons),Array.from({length:lv==="A1"?46:5},(_,i)=>i));
+ assert.equal(units.length,lv==="A1"?25:3);assert.deepEqual(units.flatMap(u=>u.lessons),Array.from({length:lv==="A1"?48:5},(_,i)=>i));
  for(const [i,u] of units.entries()){
   assert.equal(u.id,lv+"-path-"+(i+1));assert.ok(!keys.has(u.id));keys.add(u.id);
   assert.match(u.title,/\S/);assert.ok(u.goal.length>18);
@@ -21,7 +21,7 @@ for(const lv of lvls){
   }
  }
 }
-assert.equal(keys.size,39);assert.equal(questions.size,156);
+assert.equal(keys.size,40);assert.equal(questions.size,160);
 const u=model.allUnits("A1")[0];
 const legacy=["A1-0","A2-4","C2-9","A1-0"];
 assert.equal(model.assess("A1",legacy,{}).units[0].lessonCount,1);
@@ -52,7 +52,7 @@ assert.equal(model.assess("A1",["A1-0","A1-1"],zero).complete,1);
 const saved=model.merge(state,{drafts:{[u.id]:[1]},best:{[u.id]:2},last:{A1:{kind:"practice",id:u.id}}});
 assert.equal(saved.best[u.id],4);assert.deepEqual(saved.drafts[u.id],[1]);
 assert.deepEqual(model.merge(saved,saved),saved);
-for(const asset of ["./path-bank.js?v=22","./pathway.js?v=11"])assert.ok(fs.readFileSync("sw.js","utf8").includes(asset));
+for(const asset of ["./path-bank.js?v=23","./pathway.js?v=11"])assert.ok(fs.readFileSync("sw.js","utf8").includes(asset));
 const html=fs.readFileSync("index.html","utf8");
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const m=new Map([["ee_completed",'["A1-0","A2-4"]'],[model.storageKey,JSON.stringify(state)]]);
@@ -75,7 +75,7 @@ assert.equal(run('EEPath.current().best["A1-path-1"]'),4,"Legacy import cannot e
 run('mergeProgressBackup(parseProgressBackup(JSON.stringify({...buildProgressBackup(),path:{best:{"A2-path-1":3}}})))');
 assert.equal(run('EEPath.current().best["A2-path-1"]'),3);assert.equal(run('EEPath.current().best["A1-path-1"]'),4);
 assert.throws(()=>run('parseProgressBackup(JSON.stringify({...buildProgressBackup(),path:[]}))'),/öğrenme yolu/);
-console.log("PASS: 39 units, 156 unique mini-practice questions, old lesson progression, level/resume, completion, safe backup merge and 1500 exam questions.");
+console.log("PASS: 40 units, 160 unique mini-practice questions, old lesson progression, level/resume, completion, safe backup merge and 1500 exam questions.");
 
 assert.deepEqual(model.allUnits("A1").find(u=>u.id==="A1-path-10").lessons,[16,17]);
 assert.equal(model.normalize({last:{A1:{kind:"lesson",index:17}}}).last.A1.index,17);
@@ -115,3 +115,6 @@ assert.equal(model.normalize({last:{A1:{kind:"lesson",index:43}}}).last.A1.index
 
 assert.deepEqual(model.allUnits("A1").find(u=>u.id==="A1-path-24").lessons,[44,45]);
 assert.equal(model.normalize({last:{A1:{kind:"lesson",index:45}}}).last.A1.index,45);
+
+assert.deepEqual(model.allUnits("A1").find(u=>u.id==="A1-path-25").lessons,[46,47]);
+assert.equal(model.normalize({last:{A1:{kind:"lesson",index:47}}}).last.A1.index,47);
