@@ -98,7 +98,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 <footer>EMRE ENGLISH · Your personal English journey</footer>
 
 <script src="./exam-bank.js?v=8"></script>
-<script src="./reader.js?v=8"></script>
+<script src="./reader.js?v=9"></script>
 <script src="./path-bank.js?v=23"></script>
 <script src="./pathway.js?v=11"></script>
 <script>
@@ -8782,7 +8782,7 @@ function showChapter(book, index, focus){
  const area=document.getElementById("content");
  const q=chapter.question;
  const reader=globalThis.EEReader;
- const pairs=reader&&book.id==="a1-blue-bag"?reader.legacyBookPairs(chapter):chapter.paragraphs;
+ const pairs=reader&&["a1-blue-bag","a1-blue-door"].includes(book.id)?reader.legacyBookPairs(chapter):chapter.paragraphs;
  area.innerHTML=`<section class="panel book-reader"><button id="bookBack" class="secondary" type="button">Kitaplığa dön</button>
  <p class="muted"><span lang="en">${safe(book.title)}</span> · Bölüm ${index+1}/${book.chapters.length}</p>
  <h2 id="bookChapterHeading" tabindex="-1" lang="en">${safe(chapter.title)}</h2><p>${safe(chapter.titleTr)}</p>

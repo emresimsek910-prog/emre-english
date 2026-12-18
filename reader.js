@@ -1038,6 +1038,15 @@ const legacyShorts={
 };
 const legacyTitles={"A1":"Yeni Bir Gün","A2":"Hafta Sonu Gezisi","B1":"Yeni Bir Şey Öğrenmek","B2":"Değişen Dünya","C1":"Bakış Açısının Değeri","C2":"İlk İzlenimlerin Ötesinde"};
 const legacyBookWords={"station":[[["the train station","tren istasyonunda"],["at ten","saat onda"],["near the door","kapının yakınındaki"]],[["a small blue bag","küçük mavi bir çanta"],["under the bench","Bankın altında"],["red bags","kırmızı çantaları"]],[["in a green jacket","Yeşil ceketli"],["Excuse me.","Affedersiniz."],["information desk","danışmaya"]],[["the clock","saate"],["She has time.","Zamanı var."],["the desk","danışmaya"]]],"desk":[[["the information desk","danışma masasının"],["this bag","Bu çantayı"],["It is not mine.","Benim değil."]],[["a yellow star","sarı bir yıldız"],["in a notebook","bir deftere"],["leave it here","burada bırakabilirsiniz"]],[["her father","babası"],["a blue bag","Mavi bir çanta"],["A yellow star","Sarı bir yıldız"]],[["one more question","bir soru daha"],["the door","kapıyı"],["Ali smiles","Ali gülümsüyor"]]],"train":[[["my bag","benim çantam"],["an orange","bir portakal"],["a book about birds","kuşlarla ilgili bir kitap"]],[["five to ten","ona beş var"],["platform two","ikinci perona"],["still open","hâlâ açık"]],[["by the window","cam kenarına"],["waves","el sallıyor"],["the blue bag","mavi çantayı"]],[["at ten","saat onda"],["her own bag","kendi çantasını"],["about birds, too","da kuşlarla ilgili"]]]};
+// Explicit matches in the legacy blue-door chapters; the story stays plain for audio and fallback.
+legacyBookWords["chapter-41"]=[
+ [["On Monday morning","Pazartesi sabahı"],["at eleven","saat on birde"]],
+ [["on the first Saturday in June","haziranın ilk cumartesi günü"],["at noon","öğle vakti"]]
+];
+legacyBookWords["chapter-42"]=[
+ [["on a long table","uzun masanın üzerine"],["near the entrance","girişin yakınındaki"]],
+ [["a green envelope","yeşil bir zarf"],["in the cupboard","dolapta"]]
+];
 const RX=/\[(\d{1,2}):([^\]\r\n]+)\]/g;
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const decode=s=>String(s).replace(RX,(_,id,txt)=>txt);

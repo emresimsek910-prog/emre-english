@@ -350,6 +350,20 @@ assert.equal(details["A1-45"].practice.options[details["A1-45"].practice.correct
 
 for(let i=46;i<48;i++)assert.ok(details["A1-"+i],"New lesson missing");
 assert.ok(blueDoor.chapters.length>=42);
-for(const id of ["chapter-41","chapter-42"])assert.ok(blueDoor.chapters.some(ch=>ch.id===id));
+require("../reader.js");
+for(const [id,first,last] of [
+ ["chapter-41","On Monday morning","öğle vakti"],
+ ["chapter-42","on a long table","dolapta"]
+]){
+ const chapter=blueDoor.chapters.find(ch=>ch.id===id);
+ assert.ok(chapter);
+ const reader=globalThis.EEReader;
+ const pairs=reader.legacyBookPairs(chapter);
+ assert.deepEqual(JSON.parse(JSON.stringify(pairs.map(row=>row.map(reader.decode)))),JSON.parse(JSON.stringify(chapter.paragraphs)));
+ assert.deepEqual(Array.from(pairs,row=>reader.analyze(row).groups.size),[2,2]);
+ assert.equal(reader.analyze(pairs[0]).groups.get("1").en[0],first);
+ assert.equal(reader.analyze(pairs[1]).groups.get("2").tr[0],last);
+ assert.equal([...reader.renderPairs(pairs).matchAll(/data-ee-pair=/g)].length,8);
+}
 assert.equal(details["A1-46"].practice.options[details["A1-46"].practice.correct],"at");
 assert.equal(details["A1-47"].practice.options[details["A1-47"].practice.correct],"in");

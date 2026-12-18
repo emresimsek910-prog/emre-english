@@ -16,6 +16,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-18
+- Okuma düzeltmesi: 41 ve 42. bölümlere dörder dokunulabilir İngilizce–Türkçe ifade eşleşmesi eklendi. Öykü ve seslendirme metni aynı kaldı. Okuyucu v9, PWA önbelleği v25.
 - A1-46…A1-47: zaman ve yer edatları (at/on/in); 12 iki dilli diyalog satırı, 12 örnekli Amerikan IPA girdisi, 6 açıklamalı soru, 2 üretim görevi.
 - Mavi Kapılı Kütüphane 41–42: 284 İngilizce kelime, tam Türkçe çeviri, 10 kelime açıklaması ve 4 okuma sorusu; 42/100 bölüm. 100 bölümlük tamamlanmış kitap: 0/120.
 - 1 yeni ünite, 4 mini soru; toplam 40 ünite, 160 mini soru. PWA v24, katalog v23; eski kimlikler korunur. PR #18 kalite kontrolü başarılı. Yeni paket için CI, fiziksel cihaz, ses kalitesi ve uzman incelemesi henüz doğrulanmadı.
