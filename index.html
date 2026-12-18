@@ -99,7 +99,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script src="./exam-bank.js?v=8"></script>
 <script src="./reader.js?v=8"></script>
-<script src="./path-bank.js?v=22"></script>
+<script src="./path-bank.js?v=23"></script>
 <script src="./pathway.js?v=11"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
@@ -168,7 +168,9 @@ A1:[
 ["Whose notebook?","İsimlerle sahiplik: 's ve s'","Lina's notebook Lina'nın defteri demektir. İki öğrenciye ait masayı the students' table diye anlatabilirsin. Çoğul olup s ile bitmeyen children gibi isimlerde 's eklenir.","owner","sahip","Who is the owner of this bag?"],
 ["A, an and the","Bir nesneyi tanıtma: a, an, the","I found a key. The key is blue. İlk kez tanıtılan tekil sayılabilir nesne için a/an, hangi nesne olduğu biliniyorsa the kullanılır. An umbrella sesli sesle başlar.","umbrella","şemsiye","I need an umbrella."],
 ["At the post office","Postanede mektup göndermek","I'd like to send this letter. How much does it cost? Where do I write the address? Bu kalıplarla gönderi hakkında soru sor.","stamp","pul","I need a stamp."],
-["How do you do it?","Tarz zarfları: slowly, well, fast","She walks slowly. He carries the box carefully. Eylemin nasıl yapıldığını zarfla anlat; good sıfatı well zarfına dönüşür, fast değişmez.","carefully","dikkatlice","Read the note carefully."]
+["How do you do it?","Tarz zarfları: slowly, well, fast","She walks slowly. He carries the box carefully. Eylemin nasıl yapıldığını zarfla anlat; good sıfatı well zarfına dönüşür, fast değişmez.","carefully","dikkatlice","Read the note carefully."],
+["When is it?","Zaman edatları: at, on, in","At nine, on Monday, in June. Saat, gün ve ayı ayırt et; next Monday önünde edat kullanma.","calendar","takvim","Look at the calendar."],
+["Where is it exactly?","Yer edatları: at, on, in","In the drawer çekmece içini, on the desk yüzeyi, at the entrance konum noktasını anlatır.","drawer","çekmece","The key is in the drawer."]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -5585,6 +5587,234 @@ Object.assign(lessonDetails, {
     }
   ],
   "task": "Evde yaptığın dört eylemi seç. Her biri için farklı bir tarz zarfı ile cümle yaz. Birini sıfatlı cümleye dönüştür: The room is quiet / I work quietly. Hepsini sesli oku."
+},
+"A1-46": {
+  "objective": "Saat, gün, tarih, ay ve günün bölümlerini at, on ve in ile doğru biçimde belirt.",
+  "explanation": "Bir etkinliğin ne zaman olduğunu söylerken zamanın türüne bak. Kesin saatler için at, takvimdeki belirli günler için on, aylar, yıllar ve genel gün bölümleri için in kullan. Örneğin: at noon (öğle vakti), on Tuesday morning (salı sabahı), in July (temmuzda). Bir gün adı eklendiğinde in the morning yerine on Tuesday morning kullanılır. At night özel bir kalıptır.",
+  "grammar": "at + saat: at nine; on + gün/tarih: on 12 May; in + ay/yıl/günün bölümü: in April, in 2027, in the evening. This, next, last ve every ile başlayan sıradan zaman ifadelerine edat ekleme: next Monday, every morning. Hata: in Monday → on Monday; on next Friday → next Friday.",
+  "dialogue": [
+    [
+      "Ada",
+      "When is the book sale?",
+      "Kitap satışı ne zaman?"
+    ],
+    [
+      "Rose",
+      "It is on Saturday.",
+      "Cumartesi günü."
+    ],
+    [
+      "Ada",
+      "Does it start at ten?",
+      "Saat onda mı başlıyor?"
+    ],
+    [
+      "Rose",
+      "Yes, at ten in the morning.",
+      "Evet, sabah saat onda."
+    ],
+    [
+      "Ada",
+      "Is there another sale in June?",
+      "Haziranda başka bir satış var mı?"
+    ],
+    [
+      "Rose",
+      "Yes. Come next Saturday for the dates.",
+      "Evet. Tarihleri öğrenmek için gelecek cumartesi gel."
+    ]
+  ],
+  "vocabulary": [
+    [
+      "noon",
+      "öğle vakti",
+      "We eat at noon.",
+      "Öğle vakti yemek yeriz.",
+      "/nun/"
+    ],
+    [
+      "midnight",
+      "gece yarısı",
+      "The clock stops at midnight.",
+      "Saat gece yarısı duruyor.",
+      "/ˈmɪdnaɪt/"
+    ],
+    [
+      "weekday",
+      "hafta içi günü",
+      "I work on weekdays.",
+      "Hafta içi günlerde çalışırım.",
+      "/ˈwikdeɪ/"
+    ],
+    [
+      "date",
+      "tarih",
+      "Write the date here.",
+      "Tarihi buraya yaz.",
+      "/deɪt/"
+    ],
+    [
+      "calendar",
+      "takvim",
+      "Look at the calendar.",
+      "Takvime bak.",
+      "/ˈkæləndər/"
+    ],
+    [
+      "evening",
+      "akşam",
+      "I read in the evening.",
+      "Akşam kitap okurum.",
+      "/ˈivnɪŋ/"
+    ]
+  ],
+  "practice": {
+    "question": "The shop opens ___ nine.",
+    "options": [
+      "on",
+      "in",
+      "at"
+    ],
+    "correct": 2,
+    "explanation": "Nine kesin saat bildirir; at nine kullanılır."
+  },
+  "extra": [
+    {
+      "question": "We meet ___ Thursday afternoon.",
+      "options": [
+        "on",
+        "at",
+        "in"
+      ],
+      "correct": 0,
+      "explanation": "Belirli gün ve gün bölümü birlikteyse on kullanılır."
+    },
+    {
+      "question": "Gelecek pazartesi seni arayacağım.",
+      "options": [
+        "I will call you on next Monday.",
+        "I will call you next Monday.",
+        "I will call you at next Monday."
+      ],
+      "correct": 1,
+      "explanation": "Next Monday önünde at, on veya in kullanılmaz."
+    }
+  ],
+  "task": "Bir haftalık program oluştur. İki saat, iki gün ve bir ay içeren beş İngilizce cümle yaz; birini next ile kur. Cümlelerini sesli oku."
+},
+"A1-47": {
+  "objective": "Bir nesnenin veya kişinin yerini in, on ve at arasındaki farkı kullanarak açıkla.",
+  "explanation": "In bir alanın içinde olmayı, on bir yüzeyle teması, at ise çoğunlukla bir konum noktasını veya etkinlik yerini anlatır. The keys are in the drawer (anahtarlar çekmecede), the note is on the fridge (not buzdolabının üzerinde), meet me at the entrance (girişte buluşalım). At the library kütüphaneyi genel konum olarak gösterir; in the library özellikle binanın içini vurgular. Aynı mekân farklı bakış açılarıyla anlatılabilir.",
+  "grammar": "Özne + be + yer edatı + isim: The bag is on the chair. Yer sorusu: Where is the bag? Çoğul: Where are the keys? In a box, on a wall, at the door. Sabit ifadeler: at home, at work. In home yerine at home de; yüzey vurgusunda on the desk, kapalı çekmecenin içinde in the drawer kullan.",
+  "dialogue": [
+    [
+      "Leo",
+      "Where are my pencils?",
+      "Kalemlerim nerede?"
+    ],
+    [
+      "Lina",
+      "They are in the blue box.",
+      "Mavi kutunun içindeler."
+    ],
+    [
+      "Leo",
+      "Is my notebook in the box too?",
+      "Defterim de kutunun içinde mi?"
+    ],
+    [
+      "Lina",
+      "No, it is on the desk.",
+      "Hayır, masanın üzerinde."
+    ],
+    [
+      "Leo",
+      "Where is Adam?",
+      "Adam nerede?"
+    ],
+    [
+      "Lina",
+      "He is at the entrance.",
+      "Girişte."
+    ]
+  ],
+  "vocabulary": [
+    [
+      "drawer",
+      "çekmece",
+      "The ruler is in the drawer.",
+      "Cetvel çekmecenin içinde.",
+      "/drɔr/"
+    ],
+    [
+      "entrance",
+      "giriş",
+      "Wait at the entrance.",
+      "Girişte bekle.",
+      "/ˈɛntrəns/"
+    ],
+    [
+      "surface",
+      "yüzey",
+      "Put it on a flat surface.",
+      "Onu düz bir yüzeye koy.",
+      "/ˈsɜrfəs/"
+    ],
+    [
+      "ceiling",
+      "tavan",
+      "There is a light on the ceiling.",
+      "Tavanda bir lamba var.",
+      "/ˈsilɪŋ/"
+    ],
+    [
+      "corner",
+      "köşe",
+      "The chair is in the corner of the room.",
+      "Sandalye odanın köşesinde.",
+      "/ˈkɔrnər/"
+    ],
+    [
+      "gate",
+      "giriş kapısı",
+      "Meet us at the gate.",
+      "Bizimle giriş kapısında buluş.",
+      "/ɡeɪt/"
+    ]
+  ],
+  "practice": {
+    "question": "The coins are inside a closed box. They are ___ the box.",
+    "options": [
+      "at",
+      "on",
+      "in"
+    ],
+    "correct": 2,
+    "explanation": "Kapalı kutunun içi için in gerekir."
+  },
+  "extra": [
+    {
+      "question": "The picture hangs ___ the wall.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "correct": 1,
+      "explanation": "Duvar yüzeyine asılı resim için on kullanılır."
+    },
+    {
+      "question": "Evdeyim.",
+      "options": [
+        "I am at home.",
+        "I am on home.",
+        "I am in home."
+      ],
+      "correct": 0,
+      "explanation": "At home yerleşik bir İngilizce ifadedir."
+    }
+  ],
+  "task": "Odanı incele. Bir yüzeyde, bir kutunun içinde ve bir buluşma noktasında bulunan nesne veya kişileri anlatan beş cümle yaz. Where is/are ile iki soru oluştur."
 }
 });
 
@@ -8409,6 +8639,124 @@ const books=[
       ],
       "correct": 2,
       "explanation": "Nora ilk sayfayı bitirince Leo elini kaldırıp sonraki sayfayı okur."
+    }
+  ]
+},
+{
+  "id": "chapter-41",
+  "title": "A Date on the Calendar",
+  "titleTr": "Takvimde Bir Tarih",
+  "paragraphs": [
+    [
+      "On Monday morning, Rose brings a big calendar to the library. She wants to plan a book sale for the children. Lina looks at the calendar and points to Saturday. The library is open that day, but there is a music class at nine. They decide to start the sale at eleven. Ada writes the time on a piece of yellow paper. She wants to put the paper near the blue door.",
+      "Pazartesi sabahı Rose kütüphaneye büyük bir takvim getirir. Çocuklar için bir kitap satışı planlamak ister. Lina takvime bakar ve cumartesiyi gösterir. Kütüphane o gün açıktır ama saat dokuzda müzik dersi vardır. Satışı saat on birde başlatmaya karar verirler. Ada saati sarı bir kâğıda yazar. Kâğıdı mavi kapının yanına koymak ister."
+    ],
+    [
+      "Leo has an idea. He wants to make a small clock from paper for the sign. He draws two hands and twelve numbers. Then he checks the date with Rose. The sale is on the first Saturday in June. Leo writes the date under the clock. In the afternoon, Nora calls the library. Lina tells her about the sale. Nora says she can come at noon and bring some books.",
+      "Leo'nun bir fikri vardır. Duyuru için kâğıttan küçük bir saat yapmak ister. Akrep ile yelkovanı ve on iki sayı çizer. Sonra tarihi Rose ile kontrol eder. Satış haziranın ilk cumartesi günü yapılacaktır. Leo tarihi saatin altına yazar. Öğleden sonra Nora kütüphaneyi arar. Lina ona satıştan bahseder. Nora öğle vakti gelebileceğini ve birkaç kitap getirebileceğini söyler."
+    ]
+  ],
+  "words": [
+    [
+      "calendar",
+      "takvim"
+    ],
+    [
+      "sale",
+      "satış"
+    ],
+    [
+      "decide",
+      "karar vermek"
+    ],
+    [
+      "sign",
+      "duyuru, tabela"
+    ],
+    [
+      "noon",
+      "öğle vakti"
+    ]
+  ],
+  "question": {
+    "prompt": "What time does the sale start?",
+    "options": [
+      "At nine.",
+      "At eleven.",
+      "At noon."
+    ],
+    "answer": 1,
+    "why": "Müzik dersi dokuzda olduğu için satışın on birde başlamasına karar verirler."
+  },
+  "extra": [
+    {
+      "question": "When is the sale?",
+      "options": [
+        "On the first Saturday in June.",
+        "On Monday.",
+        "In July."
+      ],
+      "correct": 0,
+      "explanation": "Leo tarihi kontrol eder: haziranın ilk cumartesi günü."
+    }
+  ]
+},
+{
+  "id": "chapter-42",
+  "title": "The Missing Price Cards",
+  "titleTr": "Kayıp Fiyat Kartları",
+  "paragraphs": [
+    [
+      "On Tuesday, Adam comes to the library with a box of books for the sale. He puts the box on a long table near the entrance. Rose asks him to find the price cards. Adam opens a drawer, but there are only pens inside it. He looks on the shelf next to the window. There are three empty cups and a small plant, but no cards. He asks Ada for help.",
+      "Salı günü Adam, satış için bir kutu kitapla kütüphaneye gelir. Kutuyu girişin yakınındaki uzun masanın üzerine koyar. Rose ondan fiyat kartlarını bulmasını ister. Adam bir çekmece açar ama içinde yalnızca kalemler vardır. Pencerenin yanındaki rafa bakar. Üç boş fincan ve küçük bir bitki vardır ama kart yoktur. Ada'dan yardım ister."
+    ],
+    [
+      "Ada remembers the brown bag from Friday. She calls Nora and asks about the cards. Nora says there is a green envelope in the bag. Adam finds the bag in the cupboard and opens the envelope. The cards are there! Ada puts one card on each pile of books. Adam makes a new place for the empty envelope in the drawer. Now everyone knows where to look for it next time.",
+      "Ada cuma günkü kahverengi çantayı hatırlar. Nora'yı arar ve kartları sorar. Nora çantanın içinde yeşil bir zarf olduğunu söyler. Adam çantayı dolapta bulur ve zarfı açar. Kartlar oradadır! Ada her kitap yığınının üzerine bir kart koyar. Adam boş zarf için çekmecede yeni bir yer ayırır. Artık herkes bir dahaki sefere onu nerede arayacağını bilir."
+    ]
+  ],
+  "words": [
+    [
+      "price",
+      "fiyat"
+    ],
+    [
+      "drawer",
+      "çekmece"
+    ],
+    [
+      "envelope",
+      "zarf"
+    ],
+    [
+      "cupboard",
+      "dolap"
+    ],
+    [
+      "pile",
+      "yığın"
+    ]
+  ],
+  "question": {
+    "prompt": "Where are the price cards?",
+    "options": [
+      "On the shelf.",
+      "In a green envelope.",
+      "Under the table."
+    ],
+    "answer": 1,
+    "why": "Nora'nın söylediği yeşil zarfın içinde fiyat kartları bulunur."
+  },
+  "extra": [
+    {
+      "question": "What does Ada put on each pile of books?",
+      "options": [
+        "A cup.",
+        "A pen.",
+        "A price card."
+      ],
+      "correct": 2,
+      "explanation": "Ada her kitap yığınının üzerine bir fiyat kartı koyar."
     }
   ]
 }
