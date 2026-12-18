@@ -2258,3 +2258,64 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-18.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-25",
+  "title": "Zaman ve yer edatları",
+  "goal": "Saat, gün ve ayı ayırt et; nesnelerin nerede olduğunu anlat.",
+  "example": [
+    "Meet me at the gate on Friday.",
+    "Cuma günü giriş kapısında benimle buluş."
+  ],
+  "lessons": [
+    46,
+    47
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "The course begins ___ September.",
+      "options": [
+        "at",
+        "in",
+        "on"
+      ],
+      "correct": 1,
+      "explanation": "September bir aydır ve aylarla in kullanılır."
+    },
+    {
+      "kind": "choose",
+      "question": "Anahtarlar çekmecenin içinde.",
+      "options": [
+        "The keys are in the drawer.",
+        "The keys are on the drawer.",
+        "The keys are at the drawer."
+      ],
+      "correct": 0,
+      "explanation": "Kapalı bir alanın içi in ile anlatılır."
+    },
+    {
+      "kind": "reply",
+      "question": "Where shall we meet?",
+      "options": [
+        "In July.",
+        "At half past six.",
+        "At the main entrance."
+      ],
+      "correct": 2,
+      "explanation": "Where yer sorusudur; giriş konumu uygun cevaptır."
+    },
+    {
+      "kind": "meaning",
+      "question": "The lesson is on Wednesday morning. ne demek?",
+      "options": [
+        "Ders çarşamba akşamı.",
+        "Ders çarşamba sabahı.",
+        "Ders her sabah."
+      ],
+      "correct": 1,
+      "explanation": "Belirli günün sabahını on Wednesday morning ifade eder."
+    }
+  ]
+});

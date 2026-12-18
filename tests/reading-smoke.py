@@ -59,6 +59,31 @@ with sync_playwright() as p:
  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
  page.get_by_role("button",name="Kitaplık",exact=False).click()
  expect(page.get_by_role("article").filter(has_text="The Blue Bag")).to_be_visible()
+ page.get_by_role("article").filter(has_text="Mavi Kapılı Kütüphane").get_by_role("button",name="Kitabı aç").click()
+ for index,title,en,tr,action in [
+  ("40","A Date on the Calendar","On Monday morning","Pazartesi sabahı","tap"),
+  ("41","The Missing Price Cards","on a long table","uzun masanın üzerine","Enter"),
+ ]:
+  page.locator("#bookChapterSelect").select_option(index)
+  expect(page.locator("#bookChapterHeading")).to_have_text(title)
+  expect(page.locator("button.ee-phrase")).to_have_count(8)
+  phrase=page.get_by_role("button",name=en,exact=True)
+  counterpart=page.locator("[lang=tr]").get_by_role("button",name=tr,exact=True,include_hidden=True)
+  expect(counterpart).to_be_hidden()
+  if action=="tap":
+   phrase.tap()
+  else:
+   phrase.press(action)
+   expect(phrase).to_be_focused()
+  expect(counterpart).to_be_visible()
+  expect(counterpart).to_have_attribute("aria-pressed","true")
+  expect(page.locator("[data-ee-status]")).to_have_text(en+" = "+tr)
+  page.locator("#bookAudio").click()
+  assert en in page.evaluate("lastRead") and "[" not in page.evaluate("lastRead")
+  page.locator("[data-ee-fallback]").first.click()
+  expect(counterpart).to_be_hidden()
+  expect(phrase).to_have_attribute("aria-pressed","false")
+ page.get_by_role("button",name="Kitaplığa dön").click()
  page.get_by_role("article").filter(has_text="The Morning Bench").get_by_role("button",name="Kitabı aç").click()
  expect(page.locator("#bookChapterHeading")).to_have_text("The Little Note")
  page.locator("#bookChapterSelect").select_option("1")

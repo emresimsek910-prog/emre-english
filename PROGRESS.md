@@ -1,19 +1,26 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-17 (Türkiye)
+Son kaynak denetimi: 2026-12-18 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 46 | 100 | 3 | 20 | 46 | 2000 | 3 |
+| A1 | 48 | 100 | 3 | 20 | 48 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **71** | **600** | **8** | **120** | **61** | **12.000** | **18** |
+| **TOPLAM** | **73** | **600** | **8** | **120** | **63** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-18
+- Okuma düzeltmesi: 41 ve 42. bölümlere dörder dokunulabilir İngilizce–Türkçe ifade eşleşmesi eklendi. Öykü ve seslendirme metni aynı kaldı. Okuyucu v9, PWA önbelleği v25.
+- A1-46…A1-47: zaman ve yer edatları (at/on/in); 12 iki dilli diyalog satırı, 12 örnekli Amerikan IPA girdisi, 6 açıklamalı soru, 2 üretim görevi.
+- Mavi Kapılı Kütüphane 41–42: 284 İngilizce kelime, tam Türkçe çeviri, 10 kelime açıklaması ve 4 okuma sorusu; 42/100 bölüm. 100 bölümlük tamamlanmış kitap: 0/120.
+- 1 yeni ünite, 4 mini soru; toplam 40 ünite, 160 mini soru. PWA v24, katalog v23; eski kimlikler korunur. PR #18 kalite kontrolü başarılı. Yeni paket için CI, fiziksel cihaz, ses kalitesi ve uzman incelemesi henüz doğrulanmadı.
+- Dil bilgisi başvurusu: [British Council — Prepositions of time](https://learnenglish.britishcouncil.org/grammar/a1-a2-grammar/prepositions-of-time-at-in-on) ve [Prepositions of place](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/prepositions-place). Tüm yeni örnekler ve hikâyeler özgün.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-17
 - A1-44…A1-45: postane ve tarz zarfları; 12 iki dilli diyalog satırı, 12 örnekli Amerikan IPA girdisi, 6 açıklamalı soru, 2 üretim görevi.
