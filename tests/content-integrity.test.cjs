@@ -367,3 +367,17 @@ for(const [id,first,last] of [
 }
 assert.equal(details["A1-46"].practice.options[details["A1-46"].practice.correct],"at");
 assert.equal(details["A1-47"].practice.options[details["A1-47"].practice.correct],"in");
+
+for(let i=48;i<50;i++)assert.ok(details["A1-"+i]);
+assert.ok(blueDoor.chapters.length>=44);
+for(const id of ["chapter-43","chapter-44"]){
+ const chapter=blueDoor.chapters.find(ch=>ch.id===id);
+ assert.ok(chapter);
+ const reader=globalThis.EEReader;
+ const pairs=reader.legacyBookPairs(chapter);
+ assert.deepEqual(JSON.parse(JSON.stringify(pairs.map(row=>row.map(reader.decode)))),JSON.parse(JSON.stringify(chapter.paragraphs)));
+ assert.deepEqual(Array.from(pairs,row=>reader.analyze(row).groups.size),[2,2]);
+ assert.equal([...reader.renderPairs(pairs).matchAll(/data-ee-pair=/g)].length,8);
+}
+assert.equal(details["A1-48"].practice.options[details["A1-48"].practice.correct],"is carrying");
+assert.equal(details["A1-49"].practice.options[details["A1-49"].practice.correct],"children");

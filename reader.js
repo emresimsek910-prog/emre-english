@@ -1047,6 +1047,8 @@ legacyBookWords["chapter-42"]=[
  [["on a long table","uzun masanın üzerine"],["near the entrance","girişin yakınındaki"]],
  [["a green envelope","yeşil bir zarf"],["in the cupboard","dolapta"]]
 ];
+legacyBookWords["chapter-43"]=[[["as usual","her zamanki gibi"],["the wrong time","yanlış saat"]],[["at the moment","şu anda"],["by the blue door","mavi kapının yanına"]]];
+legacyBookWords["chapter-44"]=[[["six children","altı çocuk"],["four empty boxes","dört boş kutu"]],[["six labels","altı etiket"],["a small paper bookmark","küçük bir kâğıt kitap ayracı"]]];
 const RX=/\[(\d{1,2}):([^\]\r\n]+)\]/g;
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const decode=s=>String(s).replace(RX,(_,id,txt)=>txt);

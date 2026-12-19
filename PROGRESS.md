@@ -1,19 +1,26 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-18 (Türkiye)
+Son kaynak denetimi: 2026-12-19 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 48 | 100 | 3 | 20 | 48 | 2000 | 3 |
+| A1 | 50 | 100 | 3 | 20 | 50 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **73** | **600** | **8** | **120** | **63** | **12.000** | **18** |
+| **TOPLAM** | **75** | **600** | **8** | **120** | **65** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-19
+- A1-48…A1-49: alışkanlık/şu an ayrımı, düzenli ve düzensiz çoğullar; 12 iki dilli diyalog satırı, 12 IPA kaydı, 6 açıklamalı soru, 2 üretim görevi.
+- Mavi Kapılı Kütüphane 43–44: 321 İngilizce kelime, tam Türkçe çeviri, 10 kelime açıklaması, 4 okuma sorusu, 8 dokunulabilir ifade eşleşmesi; 44/100 bölüm. Tamamlanmış 100 bölümlük kitap: 0/120.
+- 1 ünite, 4 mini soru; toplam 41 ünite, 164 mini soru. PWA v26, katalog v24, okuyucu v10. Eski kimlikler korunur.
+- PR #19 CI başarılı. Yeni CI, fiziksel iPhone, ses kalitesi ve pedagojik uzman incelemesi henüz doğrulanmadı.
+- Dil bilgisi: [British Council — Present simple](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple) ve [Present continuous](https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-continuous). Yeni metinler özgündür.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-18
 - Okuma düzeltmesi: 41 ve 42. bölümlere dörder dokunulabilir İngilizce–Türkçe ifade eşleşmesi eklendi. Öykü ve seslendirme metni aynı kaldı. Okuyucu v9, PWA önbelleği v25.
@@ -162,7 +169,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 71 yapılandırılmış ders ve kelime listeleri
+- [x] 75 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -183,8 +190,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-44 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 39. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-50 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 45. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 

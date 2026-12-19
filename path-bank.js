@@ -2319,3 +2319,64 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-19.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-26",
+  "title": "Alışkanlıklar, şu an ve çoğullar",
+  "goal": "Şu an yapılan işi alışkanlıktan ayır ve düzensiz çoğul isimlerle sayıları anlat.",
+  "example": [
+    "She usually reads at home. Today she is reading with two children.",
+    "Genellikle evde kitap okur. Bugün iki çocukla kitap okuyor."
+  ],
+  "lessons": [
+    48,
+    49
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "My brother ___ to school every morning.",
+      "options": [
+        "walk",
+        "walking",
+        "walks"
+      ],
+      "correct": 2,
+      "explanation": "Every morning alışkanlığı gösterir; my brother üçüncü tekil kişidir."
+    },
+    {
+      "kind": "reply",
+      "question": "What are the children doing now?",
+      "options": [
+        "They are drawing pictures.",
+        "They draw every Friday.",
+        "They are six years old."
+      ],
+      "correct": 0,
+      "explanation": "Soru şu anda yapılan eylemi sorar; are drawing uygun yanıttır."
+    },
+    {
+      "kind": "choose",
+      "question": "Üç kişinin yardıma ihtiyacı var.",
+      "options": [
+        "Three person need help.",
+        "Three people need help.",
+        "Three peoples needs help."
+      ],
+      "correct": 1,
+      "explanation": "Person gündelik dilde people biçiminde çoğul olur; need yalın kalır."
+    },
+    {
+      "kind": "meaning",
+      "question": "Those women are carrying boxes. ne demek?",
+      "options": [
+        "Bu kadın bir kutu taşıyor.",
+        "Şu adamlar kitap okuyor.",
+        "Şu kadınlar kutu taşıyor."
+      ],
+      "correct": 2,
+      "explanation": "Those ve women çoğuldur, are carrying şu anda taşımakta olduklarını anlatır."
+    }
+  ]
+});
