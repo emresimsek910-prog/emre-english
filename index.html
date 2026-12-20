@@ -98,8 +98,8 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 <footer>EMRE ENGLISH · Your personal English journey</footer>
 
 <script src="./exam-bank.js?v=8"></script>
-<script src="./reader.js?v=10"></script>
-<script src="./path-bank.js?v=24"></script>
+<script src="./reader.js?v=11"></script>
+<script src="./path-bank.js?v=25"></script>
 <script src="./pathway.js?v=11"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
@@ -172,7 +172,9 @@ A1:[
 ["When is it?","Zaman edatları: at, on, in","At nine, on Monday, in June. Saat, gün ve ayı ayırt et; next Monday önünde edat kullanma.","calendar","takvim","Look at the calendar."],
 ["Where is it exactly?","Yer edatları: at, on, in","In the drawer çekmece içini, on the desk yüzeyi, at the entrance konum noktasını anlatır.","drawer","çekmece","The key is in the drawer."],
 ["Every day or right now?","Geniş zaman ve şimdiki zaman farkı","I read every day. I am reading now. Alışkanlık ve süren eylemi farklı yapılarla anlat.","visitor","ziyaretçi","A visitor is waiting."],
-["One child, two children","Düzenli ve düzensiz çoğullar","One child, two children. One city, two cities. Sayı ve çoğul isim uyumunu öğren.","children","çocuklar","There are two children."]
+["One child, two children","Düzenli ve düzensiz çoğullar","One child, two children. One city, two cities. Sayı ve çoğul isim uyumunu öğren.","children","çocuklar","There are two children."],
+["Have you got a spare pen?","Have got ve has got ile sahiplik","I've got a pen. Has she got a bag? Have got ile şimdiki sahipliği anlat.","spare","yedek","I've got a spare pen."],
+["How often do you read?","Sıklık zarfları ve sıklık soruları","I often read. I am usually ready. How often do you read? Sıklık zarfını doğru konuma yerleştir.","rarely","nadiren","I rarely take a taxi."]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -6045,7 +6047,235 @@ Object.assign(lessonDetails, {
       }
     ],
     "task": "Beş tekil-çoğul isim çifti yaz. Child, woman ve foot kelimelerinin çoğuluyla üç cümle kur. This ve these ile iki nesne göster."
-  }
+  },
+  "A1-50": {
+  "objective": "Have got ve has got ile mevcut eşyaları ve kişisel özellikleri anlat, soru sor ve kısa yanıt ver.",
+  "explanation": "Have got ve has got şimdiki zamanda sahipliği anlatabilir: I've got a spare key (Yedek anahtarım var). She's got a red bag (Kırmızı bir çantası var). Konuşma dilinde özellikle Britanya İngilizcesinde yaygındır. I have a spare key de aynı sahiplik anlamını verir. İki kalıbın soru ve olumsuz biçimlerini karıştırma: Have you got a key? / Do you have a key? Bu ders geçmişteki sahipliği anlatmaz; onun için had kullanılır.",
+  "grammar": "I/you/we/they + have got; he/she/it + has got. Olumsuz: haven't got / hasn't got. Soru: Have/Has + özne + got? Kısa cevap: Yes, I have. / No, she hasn't. Yalın have ile: Does he have a pen? He doesn't have a pen. Yanlış: Does he has got a pen? Doğru: Has he got a pen? He's got ifadesinde 's, has kısaltmasıdır.",
+  "dialogue": [
+    [
+      "Rose",
+      "Have we got enough change for the sale?",
+      "Satış için yeterince bozuk paramız var mı?"
+    ],
+    [
+      "Adam",
+      "Yes, we've got ten coins.",
+      "Evet, on madeni paramız var."
+    ],
+    [
+      "Rose",
+      "Has Lina got the cash box?",
+      "Para kutusu Lina'da mı?"
+    ],
+    [
+      "Adam",
+      "No, she hasn't. I've got it.",
+      "Hayır. Bende."
+    ],
+    [
+      "Rose",
+      "Have you got a spare pen?",
+      "Yedek kalemin var mı?"
+    ],
+    [
+      "Adam",
+      "Yes, I have. Here you are.",
+      "Evet, var. Buyur."
+    ]
+  ],
+  "vocabulary": [
+    [
+      "spare",
+      "yedek",
+      "I've got a spare key.",
+      "Yedek anahtarım var.",
+      "/spɛr/"
+    ],
+    [
+      "change",
+      "bozuk para",
+      "Have you got any change?",
+      "Hiç bozuk paran var mı?",
+      "/tʃeɪndʒ/"
+    ],
+    [
+      "coin",
+      "madeni para",
+      "She's got three coins.",
+      "Üç madeni parası var.",
+      "/kɔɪn/"
+    ],
+    [
+      "cash box",
+      "para kutusu",
+      "The cash box is on the desk.",
+      "Para kutusu masanın üzerinde.",
+      "/ˈkæʃ bɑks/"
+    ],
+    [
+      "enough",
+      "yeterli",
+      "We've got enough paper.",
+      "Yeterince kâğıdımız var.",
+      "/ɪˈnʌf/"
+    ],
+    [
+      "empty",
+      "boş",
+      "The bag is empty.",
+      "Çanta boş.",
+      "/ˈɛmpti/"
+    ]
+  ],
+  "practice": {
+    "question": "Has your sister ___ a bicycle?",
+    "options": [
+      "have",
+      "got",
+      "gets"
+    ],
+    "correct": 1,
+    "explanation": "Has ile kurulan sahiplik sorusunda özneden sonra got gelir."
+  },
+  "extra": [
+    {
+      "question": "Onun (erkek) yedek anahtarı yok.",
+      "options": [
+        "He haven't got a spare key.",
+        "He doesn't has a spare key.",
+        "He hasn't got a spare key."
+      ],
+      "correct": 2,
+      "explanation": "He ile has kullanılır; olumsuz kısaltma hasn't biçimindedir."
+    },
+    {
+      "question": "Have you got a ruler? — Yes, ___.",
+      "options": [
+        "I have",
+        "I do got",
+        "I am"
+      ],
+      "correct": 0,
+      "explanation": "Have got sorusunun kısa olumlu cevabında have kullanılır."
+    }
+  ],
+  "task": "Çantandaki dört eşyayı have got ile anlat. Bir arkadaşına iki sahiplik sorusu yaz, birine olumlu diğerine olumsuz kısa cevap ver. Cümlelerini sesli oku."
+},
+  "A1-51": {
+  "objective": "Sıklık zarflarını geniş zamanda doğru konuma yerleştir ve How often sorusuna yanıt ver.",
+  "explanation": "Always her zaman, usually genellikle, often sık sık, sometimes bazen, rarely nadiren ve never hiçbir zaman anlamına gelir. Bunlar kesin yüzdeler değil, bir işin ne sıklıkla yapıldığını anlatan sözcüklerdir. I often walk to the library (Kütüphaneye sık sık yürürüm). Be fiiliyle: The library is usually quiet (Kütüphane genellikle sessizdir). How often do you read? sorusuna twice a week gibi bir sıklık ifadesiyle de cevap verebilirsin.",
+  "grammar": "Ana fiilden önce: She often reads. Am/is/are sonrasında: She is often busy. Sometimes cümlenin başında da olabilir: Sometimes I take the bus. Never zaten olumsuz anlam taşır: I never drive (Hiç araba kullanmam); I don't never drive standart İngilizcede bu anlam için kullanılmaz. Soru: How often + do/does + özne + yalın fiil? How often does he visit? Once a day günde bir, twice a week haftada iki kez.",
+  "dialogue": [
+    [
+      "Nora",
+      "How often do you visit the library?",
+      "Kütüphaneye ne sıklıkla gidersin?"
+    ],
+    [
+      "Leo",
+      "I usually come twice a week.",
+      "Genellikle haftada iki kez gelirim."
+    ],
+    [
+      "Nora",
+      "Is it always quiet here?",
+      "Burası her zaman sessiz mi?"
+    ],
+    [
+      "Leo",
+      "No, it is sometimes noisy on Saturdays.",
+      "Hayır, cumartesileri bazen gürültülü olur."
+    ],
+    [
+      "Nora",
+      "Do you ever come on Sundays?",
+      "Pazar günleri hiç gelir misin?"
+    ],
+    [
+      "Leo",
+      "No, I never come on Sundays. It's closed.",
+      "Hayır, pazar günleri hiç gelmem. Kapalı."
+    ]
+  ],
+  "vocabulary": [
+    [
+      "always",
+      "her zaman",
+      "I always carry a pen.",
+      "Her zaman kalem taşırım.",
+      "/ˈɔlweɪz/"
+    ],
+    [
+      "often",
+      "sık sık",
+      "We often read together.",
+      "Sık sık birlikte kitap okuruz.",
+      "/ˈɔfən/"
+    ],
+    [
+      "sometimes",
+      "bazen",
+      "She sometimes takes the bus.",
+      "Bazen otobüse biner.",
+      "/ˈsʌmtaɪmz/"
+    ],
+    [
+      "rarely",
+      "nadiren",
+      "He rarely buys coffee.",
+      "Nadiren kahve satın alır.",
+      "/ˈrɛrli/"
+    ],
+    [
+      "never",
+      "hiçbir zaman",
+      "I never leave books outside.",
+      "Kitapları hiçbir zaman dışarıda bırakmam.",
+      "/ˈnɛvər/"
+    ],
+    [
+      "twice a week",
+      "haftada iki kez",
+      "We meet twice a week.",
+      "Haftada iki kez buluşuruz.",
+      "/twaɪs ə wik/"
+    ]
+  ],
+  "practice": {
+    "question": "The reading room ___ quiet in the morning.",
+    "options": [
+      "usually is",
+      "is usually",
+      "usually be"
+    ],
+    "correct": 1,
+    "explanation": "Be fiiliyle sıklık zarfı genellikle is sonrasında bulunur."
+  },
+  "extra": [
+    {
+      "question": "How often ___ your father read?",
+      "options": [
+        "do",
+        "is",
+        "does"
+      ],
+      "correct": 2,
+      "explanation": "Your father üçüncü tekil kişidir; geniş zaman sorusunda does ve yalın read kullanılır."
+    },
+    {
+      "question": "Her sabah kahve içmem demek değil, hiçbir zaman kahve içmem demek istiyorsun.",
+      "options": [
+        "I never drink coffee.",
+        "I always drink coffee.",
+        "I drink coffee every morning."
+      ],
+      "correct": 0,
+      "explanation": "Never eylemin hiçbir zaman yapılmadığını anlatır."
+    }
+  ],
+  "task": "Always, often, sometimes ve never ile dört gerçek alışkanlığını yaz. Be ile bir sıklık cümlesi ve How often ile iki soru oluştur. Soruları once veya twice içeren ifadelerle yanıtla."
+}
 });
 
 function renderAdditionalPractice(questions){
@@ -9105,6 +9335,124 @@ const books=[
       ],
       "correct": 0,
       "explanation": "Rose her çocuğa teşekkür etmek için kâğıt kitap ayracı verir."
+    }
+  ]
+},
+{
+  "id": "chapter-45",
+  "title": "The Missing Change",
+  "titleTr": "Eksik Bozuk Para",
+  "paragraphs": [
+    [
+      "On Saturday morning, Rose and Adam arrive at the library before the sale. They put a small cash box on the table. Rose opens it and looks inside. There are only three coins. She has got some paper money, but she has not got enough change. Adam checks his pockets. He has got two more coins. Lina writes the prices on a large card. The cheapest books cost one pound each. Rose is worried because the first visitors are already outside.",
+      "Cumartesi sabahı Rose ve Adam satıştan önce kütüphaneye gelirler. Masaya küçük bir para kutusu koyarlar. Rose kutuyu açar ve içine bakar. Yalnızca üç madeni para vardır. Biraz kâğıt parası vardır ama yeterince bozuk parası yoktur. Adam ceplerini kontrol eder. İki madeni parası daha vardır. Lina fiyatları büyük bir karta yazar. En ucuz kitapların tanesi bir sterlindir. Rose endişelidir çünkü ilk ziyaretçiler çoktan dışarıdadır."
+    ],
+    [
+      "Nora arrives with a cloth bag. Rose asks her if she has got any change. Nora opens a small purse and counts the coins. She gives Rose five one-pound coins in exchange for a five-pound note. Now the cash box is ready. The first customer buys a book about gardens and pays with two coins. Adam gives him the correct change. Rose smiles and opens the blue door a little wider. The sale can begin.",
+      "Nora kumaş bir çantayla gelir. Rose ona hiç bozuk parası olup olmadığını sorar. Nora küçük bir cüzdanı açar ve madeni paraları sayar. Beş sterlinlik bir banknot karşılığında Rose'a beş adet bir sterlinlik madeni para verir. Artık para kutusu hazırdır. İlk müşteri bahçelerle ilgili bir kitap satın alır ve iki madeni parayla öder. Adam ona doğru para üstünü verir. Rose gülümser ve mavi kapıyı biraz daha açar. Satış başlayabilir."
+    ]
+  ],
+  "words": [
+    [
+      "pocket",
+      "cep"
+    ],
+    [
+      "paper money",
+      "kâğıt para"
+    ],
+    [
+      "worried",
+      "endişeli"
+    ],
+    [
+      "purse",
+      "küçük cüzdan"
+    ],
+    [
+      "customer",
+      "müşteri"
+    ]
+  ],
+  "question": {
+    "prompt": "Why is Rose worried before the sale?",
+    "options": [
+      "She has no books.",
+      "She has not got enough change.",
+      "The door is broken."
+    ],
+    "answer": 1,
+    "why": "Rose satış başlamadan önce yeterli bozuk parası olmadığını fark eder."
+  },
+  "extra": [
+    {
+      "question": "What does Nora give Rose?",
+      "options": [
+        "Five one-pound coins.",
+        "A book about gardens.",
+        "Three empty bags."
+      ],
+      "correct": 0,
+      "explanation": "Nora beş sterlinlik banknot karşılığında beş adet bir sterlinlik madeni para verir."
+    }
+  ]
+},
+{
+  "id": "chapter-46",
+  "title": "A Saturday for Readers",
+  "titleTr": "Okurlar İçin Bir Cumartesi",
+  "paragraphs": [
+    [
+      "The library is usually quiet on Saturday mornings, but today many people come to the sale. A man buys a book for his daughter. He tells Leo that they often read together after dinner. A woman looks at the travel books. She rarely travels now, but she likes pictures of other towns. Near the window, Ada helps a boy choose a book. He says he never reads long stories. Ada finds a short story with pictures and reads the first page with him.",
+      "Kütüphane cumartesi sabahları genellikle sessizdir ama bugün satışa birçok kişi gelir. Bir adam kızı için kitap satın alır. Leo'ya akşam yemeğinden sonra sık sık birlikte kitap okuduklarını söyler. Bir kadın gezi kitaplarına bakar. Artık nadiren seyahat eder ama başka kasabaların fotoğraflarını sever. Pencerenin yanında Ada bir çocuğun kitap seçmesine yardım eder. Çocuk hiçbir zaman uzun hikâyeler okumadığını söyler. Ada resimli kısa bir hikâye bulur ve ilk sayfayı onunla birlikte okur."
+    ],
+    [
+      "At noon, Lina brings a jug of water and some cups. She asks the visitors how often they come to the library. Some people come once a month. Others come every week. The boy says that he wants to come again next Saturday. Ada shows him a card with the opening hours. Before he leaves, he buys the short story with his own money. At the end of the sale, Rose puts the remaining books back on the shelves. She writes the number of books they sold in her notebook.",
+      "Öğle vakti Lina bir sürahi su ve birkaç bardak getirir. Ziyaretçilere kütüphaneye ne sıklıkla geldiklerini sorar. Bazı insanlar ayda bir kez gelir. Diğerleri her hafta gelir. Çocuk gelecek cumartesi tekrar gelmek istediğini söyler. Ada ona açılış saatlerinin yazılı olduğu bir kart gösterir. Ayrılmadan önce kısa hikâyeyi kendi parasıyla satın alır. Satışın sonunda Rose kalan kitapları raflara geri koyar. Sattıkları kitapların sayısını defterine yazar."
+    ]
+  ],
+  "words": [
+    [
+      "travel",
+      "seyahat etmek"
+    ],
+    [
+      "choose",
+      "seçmek"
+    ],
+    [
+      "jug",
+      "sürahi"
+    ],
+    [
+      "opening hours",
+      "açılış saatleri"
+    ],
+    [
+      "remaining",
+      "kalan"
+    ]
+  ],
+  "question": {
+    "prompt": "What kind of book does Ada find for the boy?",
+    "options": [
+      "A long travel book.",
+      "A book about gardens.",
+      "A short story with pictures."
+    ],
+    "answer": 2,
+    "why": "Çocuk uzun hikâyeler okumadığını söyler, Ada ona resimli kısa bir hikâye bulur."
+  },
+  "extra": [
+    {
+      "question": "When does the boy want to come again?",
+      "options": [
+        "Next Saturday.",
+        "Every evening.",
+        "Next Tuesday."
+      ],
+      "correct": 0,
+      "explanation": "Çocuk gelecek cumartesi tekrar gelmek istediğini söyler."
     }
   ]
 }
