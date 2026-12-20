@@ -381,3 +381,22 @@ for(const id of ["chapter-43","chapter-44"]){
 }
 assert.equal(details["A1-48"].practice.options[details["A1-48"].practice.correct],"is carrying");
 assert.equal(details["A1-49"].practice.options[details["A1-49"].practice.correct],"children");
+
+for(let i=50;i<52;i++){
+ const d=details["A1-"+i];
+ assert.ok(d.objective.length>20 && d.grammar.length>100 && d.dialogue.length===6);
+ assert.ok(d.vocabulary.length===6 && d.vocabulary.every(v=>v.length===5 && /^\/[^/]+\/$/.test(v[4])));
+ for(const x of [d.practice,...d.extra])assert.ok(x.options[x.correct]&&x.explanation);
+}
+assert.ok(blueDoor.chapters.length>=46);
+for(const id of ["chapter-45","chapter-46"]){
+ const chapter=blueDoor.chapters.find(ch=>ch.id===id);
+ assert.ok(chapter && chapter.extra.length===1);
+ const reader=globalThis.EEReader;
+ const pairs=reader.legacyBookPairs(chapter);
+ assert.deepEqual(JSON.parse(JSON.stringify(pairs.map(row=>row.map(reader.decode)))),JSON.parse(JSON.stringify(chapter.paragraphs)));
+ assert.deepEqual(Array.from(pairs,row=>reader.analyze(row).groups.size),[2,2]);
+ assert.equal([...reader.renderPairs(pairs).matchAll(/data-ee-pair=/g)].length,8);
+}
+assert.equal(details["A1-50"].practice.options[details["A1-50"].practice.correct],"got");
+assert.equal(details["A1-51"].practice.options[details["A1-51"].practice.correct],"is usually");
