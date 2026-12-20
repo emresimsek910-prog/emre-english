@@ -2380,3 +2380,64 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-20.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-27",
+  "title": "Sahiplik ve sıklık",
+  "goal": "Have got ile sahipliği ifade et ve How often sorularıyla alışkanlıkları anlat.",
+  "example": [
+    "I've got a library card. I often borrow books.",
+    "Kütüphane kartım var. Sık sık ödünç kitap alırım."
+  ],
+  "lessons": [
+    50,
+    51
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "Our teacher ___ got a new dictionary.",
+      "options": [
+        "have",
+        "has",
+        "does"
+      ],
+      "correct": 1,
+      "explanation": "Our teacher tekil öznedir; has got gerekir."
+    },
+    {
+      "kind": "reply",
+      "question": "Has Leo got a notebook?",
+      "options": [
+        "Yes, he is.",
+        "Yes, he does got.",
+        "Yes, he has."
+      ],
+      "correct": 2,
+      "explanation": "Has got sorusunda kısa cevap has ile kurulur."
+    },
+    {
+      "kind": "choose",
+      "question": "Ben genellikle erkenden hazırım.",
+      "options": [
+        "I am usually ready early.",
+        "I usually am be ready early.",
+        "I usually ready early."
+      ],
+      "correct": 0,
+      "explanation": "Be fiili am sonrasında usually kullanılır."
+    },
+    {
+      "kind": "meaning",
+      "question": "We meet once a month. ne demek?",
+      "options": [
+        "Her gün buluşuruz.",
+        "Ayda bir kez buluşuruz.",
+        "Haftada iki kez buluşuruz."
+      ],
+      "correct": 1,
+      "explanation": "Once a month ayda bir kez anlamına gelir."
+    }
+  ]
+});
