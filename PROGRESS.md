@@ -1,19 +1,26 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-19 (Türkiye)
+Son kaynak denetimi: 2026-12-20 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 50 | 100 | 3 | 20 | 50 | 2000 | 3 |
+| A1 | 52 | 100 | 3 | 20 | 52 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **75** | **600** | **8** | **120** | **65** | **12.000** | **18** |
+| **TOPLAM** | **77** | **600** | **8** | **120** | **67** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-20
+- A1-50…A1-51: have got/has got, sıklık zarfları ve How often; 12 iki dilli diyalog satırı, 12 IPA kaydı, 6 açıklamalı soru, 2 üretim görevi.
+- Mavi Kapılı Kütüphane 45–46: 329 İngilizce kelime, tam Türkçe çeviri, 10 kelime açıklaması, 4 okuma sorusu, 8 ifade eşleşmesi; 46/100 bölüm. Tamamlanmış 100 bölümlük kitap 0/120.
+- 1 yeni ünite, 4 mini soru; toplam 42 ünite, 168 mini soru. PWA v27, katalog v25, okuyucu v11. Eski kimlikler ve kayıtlar korunur.
+- PR #20 GitHub Actions başarılı. Yeni içerik yapısı ve eşleşmeler ön kontrolden geçti; bu paketin CI, fiziksel iPhone, ses kalitesi ve uzman incelemesi ayrıca doğrulanmalıdır.
+- Dil bilgisi: [British Council — Have got](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/present-simple-have-got), [How often](https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/how-often). Örnekler ve öyküler özgündür.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-19
 - A1-48…A1-49: alışkanlık/şu an ayrımı, düzenli ve düzensiz çoğullar; 12 iki dilli diyalog satırı, 12 IPA kaydı, 6 açıklamalı soru, 2 üretim görevi.
@@ -169,7 +176,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 75 yapılandırılmış ders ve kelime listeleri
+- [x] 77 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -190,8 +197,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-50 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 45. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-52 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 47. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 
