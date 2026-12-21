@@ -98,8 +98,8 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 <footer>EMRE ENGLISH · Your personal English journey</footer>
 
 <script src="./exam-bank.js?v=8"></script>
-<script src="./reader.js?v=11"></script>
-<script src="./path-bank.js?v=25"></script>
+<script src="./reader.js?v=12"></script>
+<script src="./path-bank.js?v=26"></script>
 <script src="./pathway.js?v=11"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
@@ -174,7 +174,9 @@ A1:[
 ["Every day or right now?","Geniş zaman ve şimdiki zaman farkı","I read every day. I am reading now. Alışkanlık ve süren eylemi farklı yapılarla anlat.","visitor","ziyaretçi","A visitor is waiting."],
 ["One child, two children","Düzenli ve düzensiz çoğullar","One child, two children. One city, two cities. Sayı ve çoğul isim uyumunu öğren.","children","çocuklar","There are two children."],
 ["Have you got a spare pen?","Have got ve has got ile sahiplik","I've got a pen. Has she got a bag? Have got ile şimdiki sahipliği anlat.","spare","yedek","I've got a spare pen."],
-["How often do you read?","Sıklık zarfları ve sıklık soruları","I often read. I am usually ready. How often do you read? Sıklık zarfını doğru konuma yerleştir.","rarely","nadiren","I rarely take a taxi."]
+["How often do you read?","Sıklık zarfları ve sıklık soruları","I often read. I am usually ready. How often do you read? Sıklık zarfını doğru konuma yerleştir.","rarely","nadiren","I rarely take a taxi."],
+["This, that, these, those","Yakın ve uzak nesneler","This book, that book, these books, those books. Yakınlığı ve tekil-çoğul ayrımını öğren.","these","bunlar, bu","These books are mine."],
+["What did you find?","Geçmiş zamanda ayrıntılı sorular","Where did you go? Who helped you? Did ile yalın fiil kullan; be ve özne sorularını ayırt et.","where","nerede, nereye","Where did you find it?"]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -6275,6 +6277,474 @@ Object.assign(lessonDetails, {
     }
   ],
   "task": "Always, often, sometimes ve never ile dört gerçek alışkanlığını yaz. Be ile bir sıklık cümlesi ve How often ile iki soru oluştur. Soruları once veya twice içeren ifadelerle yanıtla."
+},
+  "A1-52": {
+  "objective": "Yakın ve uzak nesneleri this, that, these, those ile göster; tekil ve çoğul sorulara yanıt ver.",
+  "explanation": "Elindeki tek bir defteri this notebook (bu defter), uzaktaki tek bir defteri that notebook (şu/o defter) diye gösterebilirsin. Yakındaki birkaç defter these notebooks, uzaktakiler those notebooks olur. Yakınlık konuşanın bakış açısına bağlıdır. İsim zaten biliniyorsa kelimeyi tek başına da kullan: These are mine (Bunlar benim).",
+  "grammar": "This/that + tekil isim; these/those + çoğul isim. Tekil be ile is, çoğul be ile are kullan: Is this your ticket? Are those your tickets? İsim önünde this a book değil, this book kullanılır. This is a book ise tam cümledir. What is that? tek bir nesnenin, What are those? birden fazla nesnenin ne olduğunu sorar.",
+  "dialogue": [
+    [
+      "Lina",
+      "Are these cards for the new shelf?",
+      "Bu kartlar yeni raf için mi?"
+    ],
+    [
+      "Adam",
+      "Yes, these are the small cards.",
+      "Evet, bunlar küçük kartlar."
+    ],
+    [
+      "Lina",
+      "What is that box near the door?",
+      "Kapının yanındaki şu kutu nedir?"
+    ],
+    [
+      "Adam",
+      "That is a box of old maps.",
+      "O, eski haritalarla dolu bir kutu."
+    ],
+    [
+      "Lina",
+      "Are those maps for sale?",
+      "Şu haritalar satılık mı?"
+    ],
+    [
+      "Adam",
+      "No, they are for the reading room.",
+      "Hayır, onlar okuma odası için."
+    ]
+  ],
+  "vocabulary": [
+    [
+      "this",
+      "bu",
+      "This card is mine.",
+      "Bu kart benim.",
+      "/ðɪs/"
+    ],
+    [
+      "that",
+      "şu, o",
+      "That shelf is empty.",
+      "Şu raf boş.",
+      "/ðæt/"
+    ],
+    [
+      "these",
+      "bunlar, bu",
+      "These maps are new.",
+      "Bu haritalar yeni.",
+      "/ðiz/"
+    ],
+    [
+      "those",
+      "şunlar, şu",
+      "Those bags are heavy.",
+      "Şu çantalar ağır.",
+      "/ðoʊz/"
+    ],
+    [
+      "nearby",
+      "yakında",
+      "The shop is nearby.",
+      "Dükkân yakında.",
+      "/ˌnɪrˈbaɪ/"
+    ],
+    [
+      "over there",
+      "şurada",
+      "The bus stop is over there.",
+      "Otobüs durağı şurada.",
+      "/ˈoʊvər ðɛr/"
+    ]
+  ],
+  "practice": {
+    "question": "___ keys here are mine.",
+    "options": [
+      "This",
+      "These",
+      "That"
+    ],
+    "correct": 1,
+    "explanation": "Keys çoğul, here yakınlığı belirtir; these seçilir."
+  },
+  "extra": [
+    {
+      "question": "___ clock over there is slow.",
+      "options": [
+        "Those",
+        "These",
+        "That"
+      ],
+      "correct": 2,
+      "explanation": "Clock tekil, over there uzaklığı gösterir; that kullanılır."
+    },
+    {
+      "question": "Is this your pencil? — Yes, ___.",
+      "options": [
+        "it is",
+        "they are",
+        "this are"
+      ],
+      "correct": 0,
+      "explanation": "Tekil pencil yerine it ve is ile kısa cevap verilir."
+    },
+    {
+      "question": "Şu uzaktaki sandalyeler boş.",
+      "options": [
+        "This chairs are empty.",
+        "Those chairs are empty.",
+        "That chairs is empty."
+      ],
+      "correct": 1,
+      "explanation": "Uzak ve çoğul chairs için those ve are kullanılır."
+    },
+    {
+      "question": "What ___ these?",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "correct": 2,
+      "explanation": "These çoğuldur; soru fiili are olur."
+    },
+    {
+      "question": "Elindeki bileti göster: ___ ticket is mine.",
+      "options": [
+        "This",
+        "Those",
+        "These"
+      ],
+      "correct": 0,
+      "explanation": "Elindeki tek bilet yakın ve tekildir."
+    },
+    {
+      "question": "Are those your shoes? — No, ___.",
+      "options": [
+        "it isn't",
+        "they aren't",
+        "they isn't"
+      ],
+      "correct": 1,
+      "explanation": "Shoes çoğuldur; olumsuz kısa cevap they aren't olur."
+    },
+    {
+      "question": "Hangisi doğru bir tam cümledir?",
+      "options": [
+        "These is my books.",
+        "That a pen.",
+        "This is a pen."
+      ],
+      "correct": 2,
+      "explanation": "This tekil öznedir, is gerekir; a pen yüklemin isim parçasıdır."
+    },
+    {
+      "question": "These are my glasses. ne demek?",
+      "options": [
+        "Bunlar benim gözlüklerim.",
+        "Şu benim gözlüğüm.",
+        "Bu benim kalemim."
+      ],
+      "correct": 0,
+      "explanation": "These yakın çoğul gösterir; glasses burada gözlük anlamındadır."
+    },
+    {
+      "question": "___ that building?",
+      "options": [
+        "What are",
+        "What is",
+        "What am"
+      ],
+      "correct": 1,
+      "explanation": "Building tekildir, that ile is gerekir."
+    },
+    {
+      "question": "Yakındaki iki resmi göster: I like ___ pictures.",
+      "options": [
+        "that",
+        "this",
+        "these"
+      ],
+      "correct": 2,
+      "explanation": "Pictures çoğuldur ve yakındır; these uygundur."
+    },
+    {
+      "question": "That book is expensive. cümlesinde that'in görevi nedir?",
+      "options": [
+        "Kitabı işaret eden belirleyici",
+        "Geçmiş zaman fiili",
+        "Çoğul eki"
+      ],
+      "correct": 0,
+      "explanation": "That burada book isminin hangi nesne olduğunu gösterir."
+    },
+    {
+      "question": "Tek başına kullanılmış doğru gösterme zamiri hangisi?",
+      "options": [
+        "Those is heavy.",
+        "These are heavy.",
+        "This are heavy."
+      ],
+      "correct": 1,
+      "explanation": "These isim olmadan çoğul zamir olabilir ve are alır."
+    },
+    {
+      "question": "This umbrella is wet. çoğul yakın biçimi hangisi?",
+      "options": [
+        "That umbrellas are wet.",
+        "These umbrella is wet.",
+        "These umbrellas are wet."
+      ],
+      "correct": 2,
+      "explanation": "This → these, umbrella → umbrellas, is → are dönüşür."
+    },
+    {
+      "question": "Those boxes over there are red. ne demek?",
+      "options": [
+        "Şuradaki kutular kırmızı.",
+        "Buradaki kutu kırmızı.",
+        "Şuradaki kutular boş."
+      ],
+      "correct": 0,
+      "explanation": "Those ve over there uzaklığı; boxes çoğulu ve red rengi gösterir."
+    }
+  ],
+  "task": "Yakınındaki bir ve iki nesne ile odanın öbür ucundaki bir ve iki nesneyi gösteren dört cümle yaz. Is this…? ve Are those…? sorularını sesli sorup cevapla."
+},
+  "A1-53": {
+  "objective": "Geçmiş olaylar hakkında what, where, when, why ve who ile soru sor; did ile yalın fiil ve be fiilinin farkını kullan.",
+  "explanation": "Dün ne olduğunu öğrenmek için soru sözcüğünü başa koy: Where did you go yesterday? (Dün nereye gittin?). Cevapta I went to the park (Parka gittim) gibi geçmiş fiil kullanılır. Did soru içinde zaten geçmişi gösterdiği için went değil go yazılır. Olayın zamanı için when, nedeni için why, nesne için what kullanılır. Who işi yapan kişiyi soruyorsa normal olumlu soruda did gerekmez: Who opened the window?",
+  "grammar": "Soru sözcüğü + did + özne + yalın fiil? What did she find? Yanlış: What did she found? Olumlu kısa cevap Yes, she did; olumsuz No, she didn't. Be ayrı davranır: Where were you? / Why was he late? Who + geçmiş fiil? Who called you? (Seni kim aradı?); Who did you call? (Sen kimi aradın?) sorularında arayan ve aranan kişi farklıdır.",
+  "dialogue": [
+    [
+      "Rose",
+      "Where did you put the sale notebook?",
+      "Satış defterini nereye koydun?"
+    ],
+    [
+      "Leo",
+      "I put it in the top drawer.",
+      "Onu üst çekmeceye koydum."
+    ],
+    [
+      "Rose",
+      "When did you count the money?",
+      "Parayı ne zaman saydın?"
+    ],
+    [
+      "Leo",
+      "I counted it after lunch.",
+      "Öğle yemeğinden sonra saydım."
+    ],
+    [
+      "Rose",
+      "Who helped you?",
+      "Sana kim yardım etti?"
+    ],
+    [
+      "Leo",
+      "Ada helped me. We wrote the total together.",
+      "Ada bana yardım etti. Toplamı birlikte yazdık."
+    ]
+  ],
+  "vocabulary": [
+    [
+      "where",
+      "nerede, nereye",
+      "Where did you go?",
+      "Nereye gittin?",
+      "/wɛr/"
+    ],
+    [
+      "when",
+      "ne zaman",
+      "When did they arrive?",
+      "Ne zaman geldiler?",
+      "/wɛn/"
+    ],
+    [
+      "why",
+      "neden",
+      "Why did she leave?",
+      "Neden ayrıldı?",
+      "/waɪ/"
+    ],
+    [
+      "find",
+      "bulmak",
+      "Did you find the key?",
+      "Anahtarı buldun mu?",
+      "/faɪnd/"
+    ],
+    [
+      "count",
+      "saymak",
+      "We counted the coins.",
+      "Madeni paraları saydık.",
+      "/kaʊnt/"
+    ],
+    [
+      "total",
+      "toplam",
+      "Write the total here.",
+      "Toplamı buraya yaz.",
+      "/ˈtoʊtəl/"
+    ]
+  ],
+  "practice": {
+    "question": "Where did Lina ___ the bag?",
+    "options": [
+      "left",
+      "leaves",
+      "leave"
+    ],
+    "correct": 2,
+    "explanation": "Did geçmiş zamanı taşır; leave yalın biçimde kalır."
+  },
+  "extra": [
+    {
+      "question": "___ did you arrive? — At six.",
+      "options": [
+        "When",
+        "Why",
+        "Who"
+      ],
+      "correct": 0,
+      "explanation": "At six saat bildirir; zaman sorusu when ile kurulur."
+    },
+    {
+      "question": "Why did he go home? — ___",
+      "options": [
+        "At five.",
+        "Because he was tired.",
+        "A blue bag."
+      ],
+      "correct": 1,
+      "explanation": "Why neden sorar; because ile neden açıklanır."
+    },
+    {
+      "question": "Dün neredeydin?",
+      "options": [
+        "Where did you were yesterday?",
+        "Where was you yesterday?",
+        "Where were you yesterday?"
+      ],
+      "correct": 2,
+      "explanation": "Be fiilinin geçmişi you için were; did kullanılmaz."
+    },
+    {
+      "question": "Who opened the shop? — ___",
+      "options": [
+        "Lina did.",
+        "At ten.",
+        "In town."
+      ],
+      "correct": 0,
+      "explanation": "Who eylemi yapan kişiyi sorar; Lina did özneyi bildirir."
+    },
+    {
+      "question": "What did they buy? doğru cevap hangisi?",
+      "options": [
+        "They buyed tea.",
+        "They bought tea.",
+        "They did bought tea."
+      ],
+      "correct": 1,
+      "explanation": "Olumlu geçmiş cümlede buy düzensiz biçimde bought olur."
+    },
+    {
+      "question": "Did your brother call? — No, ___.",
+      "options": [
+        "he wasn't",
+        "he don't",
+        "he didn't"
+      ],
+      "correct": 2,
+      "explanation": "Did sorusunun kısa olumsuz cevabı didn't ile kurulur."
+    },
+    {
+      "question": "Who did you meet? ne demek?",
+      "options": [
+        "Kiminle buluştun?",
+        "Kim seninle buluştu?",
+        "Nerede buluştun?"
+      ],
+      "correct": 0,
+      "explanation": "Who burada meet fiilinin nesnesidir; you eylemi yapan kişidir."
+    },
+    {
+      "question": "___ she late yesterday?",
+      "options": [
+        "Did",
+        "Was",
+        "Were"
+      ],
+      "correct": 1,
+      "explanation": "Late bir durum bildirir; she ile geçmiş be biçimi was kullanılır."
+    },
+    {
+      "question": "What ___ you see at the market yesterday?",
+      "options": [
+        "were",
+        "do",
+        "did"
+      ],
+      "correct": 2,
+      "explanation": "Yesterday geçmişi gösterir; see fiilinin sorusu did ile kurulur."
+    },
+    {
+      "question": "When did the bus leave? — ___",
+      "options": [
+        "At half past seven.",
+        "At the station.",
+        "Because it was full."
+      ],
+      "correct": 0,
+      "explanation": "When zaman sorar; saat belirten cevap uygundur."
+    },
+    {
+      "question": "Kimin kapıyı kapattığını normal vurgusuz bir soruyla sor.",
+      "options": [
+        "Who did closed the door?",
+        "Who closed the door?",
+        "Who did you close?"
+      ],
+      "correct": 1,
+      "explanation": "Normal özne sorusunda who + geçmiş fiil yeterlidir."
+    },
+    {
+      "question": "Where did they stay? — They ___ near the station.",
+      "options": [
+        "stay",
+        "did stayed",
+        "stayed"
+      ],
+      "correct": 2,
+      "explanation": "Olumlu geçmiş cevapta düzenli stay fiili stayed olur."
+    },
+    {
+      "question": "Why was the room empty? ne demek?",
+      "options": [
+        "Oda neden boştu?",
+        "Odayı kim boşalttı?",
+        "Oda nerede boş?"
+      ],
+      "correct": 0,
+      "explanation": "Why neden, was geçmişteki durum, empty boş anlamındadır."
+    },
+    {
+      "question": "Hangisi geçmişte bir nesneyi sorar?",
+      "options": [
+        "Who is here now?",
+        "What did you write last night?",
+        "Where do you live?"
+      ],
+      "correct": 1,
+      "explanation": "What + did + you + write geçen gece yazılan şeyi sorar."
+    }
+  ],
+  "task": "Dün hakkında where, when, what ve why ile dört soru yaz ve tam geçmiş zaman cümleleriyle cevapla. Who called you? ile Who did you call? sorularını ayrı ayrı sesli oku."
 }
 });
 
@@ -9453,6 +9923,124 @@ const books=[
       ],
       "correct": 0,
       "explanation": "Çocuk gelecek cumartesi tekrar gelmek istediğini söyler."
+    }
+  ]
+},
+{
+  "id": "chapter-47",
+  "title": "A Place for the Maps",
+  "titleTr": "Haritalara Bir Yer",
+  "paragraphs": [
+    [
+      "On Monday morning, Adam comes to the library with a flat box. His neighbour gave him some old maps on Sunday. Adam opens the box on the large table. Some maps show the town, and others show the river. Lina puts two small maps next to her notebook. She points to the far end of the table. 'Those maps are too large for this shelf,' she says. Adam looks at the empty wall near the reading room. He thinks there is enough space for one large map there.",
+      "Pazartesi sabahı Adam kütüphaneye yassı bir kutuyla gelir. Komşusu pazar günü ona birkaç eski harita vermiştir. Adam kutuyu büyük masanın üzerinde açar. Bazı haritalar kasabayı, diğerleri nehri gösterir. Lina iki küçük haritayı defterinin yanına koyar. Masanın uzak ucunu işaret eder. 'Şu haritalar bu raf için fazla büyük,' der. Adam okuma odasının yakınındaki boş duvara bakar. Orada bir büyük harita için yeterli yer olduğunu düşünür."
+    ],
+    [
+      "Rose brings a roll of paper and asks the children to make labels. Ada holds up two cards. 'These cards are for the town maps,' she says. A boy draws a small blue river on another card. Lina writes the year under each map. They do not put anything on the wall yet. First, they need to ask the owner of the building. Adam puts the large maps in a clean drawer so that they stay flat. The children leave a note on the table for the next group.",
+      "Rose bir rulo kâğıt getirir ve çocuklardan etiket hazırlamalarını ister. Ada iki kartı havaya kaldırır. 'Bu kartlar kasaba haritaları için,' der. Bir çocuk başka bir karta küçük mavi bir nehir çizer. Lina her haritanın altına yılını yazar. Henüz duvara hiçbir şey asmazlar. Önce binanın sahibine sormaları gerekir. Adam büyük haritaları düz kalmaları için temiz bir çekmeceye koyar. Çocuklar bir sonraki grup için masaya bir not bırakırlar."
+    ]
+  ],
+  "words": [
+    [
+      "flat",
+      "yassı, düz"
+    ],
+    [
+      "neighbour",
+      "komşu"
+    ],
+    [
+      "map",
+      "harita"
+    ],
+    [
+      "wall",
+      "duvar"
+    ],
+    [
+      "roll",
+      "rulo"
+    ]
+  ],
+  "question": {
+    "prompt": "Why do they not put a map on the wall yet?",
+    "options": [
+      "They need to ask the owner.",
+      "They have no maps.",
+      "The wall is blue."
+    ],
+    "answer": 0,
+    "why": "Duvara harita asmadan önce binanın sahibinden izin almaları gerekir."
+  },
+  "extra": [
+    {
+      "question": "Where does Adam put the large maps?",
+      "options": [
+        "Under a chair.",
+        "In a clean drawer.",
+        "Outside the library."
+      ],
+      "correct": 1,
+      "explanation": "Haritaları düz kalmaları için temiz bir çekmeceye koyar."
+    }
+  ]
+},
+{
+  "id": "chapter-48",
+  "title": "The Name on the Envelope",
+  "titleTr": "Zarfın Üzerindeki İsim",
+  "paragraphs": [
+    [
+      "The next morning, Rose opens the drawer to check the maps. A small envelope falls onto the floor. There is a name on the front: Mrs Bell. Rose does not know the name. She asks Adam, 'Who gave you the maps?' Adam says that his neighbour, Mr Green, gave them to him. 'Where did he find them?' Rose asks. Adam does not know. He goes to the phone and calls Mr Green. The children wait at the table and look at the old maps without opening the envelope.",
+      "Ertesi sabah Rose haritaları kontrol etmek için çekmeceyi açar. Küçük bir zarf yere düşer. Ön yüzünde bir isim vardır: Bayan Bell. Rose bu ismi tanımaz. Adam'a 'Haritaları sana kim verdi?' diye sorar. Adam, komşusu Bay Green'in haritaları kendisine verdiğini söyler. Rose, 'Onları nerede buldu?' diye sorar. Adam bilmez. Telefona gider ve Bay Green'i arar. Çocuklar masada bekler ve zarfı açmadan eski haritalara bakarlar."
+    ],
+    [
+      "After the call, Adam explains that Mrs Bell lived in a house near the river many years ago. Mr Green bought a cupboard from her family last month. The maps were inside it. He says that the family still lives in town. Rose writes their phone number on a piece of paper. She wants to ask them about the envelope before anyone opens it. Ada makes a new label for the maps: 'A gift from Mr Green.' Rose puts the envelope in a separate folder. She is glad they did not throw it away.",
+      "Telefon görüşmesinden sonra Adam, Bayan Bell'in yıllar önce nehrin yakınındaki bir evde yaşadığını açıklar. Bay Green geçen ay onun ailesinden bir dolap satın almıştır. Haritalar dolabın içindeymiştir. Ailenin hâlâ kasabada yaşadığını söyler. Rose onların telefon numarasını bir kâğıda yazar. Kimse zarfı açmadan önce aileye zarf hakkında soru sormak ister. Ada haritalar için yeni bir etiket hazırlar: 'Bay Green'den bir hediye.' Rose zarfı ayrı bir dosyaya koyar. Onu çöpe atmadıkları için mutludur."
+    ]
+  ],
+  "words": [
+    [
+      "envelope",
+      "zarf"
+    ],
+    [
+      "fall",
+      "düşmek"
+    ],
+    [
+      "front",
+      "ön yüz"
+    ],
+    [
+      "cupboard",
+      "dolap"
+    ],
+    [
+      "separate",
+      "ayrı"
+    ]
+  ],
+  "question": {
+    "prompt": "Where were the maps when Mr Green found them?",
+    "options": [
+      "In a bus.",
+      "Inside a cupboard.",
+      "On the library wall."
+    ],
+    "answer": 1,
+    "why": "Bay Green'in satın aldığı dolabın içindeydiler."
+  },
+  "extra": [
+    {
+      "question": "Why does Rose keep the envelope closed?",
+      "options": [
+        "She wants to ask the family first.",
+        "She cannot read the name.",
+        "She wants to sell it."
+      ],
+      "correct": 0,
+      "explanation": "Rose zarfı açmadan önce aileye danışmak ister."
     }
   ]
 }

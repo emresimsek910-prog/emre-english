@@ -85,7 +85,7 @@ with sync_playwright() as p:
  expect(page.locator("#pathPracticeHeading")).to_have_text("Alıştırma tamamlandı")
  expect(page.locator(".ee-path-question")).to_contain_text("3/4 doğru")
  page.locator("#pathBack").press("Enter")
- expect(page.locator(".ee-path-head-progress")).to_contain_text("1/20")
+ expect(page.locator(".ee-path-head-progress")).to_contain_text("1/"+str(page.locator("[data-path-unit]").count()))
  expect(page.locator('[data-path-unit="A1-path-1"]')).to_contain_text("3/3 adım")
  expect(page.locator("#pathResume")).to_have_text("Devam et: Günlük hayat")
  page.locator('[data-path-unit="A1-path-3"]').get_by_role("button",name="İsteğe bağlı bölüm sınavı").click()
