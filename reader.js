@@ -1051,6 +1051,8 @@ legacyBookWords["chapter-43"]=[[["as usual","her zamanki gibi"],["the wrong time
 legacyBookWords["chapter-44"]=[[["six children","altı çocuk"],["four empty boxes","dört boş kutu"]],[["six labels","altı etiket"],["a small paper bookmark","küçük bir kâğıt kitap ayracı"]]];
 legacyBookWords["chapter-45"]=[[["a small cash box","küçük bir para kutusu"],["enough change","yeterince bozuk parası"]],[["a small purse","küçük bir cüzdanı"],["the correct change","doğru para üstünü"]]];
 legacyBookWords["chapter-46"]=[[["after dinner","akşam yemeğinden sonra"],["a short story with pictures","resimli kısa bir hikâye"]],[["once a month","ayda bir kez"],["with his own money","kendi parasıyla"]]];
+legacyBookWords["chapter-47"]=[[["a flat box","yassı bir kutuyla"],["the empty wall","boş duvara"]],[["two cards","iki kartı"],["a clean drawer","temiz bir çekmeceye"]]];
+legacyBookWords["chapter-48"]=[[["A small envelope","Küçük bir zarf"],["the old maps","eski haritalara"]],[["last month","geçen ay"],["a separate folder","ayrı bir dosyaya"]]];
 const RX=/\[(\d{1,2}):([^\]\r\n]+)\]/g;
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const decode=s=>String(s).replace(RX,(_,id,txt)=>txt);

@@ -1,19 +1,26 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-20 (Türkiye)
+Son kaynak denetimi: 2026-12-21 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 52 | 100 | 3 | 20 | 52 | 2000 | 3 |
+| A1 | 54 | 100 | 3 | 20 | 54 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **77** | **600** | **8** | **120** | **67** | **12.000** | **18** |
+| **TOPLAM** | **79** | **600** | **8** | **120** | **69** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-21
+- A1-52…A1-53: gösterme sözcükleri (this/that/these/those) ve geçmiş zamanda ayrıntılı sorular; 12 iki dilli diyalog satırı, 12 Amerikan IPA kaydı, **her derste 15 gerekçeli soru (30 toplam)**, 2 üretim görevi.
+- Mavi Kapılı Kütüphane 47–48: 359 İngilizce kelime (boşlukla ayrılan sözcükler), tam Türkçe çeviri, 10 kelime açıklaması, 4 okuma sorusu ve 8 dokunulabilir ifade eşleşmesi. 48/100 bölüm; tamamlanmış 100 bölümlük kitap 0/120.
+- 1 yeni öğrenme ünitesi, 4 mini soru; toplam 43 ünite ve 172 mini soru. Eski kimlikler ve kayıt anahtarları korunur. PWA v28, katalog v26, okuyucu v12.
+- PR #21 CI başarılı (50586029035). Yeni içerik ve eşleşmeler yapısal ön kontrolden geçti; yeni dalın CI, fiziksel iPhone, ses kalitesi ve uzman incelemesi ayrıca doğrulanmalıdır. Eski WebKit yol testi sabit 1/20 yerine dinamik ünite toplamına bağlandı.
+- Dil bilgisi başvuruları: [British Council — Demonstratives](https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/demonstratives?page=1) ve [Question forms](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/question-forms). Tüm yeni örnekler ve hikâyeler özgündür.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-20
 - A1-50…A1-51: have got/has got, sıklık zarfları ve How often; 12 iki dilli diyalog satırı, 12 IPA kaydı, 6 açıklamalı soru, 2 üretim görevi.
@@ -176,7 +183,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 77 yapılandırılmış ders ve kelime listeleri
+- [x] 79 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -197,8 +204,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-52 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 47. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-54 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 49. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 

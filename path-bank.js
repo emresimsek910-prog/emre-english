@@ -2441,3 +2441,65 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+
+// Original A1 unit, 2026-12-21.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-28",
+  "title": "Nesneleri göster ve geçmişi sor",
+  "goal": "This/that/these/those ile nesneleri tanıt, did ve soru sözcükleriyle geçmiş bilgileri öğren.",
+  "example": [
+    "These maps are old. Where did you find them?",
+    "Bu haritalar eski. Onları nerede buldun?"
+  ],
+  "lessons": [
+    52,
+    53
+  ],
+  "exercises": [
+    {
+      "kind": "complete",
+      "question": "___ flowers over there are yellow.",
+      "options": [
+        "This",
+        "Those",
+        "That"
+      ],
+      "correct": 1,
+      "explanation": "Flowers çoğul ve uzakta; those kullanılır."
+    },
+    {
+      "kind": "reply",
+      "question": "When did you find the letter?",
+      "options": [
+        "In a drawer.",
+        "A letter.",
+        "On Monday."
+      ],
+      "correct": 2,
+      "explanation": "When zaman sorar; on Monday gün bildirir."
+    },
+    {
+      "kind": "choose",
+      "question": "Bunlar benim yeni anahtarlarım.",
+      "options": [
+        "These are my new keys.",
+        "This is my new keys.",
+        "Those is my new keys."
+      ],
+      "correct": 0,
+      "explanation": "Yakın çoğul nesneler için these are gerekir."
+    },
+    {
+      "kind": "meaning",
+      "question": "Who gave you the map? ne demek?",
+      "options": [
+        "Haritayı nerede buldun?",
+        "Haritayı sana kim verdi?",
+        "Haritayı ne zaman aldın?"
+      ],
+      "correct": 1,
+      "explanation": "Who burada veren kişiyi sorar; gave geçmiş zamandır."
+    }
+  ]
+});
