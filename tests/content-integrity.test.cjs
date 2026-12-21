@@ -267,7 +267,7 @@ for(const id of addedIds){
  assert.equal(d.dialogue.length,6);
  assert.equal(d.vocabulary.length,6);
  assert.ok(d.vocabulary.every(w=>w.length===5&&w.every(Boolean)&&/^\/[^/]+\/$/.test(w[4])));
- assert.equal(d.extra.length,2);
+ assert.equal(d.extra.length, id === "A1-52" || id === "A1-53" ? 14 : 2, id + " extra question count");
  assert.ok(d.task.length>30);
  for(const q of [d.practice,...d.extra]){
   assert.equal(new Set(q.options).size,3);
