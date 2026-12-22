@@ -17,6 +17,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,B
 header{padding:22px 18px 15px;background:#172338;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .logo{font-size:24px;font-weight:850;letter-spacing:1.5px}.logo span{color:var(--blue)}
 header p{margin:5px 0 0;color:var(--muted);font-size:13px}
+#speechStatus{color:#ffd6a0;line-height:1.45}#speechStatus:empty{margin:0}
 main{max-width:850px;margin:auto;padding:17px}
 .hero{padding:22px;border-radius:19px;background:linear-gradient(135deg,#24436d,#39659b);margin-bottom:17px}
 .hero h1{font-size:25px;margin:0 0 8px}.hero p{line-height:1.55;color:#e2ecfb;margin:0 0 13px}
@@ -71,6 +72,7 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 <header>
  <div class="logo"><span>E</span>MRE ENGLISH</div>
  <p>Learn English. Build your future.</p>
+ <p id="speechStatus" role="status" aria-live="polite" aria-atomic="true"></p>
 </header>
 <main>
  <section class="hero">
@@ -7275,9 +7277,31 @@ document.getElementById("newWord").value="";document.getElementById("newMeaning"
 
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function translateWord(w,m){document.getElementById("translation").textContent=w+" = "+m}
+let speechTicket=0, activeSpeech=null;
 function speak(t,rate=.88){
-if(!("speechSynthesis" in window)){alert("Bu tarayıcı seslendirmeyi desteklemiyor.");return}
-speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=rate;speechSynthesis.speak(u);
+ const ticket=++speechTicket;
+ const status=document.getElementById("speechStatus");
+ const notice=message=>{if(ticket===speechTicket&&status)status.textContent=message};
+ const failure="İngilizce ses çalınamadı. Cihazının ses çıkışını ve İngilizce ses ayarını kontrol et.";
+ notice("");
+ activeSpeech=null;
+ if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance!=="function"){
+  notice("Bu tarayıcı seslendirmeyi desteklemiyor.");return;
+ }
+ try{
+  // Supersede the old request before canceling it: its events may fire synchronously.
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang="en-US";u.rate=rate;
+  u.onerror=event=>{
+   if(ticket!==speechTicket)return;
+   activeSpeech=null;
+   notice(event.error==="canceled"||event.error==="interrupted"?"Seslendirme durduruldu.":failure);
+  };
+  u.onend=()=>{if(ticket===speechTicket)activeSpeech=null};
+  activeSpeech=u;
+  speechSynthesis.speak(u);
+ }catch{if(ticket===speechTicket){activeSpeech=null;notice(failure)}}
 }
 
 function examSections(l){
