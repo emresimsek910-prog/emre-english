@@ -1,19 +1,30 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-21 (Türkiye)
+Son kaynak denetimi: 2026-12-22 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 54 | 100 | 3 | 20 | 54 | 2000 | 3 |
+| A1 | 56 | 100 | 3 | 20 | 56 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **79** | **600** | **8** | **120** | **69** | **12.000** | **18** |
+| **TOPLAM** | **81** | **600** | **8** | **120** | **71** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-22
+- Seslendirme: desteklenmeyen tarayıcı veya son ses isteği başarısız olduğunda erişilebilir Türkçe bildirim. Hız değiştirirken önceki isteğin gecikmiş olayları yok sayılır; metin ve IPA korunur. Fiziksel cihazda duyulabilir ses ayrıca doğrulanmalıdır.
+- Seslendirme kontrolleri: Node 9/9, iPhone 13 mobil WebKit görünümünde sentetik motorla hata ve yeniden deneme başarılı.
+- A1-54…A1-55: and/but/or ve before/after/until; 30 açıklamalı ders sorusu, 12 iki dilli diyalog satırı, 12 IPA kaydı, 2 üretim görevi.
+- Mavi Kapılı Kütüphane 49–50: 362 İngilizce kelime (boşlukla ayrılan), tam Türkçe çeviri, 10 kelime açıklaması, 4 okuma sorusu, 8 ifade eşleşmesi. 50/100 bölüm; tamamlanmış 100 bölümlük kitap 0/120.
+- Yeni ünite 15 bağımsız mini soru içerir; toplam 44 ünite, 187 mini soru. Önceki üniteler ve ilerleme anahtarları değişmedi. PWA v31, katalog v28, okuyucu v13.
+- PR #23 kalite düzeltmesi: 45 sorudaki üçlü cevap konumu döngüsü kaldırıldı. Karşıtlık sorularına Türkçe anlam ipucu eklendi. Öğrenme yolunda yalnızca ekrandaki sıra değişti; kaydedilmiş seçenek numaraları ve puanlama korundu.
+- Yerel Node kontrolleri ve WebKit mobil görünümünde soru, açıklama, puan ve devam senaryoları geçti. Fiziksel cihaz testi yapılmadı.
+- Önceki PR #22 CI başarılı (50774854374). Yeni veri yapısı ve eşleşmeler ön kontrolden geçti; yeni dal CI ve fiziksel cihaz testi ayrıca doğrulanmalıdır.
+- Zaman ifadeleri için [British Council A1-A2](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/prepositions-of-time-at-in-on) başvuru kaynağıdır. Yeni örnekler ve hikâyeler özgündür.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-21
 - A1-52…A1-53: gösterme sözcükleri (this/that/these/those) ve geçmiş zamanda ayrıntılı sorular; 12 iki dilli diyalog satırı, 12 Amerikan IPA kaydı, **her derste 15 gerekçeli soru (30 toplam)**, 2 üretim görevi.
@@ -183,7 +194,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 79 yapılandırılmış ders ve kelime listeleri
+- [x] 81 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -204,8 +215,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-54 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 49. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-56 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 51. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 

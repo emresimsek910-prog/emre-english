@@ -7,12 +7,12 @@ const bank=globalThis.EE_PATH_BANK,model=globalThis.EEPath;
 const lvls=["A1","A2","B1","B2","C1","C2"],keys=new Set(),questions=new Set();
 for(const lv of lvls){
  const units=model.allUnits(lv);
- assert.equal(units.length,lv==="A1"?28:3);assert.deepEqual(units.flatMap(u=>u.lessons),Array.from({length:lv==="A1"?54:5},(_,i)=>i));
+ assert.equal(units.length,lv==="A1"?29:3);assert.deepEqual(units.flatMap(u=>u.lessons),Array.from({length:lv==="A1"?56:5},(_,i)=>i));
  for(const [i,u] of units.entries()){
   assert.equal(u.id,lv+"-path-"+(i+1));assert.ok(!keys.has(u.id));keys.add(u.id);
   assert.match(u.title,/\S/);assert.ok(u.goal.length>18);
   assert.ok(u.example.length===2&&u.example.every(x=>x.length>5));
-  assert.equal(u.exercises.length,4);
+  assert.equal(u.exercises.length,u.id==="A1-path-29"?15:4);
   assert.ok(new Set(u.exercises.map(q=>q.kind)).size>=3);
   for(const q of u.exercises){
    assert.match(q.question,/\S/);assert.ok(!questions.has(q.question));questions.add(q.question);
@@ -21,7 +21,7 @@ for(const lv of lvls){
   }
  }
 }
-assert.equal(keys.size,43);assert.equal(questions.size,172);
+assert.equal(keys.size,44);assert.equal(questions.size,187);
 const u=model.allUnits("A1")[0];
 const legacy=["A1-0","A2-4","C2-9","A1-0"];
 assert.equal(model.assess("A1",legacy,{}).units[0].lessonCount,1);
@@ -52,7 +52,7 @@ assert.equal(model.assess("A1",["A1-0","A1-1"],zero).complete,1);
 const saved=model.merge(state,{drafts:{[u.id]:[1]},best:{[u.id]:2},last:{A1:{kind:"practice",id:u.id}}});
 assert.equal(saved.best[u.id],4);assert.deepEqual(saved.drafts[u.id],[1]);
 assert.deepEqual(model.merge(saved,saved),saved);
-for(const asset of ["./path-bank.js?v=26","./pathway.js?v=11"])assert.ok(fs.readFileSync("sw.js","utf8").includes(asset));
+for(const asset of ["./path-bank.js?v=28","./pathway.js?v=12"])assert.ok(fs.readFileSync("sw.js","utf8").includes(asset));
 const html=fs.readFileSync("index.html","utf8");
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const m=new Map([["ee_completed",'["A1-0","A2-4"]'],[model.storageKey,JSON.stringify(state)]]);
@@ -75,7 +75,7 @@ assert.equal(run('EEPath.current().best["A1-path-1"]'),4,"Legacy import cannot e
 run('mergeProgressBackup(parseProgressBackup(JSON.stringify({...buildProgressBackup(),path:{best:{"A2-path-1":3}}})))');
 assert.equal(run('EEPath.current().best["A2-path-1"]'),3);assert.equal(run('EEPath.current().best["A1-path-1"]'),4);
 assert.throws(()=>run('parseProgressBackup(JSON.stringify({...buildProgressBackup(),path:[]}))'),/öğrenme yolu/);
-console.log("PASS: 43 units, 172 unique mini-practice questions, old lesson progression, level/resume, completion, safe backup merge and 1500 exam questions.");
+console.log("PASS: 44 units, 187 unique mini-practice questions, old lesson progression, level/resume, completion, safe backup merge and 1500 exam questions.");
 
 assert.deepEqual(model.allUnits("A1").find(u=>u.id==="A1-path-10").lessons,[16,17]);
 assert.equal(model.normalize({last:{A1:{kind:"lesson",index:17}}}).last.A1.index,17);
@@ -127,3 +127,24 @@ assert.equal(model.normalize({last:{A1:{kind:"lesson",index:51}}}).last.A1.index
 
 assert.deepEqual(model.allUnits("A1").find(u=>u.id==="A1-path-28").lessons,[52,53]);
 assert.equal(model.normalize({last:{A1:{kind:"lesson",index:53}}}).last.A1.index,53);
+
+const newUnit=model.allUnits("A1").find(u=>u.id==="A1-path-29");
+assert.deepEqual(newUnit.lessons,[54,55]);
+assert.equal(model.normalize({last:{A1:{kind:"lesson",index:55}}}).last.A1.index,55);
+let newState=model.normalize({});
+for(let i=0;i<15;i++){
+ const result=model.answer("A1",newUnit.id,i,newUnit.exercises[i].correct,bank,newState);
+ assert.ok(result);newState=result.state;assert.equal(result.finished,i===14);
+}
+assert.equal(newState.best[newUnit.id],15);
+assert.equal(model.normalize(newState).best[newUnit.id],15);
+
+assert.equal(newUnit.optionOrders.length,15);
+const shown=newUnit.optionOrders.map((order,i)=>{
+ assert.deepEqual(order.slice().sort(),[0,1,2]);
+ return order.indexOf(newUnit.exercises[i].correct);
+});
+assert.deepEqual([0,1,2].map(p=>shown.filter(x=>x===p).length),[5,5,5]);
+assert.ok(shown.some((p,i)=>i>=3&&p!==shown[i%3]),"path repeats three answer slots");
+assert.equal(newUnit.exercises[0].options[1],"and");
+assert.deepEqual(model.normalize({drafts:{[newUnit.id]:[1,0]}}).drafts[newUnit.id],[1,0]);

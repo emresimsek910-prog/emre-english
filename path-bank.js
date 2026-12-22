@@ -2503,3 +2503,186 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-22.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-29",
+  "title": "Düşünceleri bağla, zamanı sırala",
+  "goal": "And, but, or ile ilişki kur; before, after, until ile olay sırası ve bitişi anlat.",
+  "example": [
+    "I read after lunch, but I work until six on Monday.",
+    "Öğle yemeğinden sonra okurum ama pazartesi altıya kadar çalışırım."
+  ],
+  "lessons": [
+    54,
+    55
+  ],
+  "optionOrders": [[0, 1, 2], [2, 0, 1], [1, 2, 0], [0, 2, 1], [2, 0, 1], [1, 0, 2], [1, 0, 2], [0, 1, 2], [1, 0, 2], [1, 0, 2], [0, 2, 1], [1, 2, 0], [0, 1, 2], [0, 1, 2], [0, 1, 2]],
+  "exercises": [
+    {
+      "question": "I have a ruler ___ an eraser. (İkisi de var.)",
+      "options": [
+        "or",
+        "and",
+        "but"
+      ],
+      "correct": 1,
+      "explanation": "And iki nesnenin de mevcut olduğunu gösterir.",
+      "kind": "complete"
+    },
+    {
+      "question": "The bus is late, ___ we have time.",
+      "options": [
+        "or",
+        "before",
+        "but"
+      ],
+      "correct": 2,
+      "explanation": "But gecikmeye rağmen zamanın olduğunu belirtir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Would you like soup ___ salad? (Birini seç.)",
+      "options": [
+        "or",
+        "and",
+        "until"
+      ],
+      "correct": 0,
+      "explanation": "Or iki yemek arasından tercih sorar.",
+      "kind": "choose"
+    },
+    {
+      "question": "We eat dinner at seven. We watch TV at eight.",
+      "options": [
+        "We watch TV before dinner.",
+        "We watch TV after dinner.",
+        "We watch TV until dinner."
+      ],
+      "correct": 1,
+      "explanation": "Sekiz, yediden sonra geldiği için after kullanılır.",
+      "kind": "meaning"
+    },
+    {
+      "question": "Please stay ___ ten. (Ona kadar kal.)",
+      "options": [
+        "after",
+        "on",
+        "until"
+      ],
+      "correct": 2,
+      "explanation": "Until kalma eyleminin saat ona kadar devam ettiğini bildirir.",
+      "kind": "complete"
+    },
+    {
+      "question": "Come before noon. ne demek?",
+      "options": [
+        "Öğleden önce gel.",
+        "Öğlene kadar burada kal.",
+        "Öğleden sonra gel."
+      ],
+      "correct": 0,
+      "explanation": "Before noon, öğle vaktinden önceki bir zamanı belirtir.",
+      "kind": "reply"
+    },
+    {
+      "question": "He has a bike, but he walks to school. ne demek?",
+      "options": [
+        "Bisikleti yok, okula yürür.",
+        "Bisikleti var ama okula yürür.",
+        "Bisikletle okula gider."
+      ],
+      "correct": 1,
+      "explanation": "But bisiklet sahibi olmak ile yürümek arasındaki karşıtlığı gösterir.",
+      "kind": "choose"
+    },
+    {
+      "question": "Read the instructions before ___ the box.",
+      "options": [
+        "open",
+        "opened",
+        "opening"
+      ],
+      "correct": 2,
+      "explanation": "Before + -ing, kutuyu açmadan önce yapılacak eylemi anlatır.",
+      "kind": "meaning"
+    },
+    {
+      "question": "Wait until the shop opens. ne demek?",
+      "options": [
+        "Dükkân açılana kadar bekle.",
+        "Dükkân açılmadan git.",
+        "Dükkânı aç ve bekle."
+      ],
+      "correct": 0,
+      "explanation": "Until, beklemenin dükkân açılınca biteceğini gösterir.",
+      "kind": "complete"
+    },
+    {
+      "question": "Tom and Eva ___ at home.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct": 1,
+      "explanation": "And iki ayrı kişiyi bağlar; özne çoğul olduğu için are gerekir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Hangisi seçim bildirir?",
+      "options": [
+        "I have bread and cheese.",
+        "It is cold, but I am warm.",
+        "You can sit here or there."
+      ],
+      "correct": 2,
+      "explanation": "Or oturulabilecek iki yer arasında seçenek sunar.",
+      "kind": "choose"
+    },
+    {
+      "question": "I wash the cup after I drink tea. İlk eylem hangisi?",
+      "options": [
+        "Çay içmek",
+        "Fincanı yıkamak",
+        "Su almak"
+      ],
+      "correct": 0,
+      "explanation": "After I drink tea, çay içmenin önce gerçekleştiğini anlatır.",
+      "kind": "meaning"
+    },
+    {
+      "question": "The bag is cheap and light. ne demek?",
+      "options": [
+        "Çanta ucuz ama ağır.",
+        "Çanta ucuz ve hafif.",
+        "Çanta pahalı veya hafif."
+      ],
+      "correct": 1,
+      "explanation": "And iki olumlu özelliği birleştirir; light burada hafif anlamındadır.",
+      "kind": "complete"
+    },
+    {
+      "question": "The train leaves at nine. Be at the station ___ nine. (Dokuzdan önce.)",
+      "options": [
+        "until",
+        "after",
+        "before"
+      ],
+      "correct": 2,
+      "explanation": "Before belirlenen kalkış saatinden daha erken gelmeyi ifade eder.",
+      "kind": "reply"
+    },
+    {
+      "question": "I work from Monday until Friday. Bitiş günü hangisi?",
+      "options": [
+        "Friday",
+        "Monday",
+        "Sunday"
+      ],
+      "correct": 0,
+      "explanation": "From başlangıç gününü, until ise bitiş sınırını gösterir.",
+      "kind": "choose"
+    }
+  ]
+});
