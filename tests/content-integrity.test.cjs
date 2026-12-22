@@ -267,7 +267,7 @@ for(const id of addedIds){
  assert.equal(d.dialogue.length,6);
  assert.equal(d.vocabulary.length,6);
  assert.ok(d.vocabulary.every(w=>w.length===5&&w.every(Boolean)&&/^\/[^/]+\/$/.test(w[4])));
- assert.equal(d.extra.length, id === "A1-52" || id === "A1-53" ? 14 : 2, id + " extra question count");
+ assert.equal(d.extra.length, Number(id.slice(3)) >= 52 ? 14 : 2, id + " extra question count");
  assert.ok(d.task.length>30);
  for(const q of [d.practice,...d.extra]){
   assert.equal(new Set(q.options).size,3);
@@ -422,3 +422,18 @@ for(const id of ["chapter-47","chapter-48"]){
 }
 assert.equal(details["A1-52"].practice.options[details["A1-52"].practice.correct],"These");
 assert.equal(details["A1-53"].practice.options[details["A1-53"].practice.correct],"leave");
+
+for(let i=54;i<56;i++){
+ const d=details["A1-"+i], qs=[d.practice,...d.extra];
+ assert.equal(qs.length,15);
+ assert.equal(new Set(qs.map(q=>q.question)).size,15);
+}
+assert.ok(blueDoor.chapters.length>=50);
+for(const id of ["chapter-49","chapter-50"]){
+ const ch=blueDoor.chapters.find(x=>x.id===id);
+ assert.ok(ch&&ch.extra.length===1);
+ const reader=globalThis.EEReader, pairs=reader.legacyBookPairs(ch);
+ assert.deepEqual(JSON.parse(JSON.stringify(pairs.map(row=>row.map(reader.decode)))),JSON.parse(JSON.stringify(ch.paragraphs)));
+ assert.deepEqual(Array.from(pairs,row=>reader.analyze(row).groups.size),[2,2]);
+ assert.equal([...reader.renderPairs(pairs).matchAll(/data-ee-pair=/g)].length,8);
+}
