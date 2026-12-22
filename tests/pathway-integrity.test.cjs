@@ -52,7 +52,7 @@ assert.equal(model.assess("A1",["A1-0","A1-1"],zero).complete,1);
 const saved=model.merge(state,{drafts:{[u.id]:[1]},best:{[u.id]:2},last:{A1:{kind:"practice",id:u.id}}});
 assert.equal(saved.best[u.id],4);assert.deepEqual(saved.drafts[u.id],[1]);
 assert.deepEqual(model.merge(saved,saved),saved);
-for(const asset of ["./path-bank.js?v=27","./pathway.js?v=11"])assert.ok(fs.readFileSync("sw.js","utf8").includes(asset));
+for(const asset of ["./path-bank.js?v=28","./pathway.js?v=12"])assert.ok(fs.readFileSync("sw.js","utf8").includes(asset));
 const html=fs.readFileSync("index.html","utf8");
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const m=new Map([["ee_completed",'["A1-0","A2-4"]'],[model.storageKey,JSON.stringify(state)]]);
@@ -138,3 +138,13 @@ for(let i=0;i<15;i++){
 }
 assert.equal(newState.best[newUnit.id],15);
 assert.equal(model.normalize(newState).best[newUnit.id],15);
+
+assert.equal(newUnit.optionOrders.length,15);
+const shown=newUnit.optionOrders.map((order,i)=>{
+ assert.deepEqual(order.slice().sort(),[0,1,2]);
+ return order.indexOf(newUnit.exercises[i].correct);
+});
+assert.deepEqual([0,1,2].map(p=>shown.filter(x=>x===p).length),[5,5,5]);
+assert.ok(shown.some((p,i)=>i>=3&&p!==shown[i%3]),"path repeats three answer slots");
+assert.equal(newUnit.exercises[0].options[1],"and");
+assert.deepEqual(model.normalize({drafts:{[newUnit.id]:[1,0]}}).drafts[newUnit.id],[1,0]);

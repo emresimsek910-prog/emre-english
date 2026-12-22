@@ -99,8 +99,8 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 
 <script src="./exam-bank.js?v=8"></script>
 <script src="./reader.js?v=13"></script>
-<script src="./path-bank.js?v=27"></script>
-<script src="./pathway.js?v=11"></script>
+<script src="./path-bank.js?v=28"></script>
+<script src="./pathway.js?v=12"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
 const storedLevel=localStorage.getItem("ee_level");
@@ -6831,16 +6831,16 @@ Object.assign(lessonDetails, {
   "practice": {
     "question": "I need a pen ___ a notebook. (İkisine de ihtiyacım var.)",
     "options": [
-      "but",
       "and",
+      "but",
       "or"
     ],
-    "correct": 1,
+    "correct": 0,
     "explanation": "And iki ihtiyacı birleştirir; her iki nesne de isteniyor."
   },
   "extra": [
     {
-      "question": "The room is small, ___ it is bright.",
+      "question": "The room is small, ___ it is bright. (Oda küçük ama aydınlık.)",
       "options": [
         "or",
         "and",
@@ -6852,11 +6852,11 @@ Object.assign(lessonDetails, {
     {
       "question": "Tea ___ coffee? (Birini seç.)",
       "options": [
-        "or",
         "but",
+        "or",
         "and"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Or iki seçenek arasındaki tercihi sorar."
     },
     {
@@ -6872,61 +6872,61 @@ Object.assign(lessonDetails, {
     {
       "question": "I can read English, but I can't write it. ne demek?",
       "options": [
+        "İngilizce okuyabiliyorum ama yazamıyorum.",
         "İngilizce yazabiliyorum ve okuyabiliyorum.",
-        "İngilizce okuyamıyorum.",
-        "İngilizce okuyabiliyorum ama yazamıyorum."
+        "İngilizce okuyamıyorum."
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "But okuma becerisi ile yazamama arasındaki karşıtlığı kurar."
     },
     {
       "question": "We can walk or take the bus. ne demek?",
       "options": [
-        "Yürüyebiliriz veya otobüse binebiliriz.",
         "Yürümeliyiz ve otobüse binmeliyiz.",
-        "Otobüsten inip yürüdük."
+        "Otobüsten inip yürüdük.",
+        "Yürüyebiliriz veya otobüse binebiliriz."
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "Or alternatif ulaşım yolları sunar; can her iki fiil için geçerlidir."
     },
     {
       "question": "Hangisi iki niteliği birlikte bildirir?",
       "options": [
         "The bag is old or new.",
-        "The bag is light and clean.",
-        "The bag is light but heavy."
+        "The bag is light but heavy.",
+        "The bag is light and clean."
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "And aynı çantanın iki özelliğini birlikte bildirir."
     },
     {
-      "question": "I am tired, ___ I want to finish the book.",
+      "question": "I am tired, ___ I want to finish the book. (Yorgunum ama kitabı bitirmek istiyorum.)",
       "options": [
+        "but",
         "or",
-        "because",
-        "but"
+        "because"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "But yorgunluğa rağmen kitabı bitirmek istemeyi gösterir."
     },
     {
       "question": "Hangi cümle doğal bir seçim sorusudur?",
       "options": [
-        "Do you want rice or pasta?",
         "Do you want rice but pasta?",
+        "Do you want rice or pasta?",
         "Do you want rice because pasta?"
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Or yemekler arasında seçim yapmayı sağlar."
     },
     {
       "question": "She opens the box and ___ the card.",
       "options": [
-        "take",
         "takes",
+        "take",
         "taking"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "And iki eylemi aynı özneye bağlar; she ile iki fiil de geniş zamanda -s alır."
     },
     {
@@ -6942,41 +6942,41 @@ Object.assign(lessonDetails, {
     {
       "question": "Kardeşim ve ben her gün yürüyoruz.",
       "options": [
-        "My brother and I walk every day.",
         "My brother or me walks every day.",
+        "My brother and I walk every day.",
         "My brother but I walk every day."
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "And iki özneyi bağlar; I özne biçimi ve walk yalın fiili gerekir."
     },
     {
       "question": "I don't have a pencil or a ruler. ne demek?",
       "options": [
-        "Kalemim ve cetvelim var.",
         "Ne kalemim ne de cetvelim var.",
+        "Kalemim ve cetvelim var.",
         "Kalemim var ama cetvelim yok."
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Olumsuz cümlede or iki nesnenin de bulunmadığını anlatır."
     },
     {
       "question": "Bilet ucuz ama tren yavaş.",
       "options": [
         "The ticket is cheap or the train is slow.",
-        "The ticket is cheap and the train is fast.",
-        "The ticket is cheap, but the train is slow."
+        "The ticket is cheap, but the train is slow.",
+        "The ticket is cheap and the train is fast."
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "But ucuz biletin avantajı ile yavaş trenin dezavantajını bağlar."
     },
     {
       "question": "Bring your book and your card. Kaç farklı eşya isteniyor?",
       "options": [
-        "İki",
         "Bir",
-        "Hiçbiri"
+        "Hiçbiri",
+        "İki"
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "And kitabı ve kartı birlikte ister; her ikisi de getirilmelidir."
     }
   ],
@@ -7066,10 +7066,10 @@ Object.assign(lessonDetails, {
     "question": "I brush my teeth ___ breakfast. (Kahvaltıdan sonra.)",
     "options": [
       "before",
-      "after",
-      "until"
+      "until",
+      "after"
     ],
-    "correct": 1,
+    "correct": 2,
     "explanation": "After, diş fırçalamanın kahvaltıdan sonra olduğunu bildirir."
   },
   "extra": [
@@ -7077,10 +7077,10 @@ Object.assign(lessonDetails, {
       "question": "Come ___ six. (Saat altıdan önce gel.)",
       "options": [
         "after",
-        "on",
-        "before"
+        "before",
+        "on"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Before + saat, o saatten daha erken bir zamanı gösterir."
     },
     {
@@ -7097,30 +7097,30 @@ Object.assign(lessonDetails, {
       "question": "I wash my hands before ___.",
       "options": [
         "eat",
-        "eating",
-        "ate"
+        "ate",
+        "eating"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Before'dan sonra eylemi öznesiz ifade ederken -ing biçimi kullanılabilir."
     },
     {
       "question": "After school, Ada goes home. Önce hangi olay gerçekleşir?",
       "options": [
+        "Okul biter.",
         "Ada eve gider.",
-        "Ada uyur.",
-        "Okul biter."
+        "Ada uyur."
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "After school okul sonrasını belirtir; eve dönüş daha sonra olur."
     },
     {
       "question": "I read before I sleep. ne demek?",
       "options": [
-        "Uyumadan önce okurum.",
         "Uyuduktan sonra okurum.",
+        "Uyumadan önce okurum.",
         "Uyuyana kadar hiç okumam."
       ],
-      "correct": 0,
+      "correct": 1,
       "explanation": "Before I sleep yan cümlesi okumanın uykudan önce olduğunu açıklar."
     },
     {
@@ -7136,41 +7136,41 @@ Object.assign(lessonDetails, {
     {
       "question": "Wait here ___ the bus comes. (Otobüs gelene kadar.)",
       "options": [
+        "until",
         "after",
-        "and",
-        "until"
+        "and"
       ],
-      "correct": 2,
+      "correct": 0,
       "explanation": "Until the bus comes, beklemenin otobüs geldiğinde sona ereceğini gösterir."
     },
     {
       "question": "After cleaning the table, we put the books on it. Önce ne yapılır?",
       "options": [
-        "Masa temizlenir.",
         "Kitaplar masaya konur.",
-        "Kitaplar okunur."
+        "Kitaplar okunur.",
+        "Masa temizlenir."
       ],
-      "correct": 0,
+      "correct": 2,
       "explanation": "After cleaning önce tamamlanan eylemi, ardından gelen işi tanımlar."
     },
     {
       "question": "I finish work at four. I go home at five. Birleştir.",
       "options": [
         "I go home before work.",
-        "I go home after work.",
-        "I go home until work."
+        "I go home until work.",
+        "I go home after work."
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "İş dörtte, eve dönüş beşte olduğundan after work doğru sırayı verir."
     },
     {
       "question": "The library closes at seven. Return the book ___ seven, please. (Yediden önce.)",
       "options": [
         "until",
-        "after",
-        "before"
+        "before",
+        "after"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "Return tek bir teslim eylemidir; son saatten önce yapılması istenir."
     },
     {

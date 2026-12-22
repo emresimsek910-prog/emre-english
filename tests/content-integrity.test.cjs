@@ -437,3 +437,14 @@ for(const id of ["chapter-49","chapter-50"]){
  assert.deepEqual(Array.from(pairs,row=>reader.analyze(row).groups.size),[2,2]);
  assert.equal([...reader.renderPairs(pairs).matchAll(/data-ee-pair=/g)].length,8);
 }
+
+for(const id of ["A1-54","A1-55"]){
+ const d=details[id], qs=[d.practice,...d.extra];
+ const positions=Array.from(qs,q=>q.correct);
+ assert.deepEqual([0,1,2].map(p=>positions.filter(x=>x===p).length),[5,5,5]);
+ assert.ok(positions.some((p,i)=>i>=3&&p!==positions[i%3]),id+" repeats three answer slots");
+ for(const q of qs)assert.ok(new Set(q.options).size===3&&q.options[q.correct]&&q.explanation.length>15);
+}
+const contrast=details["A1-54"].extra.find(q=>q.question.startsWith("The room is small,"));
+assert.match(contrast.question,/küçük ama aydınlık/);
+assert.equal(contrast.options[contrast.correct],"but");

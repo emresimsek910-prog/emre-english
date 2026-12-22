@@ -173,17 +173,21 @@ function renderPractice(root,ctx,id){
  function bindBack(){root.querySelector("#pathBack").onclick=()=>ctx.onPath()}
  function prompt(){
   const q=unit.exercises[index],total=unit.exercises.length;
-  root.innerHTML='<section class="panel ee-path-question"><button id="pathBack" type="button" class="secondary">Öğrenme yoluna dön</button><p class="small ee-path-overline">'+text(ctx.level+" · "+unit.title)+' · SORU '+(index+1)+'/'+total+'</p><h2 id="pathPracticeHeading" tabindex="-1" aria-describedby="pathQuestionText">'+text(typeLabels[q.kind]||"Kısa alıştırma")+'</h2><p id="pathQuestionText">'+text(q.question)+'</p><div>'+q.options.map((v,i)=>'<button type="button" class="answer" data-path-option="'+i+'">'+text(v)+'</button>').join("")+'</div><p id="pathFeedback" class="muted" role="status"></p><button id="pathNextQuestion" type="button" class="primary" hidden>'+(index+1===total?"Sonucu gör":"Sonraki soru")+'</button></section>';
+  // Display slots may vary, but persisted picks always keep their original option indices.
+  const order=unit.optionOrders?.[index]??q.options.map((_,i)=>i);
+  root.innerHTML='<section class="panel ee-path-question"><button id="pathBack" type="button" class="secondary">Öğrenme yoluna dön</button><p class="small ee-path-overline">'+text(ctx.level+" · "+unit.title)+' · SORU '+(index+1)+'/'+total+'</p><h2 id="pathPracticeHeading" tabindex="-1" aria-describedby="pathQuestionText">'+text(typeLabels[q.kind]||"Kısa alıştırma")+'</h2><p id="pathQuestionText">'+text(q.question)+'</p><div>'+order.map(i=>'<button type="button" class="answer" data-path-option="'+i+'">'+text(q.options[i])+'</button>').join("")+'</div><p id="pathFeedback" class="muted" role="status"></p><button id="pathNextQuestion" type="button" class="primary" hidden>'+(index+1===total?"Sonucu gör":"Sonraki soru")+'</button></section>';
   bindBack();root.querySelector("#pathPracticeHeading").focus();
   const options=[...root.querySelectorAll("[data-path-option]")];
   const next=root.querySelector("#pathNextQuestion");
   const feedback=root.querySelector("#pathFeedback");
-  options.forEach((btn,i)=>btn.onclick=()=>{
+  options.forEach(btn=>btn.onclick=()=>{
+   const i=Number(btn.dataset.pathOption);
    if(applied)return;
    applied=answer(ctx.level,id,index,i);
    if(!applied)return;
    const committed=persist(applied.state);
-   options.forEach((item,j)=>{
+   options.forEach(item=>{
+    const j=Number(item.dataset.pathOption);
     item.setAttribute("aria-disabled","true");
     item.classList.toggle("correct",j===q.correct);
     item.classList.toggle("wrong",j===i&&j!==q.correct);

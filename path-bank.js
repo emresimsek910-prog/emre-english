@@ -2517,6 +2517,7 @@ globalThis.EE_PATH_BANK.A1.push({
     54,
     55
   ],
+  "optionOrders": [[0, 1, 2], [2, 0, 1], [1, 2, 0], [0, 2, 1], [2, 0, 1], [1, 0, 2], [1, 0, 2], [0, 1, 2], [1, 0, 2], [1, 0, 2], [0, 2, 1], [1, 2, 0], [0, 1, 2], [0, 1, 2], [0, 1, 2]],
   "exercises": [
     {
       "question": "I have a ruler ___ an eraser. (İkisi de var.)",

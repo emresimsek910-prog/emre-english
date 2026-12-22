@@ -18,7 +18,9 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-22
 - A1-54…A1-55: and/but/or ve before/after/until; 30 açıklamalı ders sorusu, 12 iki dilli diyalog satırı, 12 IPA kaydı, 2 üretim görevi.
 - Mavi Kapılı Kütüphane 49–50: 362 İngilizce kelime (boşlukla ayrılan), tam Türkçe çeviri, 10 kelime açıklaması, 4 okuma sorusu, 8 ifade eşleşmesi. 50/100 bölüm; tamamlanmış 100 bölümlük kitap 0/120.
-- Yeni ünite 15 bağımsız mini soru içerir; toplam 44 ünite, 187 mini soru. Önceki üniteler ve ilerleme anahtarları değişmedi. PWA v29, katalog v27, okuyucu v13.
+- Yeni ünite 15 bağımsız mini soru içerir; toplam 44 ünite, 187 mini soru. Önceki üniteler ve ilerleme anahtarları değişmedi. PWA v30, katalog v28, okuyucu v13.
+- PR #23 kalite düzeltmesi: 45 sorudaki üçlü cevap konumu döngüsü kaldırıldı. Karşıtlık sorularına Türkçe anlam ipucu eklendi. Öğrenme yolunda yalnızca ekrandaki sıra değişti; kaydedilmiş seçenek numaraları ve puanlama korundu.
+- Yerel Node kontrolleri ve WebKit mobil görünümünde soru, açıklama, puan ve devam senaryoları geçti. Fiziksel cihaz testi yapılmadı.
 - Önceki PR #22 CI başarılı (50774854374). Yeni veri yapısı ve eşleşmeler ön kontrolden geçti; yeni dal CI ve fiziksel cihaz testi ayrıca doğrulanmalıdır.
 - Zaman ifadeleri için [British Council A1-A2](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2-grammar/prepositions-of-time-at-in-on) başvuru kaynağıdır. Yeni örnekler ve hikâyeler özgündür.
 
