@@ -448,3 +448,14 @@ for(const id of ["A1-54","A1-55"]){
 const contrast=details["A1-54"].extra.find(q=>q.question.startsWith("The room is small,"));
 assert.match(contrast.question,/küçük ama aydınlık/);
 assert.equal(contrast.options[contrast.correct],"but");
+
+const advice=details["A1-56"], adviceQs=[advice.practice,...advice.extra];
+assert.equal(adviceQs.length,15);
+assert.equal(new Set(adviceQs.map(q=>q.question)).size,15);
+assert.deepEqual([0,1,2].map(i=>adviceQs.filter(q=>q.correct===i).length),[5,5,5]);
+const bridge=blueDoor.chapters.find(ch=>ch.id==="chapter-51");
+assert.ok(bridge&&bridge.extra.length===1);
+const bridgeReader=globalThis.EEReader, bridgePairs=bridgeReader.legacyBookPairs(bridge);
+assert.deepEqual(JSON.parse(JSON.stringify(bridgePairs.map(row=>row.map(bridgeReader.decode)))),JSON.parse(JSON.stringify(bridge.paragraphs)));
+assert.deepEqual(Array.from(bridgePairs,row=>bridgeReader.analyze(row).groups.size),[2,2]);
+assert.equal([...bridgeReader.renderPairs(bridgePairs).matchAll(/data-ee-pair=/g)].length,8);

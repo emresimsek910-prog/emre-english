@@ -1,19 +1,25 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-22 (Türkiye)
+Son kaynak denetimi: 2026-12-23 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 56 | 100 | 3 | 20 | 56 | 2000 | 3 |
+| A1 | 57 | 100 | 3 | 20 | 57 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **81** | **600** | **8** | **120** | **71** | **12.000** | **18** |
+| **TOPLAM** | **82** | **600** | **8** | **120** | **72** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-23
+- A1-56: should / shouldn't ile tavsiye ve must ile ayrım; 6 iki dilli diyalog, 6 IPA girdisi, 15 özgün açıklamalı soru ve üretim görevi.
+- Mavi Kapılı Kütüphane 51: 201 İngilizce kelime, tam Türkçe çeviri, 5 kelime, 2 okuma sorusu ve 4 dokunulabilir ifade eşleşmesi. 51/100 bölüm; 100 bölümlük tamamlanmış kitap 0/120.
+- A1-path-30: 15 ayrı özgün mini soru; toplam 45 ünite, 202 mini soru. Eski kayıt anahtarları ve soru sıraları korunur. PWA v32, katalog v29, okuyucu v14.
+- Önceki PR #23 güncel commit CI başarılı (51038099786). Yeni içerik yapısı ön kontrol edildi; yeni dalın CI, fiziksel iPhone ve uzman değerlendirmesi ayrıca doğrulanmalıdır.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-22
 - Seslendirme: desteklenmeyen tarayıcı veya son ses isteği başarısız olduğunda erişilebilir Türkçe bildirim. Hız değiştirirken önceki isteğin gecikmiş olayları yok sayılır; metin ve IPA korunur. Fiziksel cihazda duyulabilir ses ayrıca doğrulanmalıdır.
@@ -194,7 +200,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 81 yapılandırılmış ders ve kelime listeleri
+- [x] 82 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -215,8 +221,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-56 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 51. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-57 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 52. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 

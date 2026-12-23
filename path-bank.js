@@ -2686,3 +2686,185 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+
+// Original A1 unit, 2026-12-23.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-30",
+  "title": "Tavsiye iste ve öneride bulun",
+  "goal": "Should ile tavsiye ver, shouldn't ile olumsuz öneri yap; must ile zorunluluğu ayırt et.",
+  "example": [
+    "You should take a coat, but you shouldn't hurry.",
+    "Mont alman iyi olur ama acele etmemelisin."
+  ],
+  "lessons": [
+    56
+  ],
+  "exercises": [
+    {
+      "question": "My bag is heavy. I need advice.",
+      "options": [
+        "You should carry every book.",
+        "You should take out the books you don't need.",
+        "You should buy more books."
+      ],
+      "correct": 1,
+      "explanation": "Gereksiz kitapları çıkarmak ağır çantayı hafifletir; should öneri verir.",
+      "kind": "complete"
+    },
+    {
+      "question": "___ we ask the teacher? (Tavsiye iste.)",
+      "options": [
+        "Should",
+        "Does",
+        "Are"
+      ],
+      "correct": 0,
+      "explanation": "Should, tavsiye sorularında we öznesinin önüne gelir.",
+      "kind": "reply"
+    },
+    {
+      "question": "You should ___ your name on the card.",
+      "options": [
+        "writing",
+        "writes",
+        "write"
+      ],
+      "correct": 2,
+      "explanation": "Should sonrasında write yalın fiili kullanılır.",
+      "kind": "choose"
+    },
+    {
+      "question": "I have a headache. (Uygun basit tavsiye.)",
+      "options": [
+        "You should play loud music.",
+        "You should rest.",
+        "You should run all day."
+      ],
+      "correct": 1,
+      "explanation": "Dinlenmek bu bağlamda uygun basit bir öneridir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "They shouldn't ___ the door open. (Açık bırakmamalılar.)",
+      "options": [
+        "leave",
+        "leaves",
+        "left"
+      ],
+      "correct": 0,
+      "explanation": "Shouldn't sonrasında yalın leave kullanılır.",
+      "kind": "complete"
+    },
+    {
+      "question": "You shouldn't eat so fast. ne demek?",
+      "options": [
+        "Çok hızlı yemelisin.",
+        "Hızlı yemek yiyorsun.",
+        "Bu kadar hızlı yememen iyi olur."
+      ],
+      "correct": 2,
+      "explanation": "Shouldn't olumsuz tavsiyedir; so fast, bu kadar hızlı demektir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Which sentence asks for advice?",
+      "options": [
+        "Can you swim?",
+        "I am at school.",
+        "Should I take the bus?"
+      ],
+      "correct": 2,
+      "explanation": "Should I...? öneri veya tavsiye istemek için kullanılır.",
+      "kind": "choose"
+    },
+    {
+      "question": "Mustn't ile shouldn't arasındaki fark hangisi?",
+      "options": [
+        "Mustn't yasak, shouldn't genelde olumsuz tavsiye.",
+        "İkisi de yalnızca geçmiş zaman.",
+        "Shouldn't zorunlu olumlu eylem."
+      ],
+      "correct": 0,
+      "explanation": "Mustn't bir yasağı, shouldn't çoğu durumda yapılmaması önerilen eylemi ifade eder.",
+      "kind": "meaning"
+    },
+    {
+      "question": "She should ___ early. (Erken gelmesi iyi olur.)",
+      "options": [
+        "comes",
+        "come",
+        "to come"
+      ],
+      "correct": 1,
+      "explanation": "Should'dan sonra üçüncü tekil kişide bile come yalın kalır.",
+      "kind": "complete"
+    },
+    {
+      "question": "Should he call the office? (Olumlu kısa yanıt.)",
+      "options": [
+        "Yes, he is.",
+        "Yes, he does.",
+        "Yes, he should."
+      ],
+      "correct": 2,
+      "explanation": "Kısa yanıtta should tekrarlanır.",
+      "kind": "reply"
+    },
+    {
+      "question": "You should take a map. ne demek?",
+      "options": [
+        "Harita alman iyi olur.",
+        "Haritayı alamazsın.",
+        "Haritayı almıştın."
+      ],
+      "correct": 0,
+      "explanation": "Should take, yanında harita bulundurmanın uygun olduğunu ifade eder.",
+      "kind": "choose"
+    },
+    {
+      "question": "The library is quiet. (Gürültü yapmamaya yönelik tavsiye.)",
+      "options": [
+        "We should shout.",
+        "We shouldn't talk loudly.",
+        "We should sing loudly."
+      ],
+      "correct": 1,
+      "explanation": "Shouldn't talk loudly sessiz ortam için uygun olumsuz öneridir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "What should she bring? sorusunda ne isteniyor?",
+      "options": [
+        "Nerede olduğunu.",
+        "Ne getirmesinin iyi olacağını.",
+        "Ne getirdiğini."
+      ],
+      "correct": 1,
+      "explanation": "What + should, yapılması önerilen eylemin nesnesini sorar.",
+      "kind": "complete"
+    },
+    {
+      "question": "Should I open the window? (Olumsuz kısa yanıt.)",
+      "options": [
+        "No, you shouldn't.",
+        "No, you aren't.",
+        "No, you don't."
+      ],
+      "correct": 0,
+      "explanation": "Should sorusunun olumsuz kısa cevabı shouldn't içerir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Hangisi dil bilgisi bakımından doğru?",
+      "options": [
+        "We should to wait.",
+        "We should waits.",
+        "We should wait."
+      ],
+      "correct": 2,
+      "explanation": "We + should + wait yapısı doğrudur; to ve -s kullanılmaz.",
+      "kind": "choose"
+    }
+  ]
+});
