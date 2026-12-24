@@ -459,3 +459,14 @@ const bridgeReader=globalThis.EEReader, bridgePairs=bridgeReader.legacyBookPairs
 assert.deepEqual(JSON.parse(JSON.stringify(bridgePairs.map(row=>row.map(bridgeReader.decode)))),JSON.parse(JSON.stringify(bridge.paragraphs)));
 assert.deepEqual(Array.from(bridgePairs,row=>bridgeReader.analyze(row).groups.size),[2,2]);
 assert.equal([...bridgeReader.renderPairs(bridgePairs).matchAll(/data-ee-pair=/g)].length,8);
+
+const quantities=details["A1-57"],quantityQs=[quantities.practice,...quantities.extra];
+assert.equal(quantityQs.length,15);
+assert.equal(new Set(quantityQs.map(q=>q.question)).size,15);
+assert.deepEqual([0,1,2].map(i=>quantityQs.filter(q=>q.correct===i).length),[5,5,5]);
+const newDisplay=blueDoor.chapters.find(ch=>ch.id==="chapter-52");
+assert.ok(newDisplay&&newDisplay.extra.length===1);
+const displayReader=globalThis.EEReader,displayPairs=displayReader.legacyBookPairs(newDisplay);
+assert.deepEqual(JSON.parse(JSON.stringify(displayPairs.map(row=>row.map(displayReader.decode)))),JSON.parse(JSON.stringify(newDisplay.paragraphs)));
+assert.deepEqual(Array.from(displayPairs,row=>displayReader.analyze(row).groups.size),[2,2]);
+assert.equal([...displayReader.renderPairs(displayPairs).matchAll(/data-ee-pair=/g)].length,8);

@@ -2868,3 +2868,184 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-24.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-31",
+  "title": "Birkaç nesne, biraz malzeme",
+  "goal": "A few ve a little ile küçük miktarları belirt; sayılabilir çoğul ve sayılamayan isimleri ayırt et.",
+  "example": [
+    "We need a few cups and a little water.",
+    "Birkaç bardağa ve biraz suya ihtiyacımız var."
+  ],
+  "lessons": [
+    57
+  ],
+  "exercises": [
+    {
+      "question": "There are ___ books in my bag. (Birkaç kitap.)",
+      "options": [
+        "a little",
+        "a few",
+        "much"
+      ],
+      "correct": 1,
+      "explanation": "Books sayılabilir çoğul bir isimdir; a few gerekir.",
+      "kind": "complete"
+    },
+    {
+      "question": "Can you give me ___ advice? (Biraz tavsiye.)",
+      "options": [
+        "a little",
+        "a few",
+        "many"
+      ],
+      "correct": 0,
+      "explanation": "Advice sayılamayan bir isimdir. A little advice doğru kullanımdır.",
+      "kind": "reply"
+    },
+    {
+      "question": "Which phrase is correct?",
+      "options": [
+        "a few cheese",
+        "a little keys",
+        "a few keys"
+      ],
+      "correct": 2,
+      "explanation": "Keys çoğul sayılabilir; a few keys birkaç anahtar demektir.",
+      "kind": "choose"
+    },
+    {
+      "question": "I have a little money. Türkçesi hangisi?",
+      "options": [
+        "Birkaç param var.",
+        "Biraz param var.",
+        "Hiç param yok."
+      ],
+      "correct": 1,
+      "explanation": "Money sayılamayan isim olarak kullanılır; a little money biraz para demektir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "There ___ a few people at the door.",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "correct": 2,
+      "explanation": "People çoğuldur, bu nedenle there are kullanılır.",
+      "kind": "complete"
+    },
+    {
+      "question": "She put ___ oil in the pan. (Biraz yağ.)",
+      "options": [
+        "a little",
+        "a few",
+        "many"
+      ],
+      "correct": 0,
+      "explanation": "Oil burada sayılamayan bir maddedir, a little ile kullanılır.",
+      "kind": "reply"
+    },
+    {
+      "question": "A few tickets ne anlama gelir?",
+      "options": [
+        "Biraz bilet parası",
+        "Birkaç bilet",
+        "Hiç bilet yok"
+      ],
+      "correct": 1,
+      "explanation": "Tickets sayılabilen çoğul isimdir; a few birkaç demektir.",
+      "kind": "choose"
+    },
+    {
+      "question": "We only need a little ___.",
+      "options": [
+        "tables",
+        "plates",
+        "paper"
+      ],
+      "correct": 2,
+      "explanation": "Paper burada malzeme anlamında sayılamaz; a little paper doğrudur.",
+      "kind": "meaning"
+    },
+    {
+      "question": "How can you say 'birkaç bardak süt'?",
+      "options": [
+        "a few glasses of milk",
+        "a little glasses of milk",
+        "a few milk"
+      ],
+      "correct": 0,
+      "explanation": "Glasses sayılabilir birimlerdir. Milk tek başına sayılamaz.",
+      "kind": "complete"
+    },
+    {
+      "question": "There ___ a little soup in the bowl.",
+      "options": [
+        "is",
+        "are",
+        "am"
+      ],
+      "correct": 0,
+      "explanation": "Soup miktar olarak sayılamayan isimdir, there is ile kullanılır.",
+      "kind": "reply"
+    },
+    {
+      "question": "Have you got a few stamps? Olumlu yanıt hangisi?",
+      "options": [
+        "Yes, I am.",
+        "Yes, I do have a little water.",
+        "Yes, I have."
+      ],
+      "correct": 2,
+      "explanation": "Have you got sorusu Yes, I have şeklinde kısaca yanıtlanabilir.",
+      "kind": "choose"
+    },
+    {
+      "question": "Biraz boş yer anlamına gelen ifade hangisi?",
+      "options": [
+        "a few space",
+        "a little space",
+        "a few spaces of water"
+      ],
+      "correct": 1,
+      "explanation": "Space burada boş alan anlamında sayılamaz; a little space uygundur.",
+      "kind": "meaning"
+    },
+    {
+      "question": "The shop has a few bags left. Ne anlama gelir?",
+      "options": [
+        "Dükkânda birkaç çanta kalmış.",
+        "Dükkânda hiç çanta kalmamış.",
+        "Dükkânda sadece biraz süt kalmış."
+      ],
+      "correct": 0,
+      "explanation": "Bags çoğul sayılabilir isimdir ve left burada kalan miktarı anlatır.",
+      "kind": "complete"
+    },
+    {
+      "question": "I want ___ coffee and two sandwiches. (Biraz kahve.)",
+      "options": [
+        "a few",
+        "a little",
+        "many"
+      ],
+      "correct": 1,
+      "explanation": "Coffee burada içeceğin miktarıdır. A little coffee uygundur.",
+      "kind": "reply"
+    },
+    {
+      "question": "Hangisi küçük ama sıfır olmayan iki miktarı doğru anlatır?",
+      "options": [
+        "a few sugar and a little pens",
+        "a little sugar and a little pens",
+        "a little sugar and a few pens"
+      ],
+      "correct": 2,
+      "explanation": "Sugar sayılamaz; pens sayılabilir çoğuldur. İkisinde de küçük pozitif miktar belirtilir.",
+      "kind": "choose"
+    }
+  ]
+});
