@@ -3049,3 +3049,184 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-25.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-32",
+  "title": "Gereğinden fazla mı, yeterli mi?",
+  "goal": "Too ve enough ile uygunluk, aşırılık ve yeterlilik belirt; isim ve sıfatların sözcük sırasını ayırt et.",
+  "example": [
+    "The shelf is too high, but the table is low enough.",
+    "Raf fazla yüksek ama masa yeterince alçak."
+  ],
+  "lessons": [
+    58
+  ],
+  "exercises": [
+    {
+      "question": "The soup is ___ salty for me to eat. (Yiyemeyeceğim kadar tuzlu.)",
+      "options": [
+        "too",
+        "enough",
+        "many"
+      ],
+      "correct": 0,
+      "explanation": "Too salty tuzun sorun oluşturacak kadar fazla olduğunu ifade eder.",
+      "kind": "complete"
+    },
+    {
+      "question": "This room is quiet ___. (Yeterince sessiz.)",
+      "options": [
+        "much",
+        "too",
+        "enough"
+      ],
+      "correct": 2,
+      "explanation": "Quiet bir sıfattır. Enough sıfatın sonrasında gelir.",
+      "kind": "choose"
+    },
+    {
+      "question": "We need ___ cups for ten guests. (Yeterli sayıda bardak.)",
+      "options": [
+        "too much",
+        "enough",
+        "enough quiet"
+      ],
+      "correct": 1,
+      "explanation": "Enough + isim gereken miktarı veya sayıyı belirtir.",
+      "kind": "reply"
+    },
+    {
+      "question": "There are too many cars in this street. Ne demek?",
+      "options": [
+        "Bu sokakta hiç araba yok.",
+        "Bu sokakta gereğinden fazla araba var.",
+        "Bu sokakta yeterince yer var."
+      ],
+      "correct": 1,
+      "explanation": "Too many, çoğul sayılabilir isimlerden önce gelerek aşırılık bildirir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "He is too tired to cook tonight. Ne anlatıyor?",
+      "options": [
+        "Bu akşam yemek yapacak kadar enerjisi var.",
+        "Bu akşam yemek yapmak istiyor.",
+        "Bu akşam yemek yapamayacak kadar yorgun."
+      ],
+      "correct": 2,
+      "explanation": "Too tired to cook, yorgunluğun yemek yapmaya engel olduğunu anlatır.",
+      "kind": "complete"
+    },
+    {
+      "question": "Is your phone loud enough? Olumsuz kısa yanıt hangisi?",
+      "options": [
+        "No, it isn't.",
+        "No, it doesn't.",
+        "No, I haven't."
+      ],
+      "correct": 0,
+      "explanation": "Is ile sorulan soruya it isn't ile olumsuz kısa cevap verilebilir.",
+      "kind": "choose"
+    },
+    {
+      "question": "We put ___ oil in the pan. Now the food is greasy. (Fazla yağ.)",
+      "options": [
+        "too many",
+        "too much",
+        "many"
+      ],
+      "correct": 1,
+      "explanation": "Oil sayılamayan bir isimdir. Aşırı miktar için too much oil deriz.",
+      "kind": "reply"
+    },
+    {
+      "question": "Yeterince paramız yok. Hangisi doğru?",
+      "options": [
+        "We have too money.",
+        "We have money too.",
+        "We don't have enough money."
+      ],
+      "correct": 2,
+      "explanation": "Don't have enough + isim, gerekli miktarın bulunmadığını belirtir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "The shoes are ___ small. I can't wear them.",
+      "options": [
+        "too",
+        "enough",
+        "many"
+      ],
+      "correct": 0,
+      "explanation": "Ayakkabıları giyememek bir soruna işaret eder; too small uygun ifadedir.",
+      "kind": "complete"
+    },
+    {
+      "question": "The light is bright enough to read. Türkçesi hangisi?",
+      "options": [
+        "Işık okumak için fazla parlak.",
+        "Işık okumak için yeterince parlak.",
+        "Okuyacak yeterli kitabım yok."
+      ],
+      "correct": 1,
+      "explanation": "Bright enough to read, okuma için yeterli parlaklığı anlatır.",
+      "kind": "choose"
+    },
+    {
+      "question": "Hangisi doğru sözcük sırasıdır?",
+      "options": [
+        "Enough clean the kitchen is.",
+        "The kitchen is enough clean.",
+        "The kitchen is clean enough."
+      ],
+      "correct": 2,
+      "explanation": "Enough sıfatı takip eder: clean enough.",
+      "kind": "reply"
+    },
+    {
+      "question": "There are ___ seats for all of us. (Hepimize yetecek koltuk.)",
+      "options": [
+        "enough",
+        "too much",
+        "a little"
+      ],
+      "correct": 0,
+      "explanation": "Enough seats, gerekli sayıda koltuğun bulunduğu anlamına gelir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "It is very cold, but I can walk outside. Very burada ne yapar?",
+      "options": [
+        "Dışarı çıkmanın imkânsız olduğunu söyler.",
+        "Yeterlilik belirtir.",
+        "Soğukluğun derecesini artırır, tek başına engel belirtmez."
+      ],
+      "correct": 2,
+      "explanation": "Very sıfatı güçlendirir. Too cold to walk yürümeye engel olan soğukluğu anlatır.",
+      "kind": "complete"
+    },
+    {
+      "question": "The lift is not wide enough for this cart. Ne demek?",
+      "options": [
+        "Asansör bu taşıma arabası için yeterince geniş değil.",
+        "Asansör bu araba için fazla geniş.",
+        "Bu araba asansörden yeterince hızlı."
+      ],
+      "correct": 0,
+      "explanation": "Not wide enough, gereken genişliğin bulunmadığını belirtir.",
+      "kind": "choose"
+    },
+    {
+      "question": "Hangisi 'Gereğinden fazla gürültü var ama yeterli sandalyemiz var' anlamına gelir?",
+      "options": [
+        "There is too many noise, but we have chairs enough.",
+        "There is too much noise, but we have enough chairs.",
+        "There is enough noise, but we have too chairs."
+      ],
+      "correct": 1,
+      "explanation": "Noise sayılamaz, too much ile kullanılır. Enough chairs gerekli sayıda sandalye olduğunu söyler.",
+      "kind": "reply"
+    }
+  ]
+});

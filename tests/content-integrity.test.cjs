@@ -470,3 +470,14 @@ const displayReader=globalThis.EEReader,displayPairs=displayReader.legacyBookPai
 assert.deepEqual(JSON.parse(JSON.stringify(displayPairs.map(row=>row.map(displayReader.decode)))),JSON.parse(JSON.stringify(newDisplay.paragraphs)));
 assert.deepEqual(Array.from(displayPairs,row=>displayReader.analyze(row).groups.size),[2,2]);
 assert.equal([...displayReader.renderPairs(displayPairs).matchAll(/data-ee-pair=/g)].length,8);
+
+const suitability=details["A1-58"],suitabilityQs=[suitability.practice,...suitability.extra];
+assert.equal(suitabilityQs.length,15);
+assert.equal(new Set(suitabilityQs.map(q=>q.question)).size,15);
+assert.deepEqual([0,1,2].map(i=>suitabilityQs.filter(q=>q.correct===i).length),[5,5,5]);
+const lowTable=blueDoor.chapters.find(ch=>ch.id==="chapter-53");
+assert.ok(lowTable&&lowTable.extra.length===1);
+const lowReader=globalThis.EEReader,lowPairs=lowReader.legacyBookPairs(lowTable);
+assert.deepEqual(JSON.parse(JSON.stringify(lowPairs.map(row=>row.map(lowReader.decode)))),JSON.parse(JSON.stringify(lowTable.paragraphs)));
+assert.deepEqual(Array.from(lowPairs,row=>lowReader.analyze(row).groups.size),[2,2]);
+assert.equal([...lowReader.renderPairs(lowPairs).matchAll(/data-ee-pair=/g)].length,8);
