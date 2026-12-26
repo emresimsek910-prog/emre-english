@@ -1,19 +1,25 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-25 (Türkiye)
+Son kaynak denetimi: 2026-12-26 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 59 | 100 | 3 | 20 | 59 | 2000 | 3 |
+| A1 | 60 | 100 | 3 | 20 | 60 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **84** | **600** | **8** | **120** | **74** | **12.000** | **18** |
+| **TOPLAM** | **85** | **600** | **8** | **120** | **75** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-26
+- A1-59: etkinlik tercihleri, enjoy / like / love / don't mind + -ing ve want / would like + to; 6 iki dilli diyalog, 6 IPA, 15 açıklamalı soru ve üretim görevi. Dil bilgisi referansı: [British Council](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/verbs-followed-ing-or-infinitive?page=2).
+- Mavi Kapılı Kütüphane 54: 221 İngilizce kelime, tam Türkçe çeviri, 5 kelime, 2 soru, 4 ifade eşleşmesi. 54/100 bölüm; tamamlanmış uzun kitap 0/120.
+- A1-path-33: 15 ayrı açıklamalı mini soru; toplam 48 ünite ve 247 mini soru. PWA v35, katalog v32, okuyucu v17. Eski kimlikler korunur.
+- Önceki PR #26 CI başarılı (51731931300). Yeni soruların sayısı, cevap dağılımı, benzersizlik ve ifade eşleşmeleri ön kontrolden geçti; yeni CI ve fiziksel cihaz testleri ayrıca doğrulanmalıdır.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-25
 - A1-58: too / enough ile uygunluk, miktar ve sözcük sırası; 6 iki dilli diyalog, 6 IPA, 15 açıklamalı soru ve üretim görevi.
@@ -212,7 +218,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 84 yapılandırılmış ders ve kelime listeleri
+- [x] 85 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -233,8 +239,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-59 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 54. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-60 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 55. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 

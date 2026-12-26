@@ -3230,3 +3230,184 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-26.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-33",
+  "title": "Hobiler ve etkinlik tercihleri",
+  "goal": "Enjoy, like, love, don't mind ve want ile etkinlik tercihlerini ve isteklerini doğru fiil biçimleriyle anlat.",
+  "example": [
+    "I enjoy drawing, but I want to read today.",
+    "Resim yapmaktan hoşlanırım ama bugün okumak istiyorum."
+  ],
+  "lessons": [
+    59
+  ],
+  "exercises": [
+    {
+      "question": "They enjoy ___ chess after school.",
+      "options": [
+        "play",
+        "playing",
+        "to play"
+      ],
+      "correct": 1,
+      "explanation": "Enjoy sonrasında playing gerekir; play chess satranç oynamak anlamındadır.",
+      "kind": "complete"
+    },
+    {
+      "question": "I don't mind ___ the window. (Pencereyi açmak sorun değil.)",
+      "options": [
+        "opening",
+        "to open",
+        "open"
+      ],
+      "correct": 0,
+      "explanation": "Don't mind sonrasında opening kullanılır.",
+      "kind": "choose"
+    },
+    {
+      "question": "My father ___ fixing old clocks. (Çok sever.)",
+      "options": [
+        "love",
+        "loving",
+        "loves"
+      ],
+      "correct": 2,
+      "explanation": "My father üçüncü tekil öznedir; love fiiline -s eklenir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Does Mia like running? Olumsuz kısa yanıt hangisi?",
+      "options": [
+        "No, she isn't.",
+        "No, she doesn't.",
+        "No, she don't."
+      ],
+      "correct": 1,
+      "explanation": "Does sorusuna üçüncü tekil olumsuz kısa yanıt she doesn't olur.",
+      "kind": "meaning"
+    },
+    {
+      "question": "I want ___ a cake for my friend.",
+      "options": [
+        "to bake",
+        "baking",
+        "bake"
+      ],
+      "correct": 0,
+      "explanation": "Want ardından eylem belirtmek için to bake kullanılır.",
+      "kind": "complete"
+    },
+    {
+      "question": "Sit fiilinin -ing biçimi hangisi?",
+      "options": [
+        "siting",
+        "siteing",
+        "sitting"
+      ],
+      "correct": 2,
+      "explanation": "Sit tek hecelidir ve kısa sesliyle biter; t çiftlenir.",
+      "kind": "choose"
+    },
+    {
+      "question": "We like walking by the river. Ne demek?",
+      "options": [
+        "Nehirde yüzmek istiyoruz.",
+        "Nehir kenarında yürümeyi severiz.",
+        "Nehir kenarına gitmiyoruz."
+      ],
+      "correct": 1,
+      "explanation": "Walking by the river nehir kenarında yürümek; like ise hoşlanmak anlamındadır.",
+      "kind": "reply"
+    },
+    {
+      "question": "He doesn't ___ reading maps. (Harita okumayı sevmiyor.)",
+      "options": [
+        "like",
+        "likes",
+        "liking"
+      ],
+      "correct": 0,
+      "explanation": "Doesn't varsa ana fiil yalın olmalıdır.",
+      "kind": "meaning"
+    },
+    {
+      "question": "Ride fiilinin -ing biçimi hangisi?",
+      "options": [
+        "rideing",
+        "ridding",
+        "riding"
+      ],
+      "correct": 2,
+      "explanation": "Ride sonundaki e düşer ve riding olur; çift d farklı bir fiile ait biçimdir.",
+      "kind": "complete"
+    },
+    {
+      "question": "Would you like ___ us tomorrow? (Yarın bize katılmak ister misin?)",
+      "options": [
+        "joining",
+        "to join",
+        "join"
+      ],
+      "correct": 1,
+      "explanation": "Would like, eylem ile kullanıldığında to join biçimini alır.",
+      "kind": "choose"
+    },
+    {
+      "question": "She enjoys making paper flowers. She enjoys hangi etkinliği belirtir?",
+      "options": [
+        "Kâğıttan çiçek yapmayı.",
+        "Çiçek satın almayı.",
+        "Çiçeklere su vermeyi."
+      ],
+      "correct": 0,
+      "explanation": "Making paper flowers kâğıttan çiçek yapmak demektir.",
+      "kind": "reply"
+    },
+    {
+      "question": "___ they enjoy taking photos?",
+      "options": [
+        "Are",
+        "Does",
+        "Do"
+      ],
+      "correct": 2,
+      "explanation": "They ile geniş zaman soru yardımcı fiili do kullanılır.",
+      "kind": "meaning"
+    },
+    {
+      "question": "I don't mind taking the bus. Hangi durumla uyumlu?",
+      "options": [
+        "Otobüse binmekten nefret ediyorum.",
+        "Otobüse binmek benim için sorun değil.",
+        "Otobüse binmem yasak."
+      ],
+      "correct": 1,
+      "explanation": "Don't mind bir etkinliğe itiraz olmadığını ifade eder.",
+      "kind": "complete"
+    },
+    {
+      "question": "Hangisi dil bilgisi açısından doğru?",
+      "options": [
+        "She likes to draw in the evening.",
+        "She enjoys to draw in the evening.",
+        "She want drawing in the evening."
+      ],
+      "correct": 0,
+      "explanation": "Like to draw mümkündür. Enjoy drawing, want to draw biçimlerini gerektirir.",
+      "kind": "choose"
+    },
+    {
+      "question": "Ali fotoğraf çekmeyi sever ama video çekmek istemiyor.",
+      "options": [
+        "Ali likes take photos but doesn't wants to make a video.",
+        "Ali like taking photos but don't want making a video.",
+        "Ali likes taking photos but doesn't want to make a video."
+      ],
+      "correct": 2,
+      "explanation": "Likes taking ve doesn't want to make, iki farklı fiil kalıbını ve üçüncü kişi uyumunu doğru kullanır.",
+      "kind": "reply"
+    }
+  ]
+});
