@@ -3411,3 +3411,184 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-27.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-34",
+  "title": "İnsanları betimleme",
+  "goal": "Görünüş, kişilik ve tercih sorularını ayırt et; be, have ve wear yapılarını kullan.",
+  "example": [
+    "He has curly hair and is very kind.",
+    "Kıvırcık saçlı ve çok nazik biri."
+  ],
+  "lessons": [
+    60
+  ],
+  "exercises": [
+    {
+      "question": "My grandpa ___ a grey beard.",
+      "options": [
+        "is",
+        "has",
+        "have"
+      ],
+      "correct": 1,
+      "explanation": "Grandpa tekil üçüncü kişidir; sakal sahip olunan bir özelliktir.",
+      "kind": "complete"
+    },
+    {
+      "question": "Hangisi kuzeninin görünüşünü sorar?",
+      "options": [
+        "What does your cousin look like?",
+        "What does your cousin like?",
+        "Where is your cousin?"
+      ],
+      "correct": 0,
+      "explanation": "Look like bu bağlamda dış görünüşü sorar.",
+      "kind": "choose"
+    },
+    {
+      "question": "What is your classmate like? (Kişilik)",
+      "options": [
+        "He is at school.",
+        "He likes football.",
+        "He is helpful."
+      ],
+      "correct": 2,
+      "explanation": "Helpful yardımsever anlamında kişilik sıfatıdır.",
+      "kind": "reply"
+    },
+    {
+      "question": "Our new neighbours ___ friendly.",
+      "options": [
+        "has",
+        "are",
+        "is"
+      ],
+      "correct": 1,
+      "explanation": "Neighbours çoğuldur; friendly sıfatından önce are gelir.",
+      "kind": "complete"
+    },
+    {
+      "question": "Does your father wear a hat at work?",
+      "options": [
+        "Yes, he does.",
+        "Yes, he wears.",
+        "Yes, he is."
+      ],
+      "correct": 0,
+      "explanation": "Does ile başlayan sorunun kısa cevabında does kullanılır.",
+      "kind": "reply"
+    },
+    {
+      "question": "Onun düz saçları var. (Bir erkek)",
+      "options": [
+        "He is straight hair.",
+        "He have straight hairs.",
+        "He has straight hair."
+      ],
+      "correct": 2,
+      "explanation": "Has + hair sahiplik anlatır; hair genel anlamda sayılamaz.",
+      "kind": "choose"
+    },
+    {
+      "question": "My sister doesn't ___ glasses.",
+      "options": [
+        "wears",
+        "wear",
+        "wearing"
+      ],
+      "correct": 1,
+      "explanation": "Doesn't sonrasında fiil yalın kalır.",
+      "kind": "complete"
+    },
+    {
+      "question": "Is your new coach patient?",
+      "options": [
+        "No, he isn't.",
+        "No, he doesn't.",
+        "No, he hasn't."
+      ],
+      "correct": 0,
+      "explanation": "Is sorusuna isn't ile olumsuz kısa cevap verilir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Hangisi kişilik özelliğidir: beard, glasses, patient?",
+      "options": [
+        "beard",
+        "glasses",
+        "patient"
+      ],
+      "correct": 2,
+      "explanation": "Patient burada sabırlı demektir.",
+      "kind": "choose"
+    },
+    {
+      "question": "I ___ short and my brother is tall.",
+      "options": [
+        "have",
+        "am",
+        "has"
+      ],
+      "correct": 1,
+      "explanation": "I ile be fiilinin biçimi am'dir.",
+      "kind": "complete"
+    },
+    {
+      "question": "Gözlük takıyorum. (Doğru İngilizce cümle)",
+      "options": [
+        "I wear glasses.",
+        "I am glasses.",
+        "I wears glasses."
+      ],
+      "correct": 0,
+      "explanation": "Wear glasses gözlük takmak demektir; I ile fiil yalın kalır.",
+      "kind": "choose"
+    },
+    {
+      "question": "What does Nina like?",
+      "options": [
+        "She has long hair.",
+        "She is friendly.",
+        "She likes puzzles."
+      ],
+      "correct": 2,
+      "explanation": "Look olmadan does ... like sevilen şeyleri sorar.",
+      "kind": "reply"
+    },
+    {
+      "question": "The little boy ___ have curly hair.",
+      "options": [
+        "isn't",
+        "doesn't",
+        "don't"
+      ],
+      "correct": 1,
+      "explanation": "Tekil üçüncü kişide sahiplik olumsuzu doesn't have olur.",
+      "kind": "complete"
+    },
+    {
+      "question": "İki kişiyi doğru betimleyen cümleyi seç.",
+      "options": [
+        "They have dark eyes and are quiet.",
+        "They has dark eyes and is quiet.",
+        "They are dark eyes and have quiet."
+      ],
+      "correct": 0,
+      "explanation": "Have dark eyes sahiplik; are quiet sıfat kullanımıdır.",
+      "kind": "choose"
+    },
+    {
+      "question": "What does your imaginary character look like?",
+      "options": [
+        "She likes apples.",
+        "She lives in town.",
+        "She has black hair and blue eyes."
+      ],
+      "correct": 2,
+      "explanation": "Saç ve göz rengi dış görünüşü anlatır.",
+      "kind": "reply"
+    }
+  ]
+});

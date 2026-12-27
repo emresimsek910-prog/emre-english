@@ -1,19 +1,25 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-26 (Türkiye)
+Son kaynak denetimi: 2026-12-27 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 60 | 100 | 3 | 20 | 60 | 2000 | 3 |
+| A1 | 61 | 100 | 3 | 20 | 61 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **85** | **600** | **8** | **120** | **75** | **12.000** | **18** |
+| **TOPLAM** | **86** | **600** | **8** | **120** | **76** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-27
+- A1-60: look like / be like, be / have / wear ile insanları betimleme; 6 iki dilli diyalog, 6 IPA, 15 açıklamalı soru ve üretim görevi.
+- Mavi Kapılı Kütüphane 55: 211 İngilizce kelime, tam Türkçe çeviri, 5 kelime, 2 soru, 4 ifade eşleşmesi. 55/100 bölüm; tamamlanmış uzun kitap 0/120.
+- A1-path-34: 15 ayrı açıklamalı mini soru; toplam 49 ünite ve 262 mini soru. PWA v36, katalog v33, okuyucu v18. Eski kimlikler korunur.
+- Önceki PR #27 CI başarılı. Yeni soru şeması, benzersizlik, cevap dağılımı ve ifade eşleşmeleri ön kontrol edildi; yeni CI ve fiziksel cihaz testleri ayrıca doğrulanmalıdır.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-26
 - A1-59: etkinlik tercihleri, enjoy / like / love / don't mind + -ing ve want / would like + to; 6 iki dilli diyalog, 6 IPA, 15 açıklamalı soru ve üretim görevi. Dil bilgisi referansı: [British Council](https://learnenglish.britishcouncil.org/free-resources/grammar/a1-a2/verbs-followed-ing-or-infinitive?page=2).
@@ -218,7 +224,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 85 yapılandırılmış ders ve kelime listeleri
+- [x] 86 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -239,8 +245,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-60 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 55. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-61 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 56. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 
