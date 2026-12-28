@@ -1,19 +1,26 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-27 (Türkiye)
+Son kaynak denetimi: 2026-12-28 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 61 | 100 | 3 | 20 | 61 | 2000 | 3 |
+| A1 | 62 | 100 | 3 | 20 | 62 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **86** | **600** | **8** | **120** | **76** | **12.000** | **18** |
+| **TOPLAM** | **87** | **600** | **8** | **120** | **77** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-28
+- A1-61: eşya şekilleri ve malzemeleri, made of, 6 iki dilli diyalog, 6 örnekli IPA kelime, 15 açıklamalı soru, üretim görevi.
+- Mavi Kapılı Kütüphane 56: 220 İngilizce kelime, tam Türkçe çeviri, 5 kelime, 2 açıklamalı soru ve 4 ifade eşlemesi. 56/100 bölüm; tamamlanmış uzun kitap 0/120.
+- A1-path-35: 15 özgün mini soru; 50 ünite, 277 mini soru. PWA v37, katalog v34, okuyucu v19.
+- PR #28 CI 8/9: öğrenme yolu testinde eski path-bank.js?v=32 sabiti kullanıldığı için hata verdi. Test artık HTML'deki dört güncel script URL'sinin önbellek listesinde olmasını denetliyor. Yeni paket CI ve fiziksel cihaz sonuçları ayrıca doğrulanmalıdır.
+- Yeni sorular, seçenek dağılımı, eski sorularla tam eşleşme ve çeviri alt dizileri ön kontrol edildi; mevcut kimlikler ve kayıt motoru değiştirilmedi.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-27
 - A1-60: look like / be like, be / have / wear ile insanları betimleme; 6 iki dilli diyalog, 6 IPA, 15 açıklamalı soru ve üretim görevi.
@@ -224,7 +231,7 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Mevcut teknik yetenekler
 - [x] Altı seviye seçimi
-- [x] 86 yapılandırılmış ders ve kelime listeleri
+- [x] 87 yapılandırılmış ders ve kelime listeleri
 - [x] Kısa okuma metinleri ve kelime anlamı
 - [x] Tarayıcı ses senteziyle İngilizce seslendirme (cihaz desteğine bağlı)
 - [x] Yerel ilerleme kaydı (yalnızca aynı tarayıcı/cihaz; hesap senkronizasyonu yok)
@@ -245,8 +252,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-61 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 56. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-62 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 57. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 
