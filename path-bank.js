@@ -3592,3 +3592,184 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-28.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-35",
+  "title": "Eşyaların şekli ve malzemesi",
+  "goal": "Günlük nesneleri şekil ve malzemeleriyle betimle; made of ile bilgi sor.",
+  "example": [
+    "The lid is made of glass.",
+    "Kapak camdan yapılmış."
+  ],
+  "lessons": [
+    61
+  ],
+  "exercises": [
+    {
+      "question": "My new desk ___ made of wood.",
+      "options": [
+        "are",
+        "does",
+        "is"
+      ],
+      "correct": 2,
+      "explanation": "Desk tekil bir isimdir; made of öncesinde is gerekir.",
+      "kind": "complete"
+    },
+    {
+      "question": "What shape is the clock? (yuvarlak)",
+      "options": [
+        "It's round.",
+        "It's made of metal.",
+        "It's on the wall."
+      ],
+      "correct": 0,
+      "explanation": "Round şekil bildirir; metal malzeme, wall konum anlatır.",
+      "kind": "reply"
+    },
+    {
+      "question": "Which phrase means 'metal kaşık'?",
+      "options": [
+        "a spoon of soup",
+        "a metal spoon",
+        "a spoon metal"
+      ],
+      "correct": 1,
+      "explanation": "Metal malzemesi kaşık isminden önce gelir.",
+      "kind": "choose"
+    },
+    {
+      "question": "___ are the plates made of?",
+      "options": [
+        "Who",
+        "What",
+        "When"
+      ],
+      "correct": 1,
+      "explanation": "What malzemeyi sorar; who kişi, when zaman sorar.",
+      "kind": "complete"
+    },
+    {
+      "question": "The red lid isn't made of glass. Türkçesi?",
+      "options": [
+        "Kırmızı kapak camdan yapılmış.",
+        "Cam kapak kırmızı değil.",
+        "Kırmızı kapak camdan yapılmamış."
+      ],
+      "correct": 2,
+      "explanation": "Isn't made of, belirtilen malzemeden yapılmadığını söyler.",
+      "kind": "reply"
+    },
+    {
+      "question": "A large square window hangi nesneyi anlatır?",
+      "options": [
+        "Büyük kare pencere.",
+        "Küçük yuvarlak pencere.",
+        "Büyük yuvarlak ayna."
+      ],
+      "correct": 0,
+      "explanation": "Large büyük, square kare, window pencere anlamına gelir.",
+      "kind": "choose"
+    },
+    {
+      "question": "Are those shelves made of wood? (Olumlu kısa cevap)",
+      "options": [
+        "Yes, it is.",
+        "Yes, they do.",
+        "Yes, they are."
+      ],
+      "correct": 2,
+      "explanation": "Are ile sorulan çoğul soruya they are ile cevap verilir.",
+      "kind": "complete"
+    },
+    {
+      "question": "This toy is made of ___. (plastik)",
+      "options": [
+        "round",
+        "plastic",
+        "small"
+      ],
+      "correct": 1,
+      "explanation": "Plastic malzeme ismidir; round ve small sıfattır.",
+      "kind": "reply"
+    },
+    {
+      "question": "Hangisi doğru soru dizilişidir?",
+      "options": [
+        "What is this cup made of?",
+        "What made of is this cup?",
+        "What does this cup made of?"
+      ],
+      "correct": 0,
+      "explanation": "What + is + özne + made of sırası kullanılır.",
+      "kind": "choose"
+    },
+    {
+      "question": "The wall has a small round ___. (ayna)",
+      "options": [
+        "wood",
+        "mirror",
+        "square"
+      ],
+      "correct": 1,
+      "explanation": "Mirror ayna demektir; small ve round aynayı betimler.",
+      "kind": "complete"
+    },
+    {
+      "question": "A wooden shelf ile aynı malzemeyi anlatan ifade?",
+      "options": [
+        "a shelf made of wood",
+        "a shelf made of glass",
+        "a shelf made of metal"
+      ],
+      "correct": 0,
+      "explanation": "Wooden ve made of wood ahşap malzemesini ifade eder.",
+      "kind": "reply"
+    },
+    {
+      "question": "Which word is NOT a material?",
+      "options": [
+        "glass",
+        "paper",
+        "square"
+      ],
+      "correct": 2,
+      "explanation": "Square bir şekildir, glass ve paper malzemedir.",
+      "kind": "choose"
+    },
+    {
+      "question": "The two frames ___ made of plastic.",
+      "options": [
+        "are",
+        "is",
+        "am"
+      ],
+      "correct": 0,
+      "explanation": "Two frames çoğul bir öznedir; are kullanılır.",
+      "kind": "complete"
+    },
+    {
+      "question": "Is that cup made of metal? (Olumlu kısa cevap)",
+      "options": [
+        "Yes, it does.",
+        "Yes, they are.",
+        "Yes, it is."
+      ],
+      "correct": 2,
+      "explanation": "That cup tekildir; is sorusuna it is ile yanıt verilir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Bu yuvarlak bir metal kutu. Doğru çeviri?",
+      "options": [
+        "This round is a box metal.",
+        "This is a round metal box.",
+        "This is metal round box."
+      ],
+      "correct": 1,
+      "explanation": "Round şekli, metal malzemeyi belirtir; box isminden önce gelirler.",
+      "kind": "choose"
+    }
+  ]
+});
