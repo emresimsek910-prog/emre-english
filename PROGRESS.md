@@ -1,19 +1,25 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-28 (Türkiye)
+Son kaynak denetimi: 2026-12-29 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 62 | 100 | 3 | 20 | 62 | 2000 | 3 |
+| A1 | 63 | 100 | 3 | 20 | 63 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **87** | **600** | **8** | **120** | **77** | **12.000** | **18** |
+| **TOPLAM** | **88** | **600** | **8** | **120** | **78** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-29
+- A1-62: konuşmada açıklama isteme, could you + yalın fiil, spell/mean; 6 iki dilli diyalog, 6 IPA kelime ve 15 açıklamalı soru, üretim görevi.
+- Mavi Kapılı Kütüphane 57: 235 İngilizce kelime, tam Türkçe çeviri, 5 kelime, 2 soru, 4 ifade eşlemesi. 57/100 bölüm; tamamlanan uzun kitap 0/120.
+- A1-path-36: 15 özgün mini soru; 51 ünite, 292 mini soru. PWA v38, katalog v35, okuyucu v20.
+- Önceki PR #29 CI (52231383983) başarılı. Yeni içeriklerin soru sayısı, cevap dağılımı, tam soru eşleşmeleri ve iki dilli ifadeler ön kontrol edildi. Yeni CI ve gerçek cihaz testi ayrıca doğrulanmalıdır.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-28
 - A1-61: eşya şekilleri ve malzemeleri, made of, 6 iki dilli diyalog, 6 örnekli IPA kelime, 15 açıklamalı soru, üretim görevi.
@@ -252,8 +258,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-62 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 57. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-63 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 58. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 

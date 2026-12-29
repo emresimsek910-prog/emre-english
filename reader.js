@@ -1061,6 +1061,7 @@ legacyBookWords["chapter-53"]=[[["too high for her to read","onun okuyamayacağ�
 legacyBookWords["chapter-54"]=[[["I love drawing","Resim yapmayı çok severim"],["three activity cards","üç etkinlik kartı"]],[["enjoy drawing","resim yapmaktan hoşlanır"],["wants to read a story","hikâye okumak ister"]]];
 legacyBookWords["chapter-55"]=[[["curly hair","kıvırcık saçlı"],["a letter every month","her ay bir mektup"]],[["a long beard","uzun sakallı"],["an empty page","boş bir sayfa"]]];
 legacyBookWords["chapter-56"]=[[["a small wooden box","küçük bir ahşap kutu"],["a square base","kare bir tabanı"]],[["a metal button","metal bir düğme"],["another label","bir etiket daha"]]];
+legacyBookWords["chapter-57"]=[[["a small paper bag","küçük bir kâğıt torba"],["speaks more slowly","daha yavaş konuşur"]],[["a blank card","boş bir kart"],["in the right order","doğru sırada"]]];
 const RX=/\[(\d{1,2}):([^\]\r\n]+)\]/g;
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const decode=s=>String(s).replace(RX,(_,id,txt)=>txt);

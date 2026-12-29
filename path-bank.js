@@ -3773,3 +3773,184 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-29.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-36",
+  "title": "Anlamadığında konuşmayı sürdür",
+  "goal": "Nazikçe tekrar, yavaş konuşma, harf ve anlam iste; uygun cevap ver.",
+  "example": [
+    "Could you say that again, please?",
+    "Lütfen tekrar söyler misiniz?"
+  ],
+  "lessons": [
+    62
+  ],
+  "exercises": [
+    {
+      "question": "Could you ___ your address again?",
+      "options": [
+        "say",
+        "says",
+        "saying"
+      ],
+      "correct": 0,
+      "explanation": "Could you ile rica kurarken say yalın biçimde kalır.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘Please speak more slowly.’ ne demek?",
+      "options": [
+        "Daha hızlı konuşun.",
+        "Lütfen daha yavaş konuşun.",
+        "Lütfen konuşmayı bırakın."
+      ],
+      "correct": 1,
+      "explanation": "More slowly, konuşma hızının azalmasını istemek için kullanılır.",
+      "kind": "meaning"
+    },
+    {
+      "question": "Birisi ‘shelf’ dedi. Anlamını sor.",
+      "options": [
+        "Where is the shelf?",
+        "Is the shelf new?",
+        "What does ‘shelf’ mean?"
+      ],
+      "correct": 2,
+      "explanation": "What does ... mean? duyulan veya okunan kelimenin anlamını sorar.",
+      "kind": "choose"
+    },
+    {
+      "question": "Could you spell ‘Bell’, please?",
+      "options": [
+        "B-E-L-L.",
+        "It's on the desk.",
+        "Yes, I'm fine."
+      ],
+      "correct": 0,
+      "explanation": "Spell isteğine harfleri sırayla söyleyerek cevap verilir.",
+      "kind": "reply"
+    },
+    {
+      "question": "‘I can't hear the teacher.’ Türkçesi?",
+      "options": [
+        "Öğretmeni göremiyorum.",
+        "Öğretmeni duyamıyorum.",
+        "Öğretmeni tanıyorum."
+      ],
+      "correct": 1,
+      "explanation": "Hear işitmek, can't hear işitememek anlamına gelir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "How do you ___ ‘anahtar’ in English?",
+      "options": [
+        "mean",
+        "spelling",
+        "say"
+      ],
+      "correct": 2,
+      "explanation": "How do you say ... in English? İngilizce karşılığı sorar.",
+      "kind": "complete"
+    },
+    {
+      "question": "Bir konuşmacı çok hızlı konuşuyor. Nazik rica seç.",
+      "options": [
+        "Could you slow down a little?",
+        "Could you close the book?",
+        "Could you walk faster?"
+      ],
+      "correct": 0,
+      "explanation": "Slow down yavaşlamak demektir; a little ricayı yumuşatır.",
+      "kind": "choose"
+    },
+    {
+      "question": "Could you write the date down? (Uygun cevap)",
+      "options": [
+        "It's very heavy.",
+        "Sure. Here it is.",
+        "I live nearby."
+      ],
+      "correct": 1,
+      "explanation": "Sure, ricayı kabul eder; here it is, yazılan bilgiyi sunar.",
+      "kind": "reply"
+    },
+    {
+      "question": "I ___ understand this sign.",
+      "options": [
+        "am not",
+        "doesn't",
+        "don't"
+      ],
+      "correct": 2,
+      "explanation": "I öznesiyle fiilin olumsuzu don't understand biçimindedir.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘Sorry, could you repeat the last word?’ hangi amaçla söylenir?",
+      "options": [
+        "Son kelimenin tekrarını istemek.",
+        "Son kelimeyi silmek.",
+        "Konuşmayı sonlandırmak."
+      ],
+      "correct": 0,
+      "explanation": "Repeat the last word, son kelimeyi yeniden söylemek demektir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "What ___ ‘entrance’ mean?",
+      "options": [
+        "do",
+        "does",
+        "is"
+      ],
+      "correct": 1,
+      "explanation": "Tekil kelimenin anlamını sorarken does kullanılır.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘How do you spell your surname?’ sorusuna hangi tür bilgi verilir?",
+      "options": [
+        "Saat bilgisi.",
+        "Adres bilgisi.",
+        "Soyadının harfleri."
+      ],
+      "correct": 2,
+      "explanation": "Surname soyadı; spell ise harfleri sırayla söylemek demektir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Karşındakinin söylediklerini yazmasını iste.",
+      "options": [
+        "Could you write that down?",
+        "Could you read faster?",
+        "Could you turn left?"
+      ],
+      "correct": 0,
+      "explanation": "Write that down, az önceki bilgiyi yazmasını rica eder.",
+      "kind": "choose"
+    },
+    {
+      "question": "I can hear you now. Anlamı?",
+      "options": [
+        "Şimdi sizi görebiliyorum.",
+        "Şimdi sizi duyabiliyorum.",
+        "Sizi yarın arayacağım."
+      ],
+      "correct": 1,
+      "explanation": "Can hear, sesi işitebilmek anlamındadır; now şu an demektir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "‘Could you say the price again?’ (Uygun cevap)",
+      "options": [
+        "I like this colour.",
+        "The shop is closed.",
+        "Yes, it's twelve pounds."
+      ],
+      "correct": 2,
+      "explanation": "Fiyatın tekrarını isteyen kişiye aynı fiyatı yeniden söylemek uygun cevaptır.",
+      "kind": "reply"
+    }
+  ]
+});
