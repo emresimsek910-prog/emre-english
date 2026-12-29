@@ -522,3 +522,16 @@ const buttonsReader=globalThis.EEReader,buttonsPairs=buttonsReader.legacyBookPai
 assert.deepEqual(JSON.parse(JSON.stringify(buttonsPairs.map(row=>row.map(buttonsReader.decode)))),JSON.parse(JSON.stringify(buttonsChapter.paragraphs)));
 assert.deepEqual(Array.from(buttonsPairs,row=>buttonsReader.analyze(row).groups.size),[2,2]);
 assert.equal([...buttonsReader.renderPairs(buttonsPairs).matchAll(/data-ee-pair=/g)].length,8);
+
+const clarificationLesson=details["A1-62"],clarificationQs=[clarificationLesson.practice,...clarificationLesson.extra];
+assert.equal(clarificationQs.length,15);
+assert.equal(new Set(clarificationQs.map(q=>q.question)).size,15);
+assert.deepEqual([0,1,2].map(i=>clarificationQs.filter(q=>q.correct===i).length),[5,5,5]);
+assert.equal(clarificationLesson.dialogue.length,6);
+assert.equal(clarificationLesson.vocabulary.length,6);
+const labelChapter=blueDoor.chapters.find(ch=>ch.id==="chapter-57");
+assert.ok(labelChapter&&labelChapter.extra.length===1);
+const labelReader=globalThis.EEReader,labelPairs=labelReader.legacyBookPairs(labelChapter);
+assert.deepEqual(JSON.parse(JSON.stringify(labelPairs.map(row=>row.map(labelReader.decode)))),JSON.parse(JSON.stringify(labelChapter.paragraphs)));
+assert.deepEqual(Array.from(labelPairs,row=>labelReader.analyze(row).groups.size),[2,2]);
+assert.equal([...labelReader.renderPairs(labelPairs).matchAll(/data-ee-pair=/g)].length,8);
