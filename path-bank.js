@@ -3954,3 +3954,184 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-30.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-37",
+  "title": "Yardım ve ikram teklif et",
+  "goal": "Can I, Shall I, Would you like ve Let me ile teklif yap; kabul et veya nazikçe reddet.",
+  "example": [
+    "Shall I carry this box for you?",
+    "Bu kutuyu sizin için taşıyayım mı?"
+  ],
+  "lessons": [
+    63
+  ],
+  "exercises": [
+    {
+      "question": "Bir ziyaretçinin iki ağır çantası var. Yardım teklifin hangisi?",
+      "options": [
+        "Can I carry one of your bags?",
+        "Can you buy two bags?",
+        "Where did you buy them?"
+      ],
+      "correct": 0,
+      "explanation": "Can I carry ...? taşıma işini kendin yapmayı teklif eder.",
+      "kind": "choose"
+    },
+    {
+      "question": "Shall I ___ the lights on?",
+      "options": [
+        "turning",
+        "turn",
+        "turned"
+      ],
+      "correct": 1,
+      "explanation": "Shall I + yalın fiil; turn the lights on ışıkları açmak demektir.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘Would you like a glass of milk?’ (Türkçesi)",
+      "options": [
+        "Bir bardak süt aldınız mı?",
+        "Süt nerede?",
+        "Bir bardak süt ister misiniz?"
+      ],
+      "correct": 2,
+      "explanation": "Would you like + isim, ikram veya teklif yapar.",
+      "kind": "meaning"
+    },
+    {
+      "question": "‘Can I move this chair for you?’ (Kabul et.)",
+      "options": [
+        "Yes, please. Put it by the door.",
+        "No, the door is blue.",
+        "I moved it yesterday."
+      ],
+      "correct": 0,
+      "explanation": "Yes, please teklifi kabul eder; devamındaki cümle sandalyenin yerini belirtir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Let me ___ the address on this card.",
+      "options": [
+        "to write",
+        "write",
+        "writes"
+      ],
+      "correct": 1,
+      "explanation": "Let me + yalın fiil; write yazmak demektir.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘Would you like to join us?’ (Nazikçe reddet.)",
+      "options": [
+        "Yes, I do.",
+        "I join every day.",
+        "No, thank you. Not today."
+      ],
+      "correct": 2,
+      "explanation": "No, thank you. Not today. katılma teklifini nazikçe reddeder.",
+      "kind": "reply"
+    },
+    {
+      "question": "Would you like ___ apple?",
+      "options": [
+        "an",
+        "to",
+        "some"
+      ],
+      "correct": 0,
+      "explanation": "Apple tekil sayılabilir isimdir ve ünlü sesle başladığı için an alır.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘Let me hold the door for you.’ ne demek?",
+      "options": [
+        "Kapıyı neden kapattınız?",
+        "Kapıyı sizin için tutayım.",
+        "Kapının önünde bekledim."
+      ],
+      "correct": 1,
+      "explanation": "Hold the door, birisi geçerken kapıyı açık tutmak demektir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "Bir arkadaşın kutuyu kaldırmakta zorlanıyor. Ne dersin?",
+      "options": [
+        "I don't have a box.",
+        "The box is square.",
+        "Can I help you lift it?"
+      ],
+      "correct": 2,
+      "explanation": "Can I help you lift it? kutuyu kaldırmaya yardım teklifidir.",
+      "kind": "choose"
+    },
+    {
+      "question": "‘Thanks for carrying my bag.’ (Yanıt)",
+      "options": [
+        "You're welcome.",
+        "No, I can't carry.",
+        "I'm a bag."
+      ],
+      "correct": 0,
+      "explanation": "You're welcome, teşekkür karşılığında Rica ederim anlamına gelir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Can I help you ___ your homework?",
+      "options": [
+        "on",
+        "with",
+        "for"
+      ],
+      "correct": 1,
+      "explanation": "Help someone with something, birine bir iş konusunda yardım etmektir.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘Shall I close the door?’ (Türkçesi)",
+      "options": [
+        "Kapıyı kapattım mı?",
+        "Kapıyı kapatabilir misiniz?",
+        "Kapıyı kapatayım mı?"
+      ],
+      "correct": 2,
+      "explanation": "Shall I, konuşanın yapacağı eylemi teklif eder.",
+      "kind": "meaning"
+    },
+    {
+      "question": "‘I'm fine, thanks.’ diyen kişiye uygun yanıt hangisi?",
+      "options": [
+        "All right.",
+        "You must take it.",
+        "No, you aren't."
+      ],
+      "correct": 0,
+      "explanation": "All right. teklifi reddeden kişinin tercihine saygılı bir cevaptır.",
+      "kind": "reply"
+    },
+    {
+      "question": "Would you like to ___ by the window?",
+      "options": [
+        "sitting",
+        "sit",
+        "sits"
+      ],
+      "correct": 1,
+      "explanation": "Would you like to + yalın fiil; sit oturmak demektir.",
+      "kind": "complete"
+    },
+    {
+      "question": "Hangisi konuşanın bir işi kendisinin yapacağını teklif eder?",
+      "options": [
+        "Can you check the list?",
+        "Where is the list?",
+        "Let me check the list."
+      ],
+      "correct": 2,
+      "explanation": "Let me check the list. Listeyi ben kontrol edeyim anlamına gelir.",
+      "kind": "choose"
+    }
+  ]
+});
