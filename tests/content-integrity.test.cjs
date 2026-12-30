@@ -535,3 +535,17 @@ const labelReader=globalThis.EEReader,labelPairs=labelReader.legacyBookPairs(lab
 assert.deepEqual(JSON.parse(JSON.stringify(labelPairs.map(row=>row.map(labelReader.decode)))),JSON.parse(JSON.stringify(labelChapter.paragraphs)));
 assert.deepEqual(Array.from(labelPairs,row=>labelReader.analyze(row).groups.size),[2,2]);
 assert.equal([...labelReader.renderPairs(labelPairs).matchAll(/data-ee-pair=/g)].length,8);
+
+const offerLesson=details["A1-63"],offerQs=[offerLesson.practice,...offerLesson.extra];
+assert.equal(offerQs.length,15);
+assert.equal(new Set(offerQs.map(q=>q.question)).size,15);
+assert.deepEqual([0,1,2].map(i=>offerQs.filter(q=>q.correct===i).length),[5,5,5]);
+assert.equal(offerLesson.dialogue.length,6);
+assert.equal(offerLesson.vocabulary.length,6);
+assert.ok(offerLesson.vocabulary.every(row=>row.length===5&&row[4].startsWith("/")));
+const safeTrip=blueDoor.chapters.find(ch=>ch.id==="chapter-58");
+assert.ok(safeTrip&&safeTrip.extra.length===1);
+const tripReader=globalThis.EEReader,tripPairs=tripReader.legacyBookPairs(safeTrip);
+assert.deepEqual(JSON.parse(JSON.stringify(tripPairs.map(row=>row.map(tripReader.decode)))),JSON.parse(JSON.stringify(safeTrip.paragraphs)));
+assert.deepEqual(Array.from(tripPairs,row=>tripReader.analyze(row).groups.size),[2,2]);
+assert.equal([...tripReader.renderPairs(tripPairs).matchAll(/data-ee-pair=/g)].length,8);
