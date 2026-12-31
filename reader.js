@@ -1063,6 +1063,7 @@ legacyBookWords["chapter-55"]=[[["curly hair","kıvırcık saçlı"],["a letter 
 legacyBookWords["chapter-56"]=[[["a small wooden box","küçük bir ahşap kutu"],["a square base","kare bir tabanı"]],[["a metal button","metal bir düğme"],["another label","bir etiket daha"]]];
 legacyBookWords["chapter-57"]=[[["a small paper bag","küçük bir kâğıt torba"],["speaks more slowly","daha yavaş konuşur"]],[["a blank card","boş bir kart"],["in the right order","doğru sırada"]]];
 legacyBookWords["chapter-58"]=[[["rain begins to fall","yağmur yağmaya başlar"],["a larger bag","daha büyük bir torba"]],[["across the street","caddenin karşısındaki"],["two dry towels","iki kuru havlu"]]];
+legacyBookWords["chapter-59"]=[[["a dark corner","karanlık bir köşe"],["a receipt from her coat pocket","paltosunun cebinden bir alışveriş fişi"]],[["another one from a shelf","raftan bir tane daha"],["a warm light","sıcak bir ışık"]]];
 const RX=/\[(\d{1,2}):([^\]\r\n]+)\]/g;
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const decode=s=>String(s).replace(RX,(_,id,txt)=>txt);
