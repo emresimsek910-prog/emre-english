@@ -4135,3 +4135,184 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2026-12-31.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-38",
+  "title": "Mağazada bir sorunu anlat",
+  "goal": "Çalışmayan ürünü tarif et, geçmiş satın alma zamanını söyle ve iade ya da değişim iste.",
+  "example": [
+    "It doesn't work. I'd like to exchange it.",
+    "Çalışmıyor. Onu değiştirmek istiyorum."
+  ],
+  "lessons": [
+    64
+  ],
+  "exercises": [
+    {
+      "question": "Kırık bir sapı tarif eden cümle hangisi?",
+      "options": [
+        "The handle is broken.",
+        "The handle is a shop.",
+        "The handle buys a bag."
+      ],
+      "correct": 0,
+      "explanation": "Broken sıfatı kırık veya bozuk durumunu anlatır.",
+      "kind": "choose"
+    },
+    {
+      "question": "My new radio ___ turn on.",
+      "options": [
+        "isn't",
+        "don't",
+        "doesn't"
+      ],
+      "correct": 2,
+      "explanation": "Radio tekildir; doesn't + turn on açılmadığını ifade eder.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘Could I have a refund, please?’ ne demek?",
+      "options": [
+        "Fişinizi görebilir miyim?",
+        "Para iadesi alabilir miyim, lütfen?",
+        "Kapıyı kapatabilir miyim?"
+      ],
+      "correct": 1,
+      "explanation": "Refund isim olarak para iadesidir; could I have nazik bir istektir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "‘When did you buy this watch?’ (Salı günü.)",
+      "options": [
+        "I buy it tomorrow.",
+        "It is Tuesday.",
+        "I bought it on Tuesday."
+      ],
+      "correct": 2,
+      "explanation": "Geçmiş satın alma için bought, gün için on Tuesday kullanılır.",
+      "kind": "reply"
+    },
+    {
+      "question": "I'd like ___ new charger instead.",
+      "options": [
+        "a",
+        "to",
+        "an"
+      ],
+      "correct": 0,
+      "explanation": "Would like + isim yapısında charger tekil ve ünsüz sesle başladığından a gerekir.",
+      "kind": "complete"
+    },
+    {
+      "question": "Fişi kasiyere uzatırken hangisini söylersin?",
+      "options": [
+        "Where is it?",
+        "Here you are.",
+        "It was yesterday."
+      ],
+      "correct": 1,
+      "explanation": "Here you are, bir nesneyi verirken kullanılan buyurun ifadesidir.",
+      "kind": "choose"
+    },
+    {
+      "question": "The two lights ___ broken.",
+      "options": [
+        "are",
+        "is",
+        "does"
+      ],
+      "correct": 0,
+      "explanation": "Lights çoğul olduğundan be fiilinin are biçimi kullanılır.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘I'd like to exchange it for a blue one.’ (Türkçesi)",
+      "options": [
+        "Mavi olanı dün aldım.",
+        "Onu mavi olanla değiştirmek istiyorum.",
+        "Mavi olanı tamir ettim."
+      ],
+      "correct": 1,
+      "explanation": "Exchange A for B, A'yı B ile değiştirmektir; one burada önceki ürünün yerine geçer.",
+      "kind": "meaning"
+    },
+    {
+      "question": "‘What's wrong with the clock?’ (Saat duruyor.)",
+      "options": [
+        "It's on the wall.",
+        "I bought it in town.",
+        "It doesn't move."
+      ],
+      "correct": 2,
+      "explanation": "Soruna cevap olarak hareket etmediğini söyler; doesn't sonrası move yalın kalır.",
+      "kind": "reply"
+    },
+    {
+      "question": "Where did you ___ this jacket?",
+      "options": [
+        "buy",
+        "bought",
+        "buying"
+      ],
+      "correct": 0,
+      "explanation": "Did geçmiş zamanı taşıdığı için buy fiiline geçmiş zaman eki gelmez.",
+      "kind": "complete"
+    },
+    {
+      "question": "Satıcıdan bir ürünü incelemesini rica et.",
+      "options": [
+        "I checked it yesterday.",
+        "Can you check this, please?",
+        "You are a receipt."
+      ],
+      "correct": 1,
+      "explanation": "Can you + yalın fiil karşıdaki kişiden nazikçe eylem ister.",
+      "kind": "choose"
+    },
+    {
+      "question": "‘The buttons don't work.’ (Türkçesi)",
+      "options": [
+        "Düğmeler çok küçük.",
+        "Düğmeler kayıp.",
+        "Düğmeler çalışmıyor."
+      ],
+      "correct": 2,
+      "explanation": "Don't work çoğul özneyle çalışmama durumunu belirtir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "‘Do you have your receipt?’ (Yanında değil.)",
+      "options": [
+        "No, I left it at home.",
+        "Yes, I am.",
+        "Yes, it is a receipt."
+      ],
+      "correct": 0,
+      "explanation": "I left it at home, onu evde bıraktım anlamına gelir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Can I exchange this bag ___ a smaller one?",
+      "options": [
+        "with",
+        "for",
+        "from"
+      ],
+      "correct": 1,
+      "explanation": "Exchange something for something, bir şeyi başka bir şeyle değiştirme kalıbıdır.",
+      "kind": "complete"
+    },
+    {
+      "question": "Hangisi ürünün arızasını anlatır, iade isteği değildir?",
+      "options": [
+        "I'd like a refund.",
+        "Can I return it?",
+        "The switch is broken."
+      ],
+      "correct": 2,
+      "explanation": "The switch is broken anahtarın bozuk olduğunu bildirir; diğerleri iade talebidir.",
+      "kind": "choose"
+    }
+  ]
+});
