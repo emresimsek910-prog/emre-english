@@ -1,19 +1,25 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2026-12-30 (Türkiye)
+Son kaynak denetimi: 2026-12-31 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 64 | 100 | 3 | 20 | 64 | 2000 | 3 |
+| A1 | 65 | 100 | 3 | 20 | 65 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **89** | **600** | **8** | **120** | **79** | **12.000** | **18** |
+| **TOPLAM** | **90** | **600** | **8** | **120** | **80** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2026-12-31
+- A1-64: arızalı ürün iadesi ve değişimi; doesn't/don't + yalın fiil, be + sıfat, bought/did buy ve I'd like; 6 iki dilli diyalog, 6 IPA kelime, 15 açıklamalı soru ve üretim görevi.
+- Mavi Kapılı Kütüphane 59: 244 İngilizce kelime, tam Türkçe çeviri, 5 kelime, 2 okuma sorusu ve 4 ifade eşleşmesi; 59/100 bölüm.
+- A1-path-38: 15 özgün mini soru; 53 ünite, 322 mini soru. PWA v40, okuyucu v22, öğrenme yolu bankası v37.
+- PR #31 CI başarılı. Yeni soruların benzersizliği, seçenekleri ve ifade eşleşmeleri ön kontrolden geçti. Yeni CI ve fiziksel cihaz testi ayrıca doğrulanmalıdır. Ana dal değiştirilmedi.
 
 ## A1 içerik ve öğrenme yolu paketi — 2026-12-30
 - A1-63: yardım ve ikram teklifleri; Can I / Shall I / Would you like / Let me; 6 iki dilli diyalog, 6 IPA kelime, 15 açıklamalı soru ve üretim görevi.
