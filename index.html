@@ -100,8 +100,8 @@ footer{text-align:center;color:#8091aa;padding:25px 10px;font-size:12px}
 <footer>EMRE ENGLISH · Your personal English journey</footer>
 
 <script src="./exam-bank.js?v=8"></script>
-<script src="./reader.js?v=21"></script>
-<script src="./path-bank.js?v=36"></script>
+<script src="./reader.js?v=22"></script>
+<script src="./path-bank.js?v=37"></script>
 <script src="./pathway.js?v=12"></script>
 <script>
 const levels=["A1","A2","B1","B2","C1","C2"];
@@ -188,7 +188,8 @@ A1:[
 ["Describing people","İnsanları betimleme","Look like, be like, be, have ve wear ile görünüş ve kişilik anlat.","curly","kıvırcık","She has curly hair."],
 ["Describing objects","Eşyaların şekli ve malzemesi","Round, square ve made of ile nesnelerin şeklini ve malzemesini anlat.","wood","ahşap","The box is made of wood."],
 ["Asking for clarification","Anlamadığında tekrar isteme","Could you, spell ve mean ile tekrar ve açıklama iste.","repeat","tekrar etmek","Could you say that again, please?"],
-["Offering help","Yardım ve ikram teklif etme","Can I, Shall I ve Would you like ile nazik teklif yap.","carry","taşımak","Can I carry your bag?"]
+["Offering help","Yardım ve ikram teklif etme","Can I, Shall I ve Would you like ile nazik teklif yap.","carry","taşımak","Can I carry your bag?"],
+["Returning a faulty item","Arızalı ürünü iade etme","It doesn't work. I'd like to exchange it. Sorunu anlat, fiş göster ve değişim iste.","receipt","fiş; makbuz","Do you have the receipt?"]
 ],
 A2:[
 ["Past experiences","Geçmiş deneyimler","I visited my friend yesterday. We watched a film.","visited","ziyaret etti","I visited my friend."],
@@ -9097,6 +9098,240 @@ Object.assign(lessonDetails, {
     }
   ],
   "task": "Bir kütüphane ziyaretinde birine kitap taşımayı, kapı açmayı ve su ikram etmeyi teklif et. Üç farklı teklif cümlesi kur. Birini Yes, please, birini No, thanks ile cevapla; sonuncuda teşekkür et ve You're welcome de. Sesli okurken seat sözcüğündeki /iː/ sesini uzat; sit sözcüğündeki kısa /ɪ/ ile karıştırma."
+},
+"A1-64": {
+  "objective": "Bir mağazada ürünün sorununu anlatabilir, satın alma zamanını söyleyebilir ve nazikçe iade ya da değişim isteyebilirsin.",
+  "explanation": "Yeni aldığın bir ürün çalışmıyorsa It doesn't work (Çalışmıyor) diyebilirsin. The button is broken (Düğme bozuk) sorunu daha açık anlatır. I bought it yesterday (Dün satın aldım) satın alma zamanını belirtir. I'd like to return it (İade etmek istiyorum) veya I'd like to exchange it (Değiştirmek istiyorum) isteğini nazikçe iletir. Satıcı Do you have the receipt? diye sorarsa fişi gösterirken Yes, here it is diyebilirsin. Para iadesi istemek için Can I get my money back? kullanılır. Bunlar dil kalıplarıdır; bir mağazanın iade koşullarını garanti etmez.",
+  "grammar": "It doesn't + yalın fiil: It doesn't work. It doesn't works yanlıştır. Çoğul özneyle don't: These lights don't work. Be + sıfat farklıdır: The screen is broken. The screen doesn't broken yanlıştır. Geçmiş zamanda buy → bought; soru kurarken did + buy: When did you buy it? Would like + isim: I'd like a refund. Would like + to + yalın fiil: I'd like to return it. I'd, I would kısaltmasıdır. Could you + yalın fiil karşı taraftan nazikçe bir eylem ister; Can I + yalın fiil bağlama göre izin veya istek belirtir. Return something = bir şeyi iade etmek; exchange something for something else = bir şeyi başka bir şeyle değiştirmek.",
+  "dialogue": [
+    [
+      "May",
+      "Hello. I bought this lamp on Monday.",
+      "Merhaba. Bu lambayı pazartesi satın aldım."
+    ],
+    [
+      "Clerk",
+      "What's the problem?",
+      "Sorun nedir?"
+    ],
+    [
+      "May",
+      "It doesn't work. I'd like to exchange it.",
+      "Çalışmıyor. Onu değiştirmek istiyorum."
+    ],
+    [
+      "Clerk",
+      "Do you have the receipt?",
+      "Fişiniz var mı?"
+    ],
+    [
+      "May",
+      "Yes, here it is. Could you check the lamp, please?",
+      "Evet, buyurun. Lütfen lambayı kontrol eder misiniz?"
+    ],
+    [
+      "Clerk",
+      "Of course. Let me check it for you.",
+      "Elbette. Sizin için kontrol edeyim."
+    ]
+  ],
+  "vocabulary": [
+    [
+      "receipt",
+      "fiş; makbuz",
+      "Keep your receipt.",
+      "Fişinizi saklayın.",
+      "/rɪˈsiːt/"
+    ],
+    [
+      "return",
+      "iade etmek",
+      "I'd like to return this bag.",
+      "Bu çantayı iade etmek istiyorum.",
+      "/rɪˈtɝːn/"
+    ],
+    [
+      "exchange",
+      "değiştirmek",
+      "Can I exchange this shirt?",
+      "Bu gömleği değiştirebilir miyim?",
+      "/ɪksˈtʃeɪndʒ/"
+    ],
+    [
+      "broken",
+      "bozuk; kırık",
+      "The handle is broken.",
+      "Sapı kırık.",
+      "/ˈbroʊkən/"
+    ],
+    [
+      "refund",
+      "para iadesi (isim)",
+      "I'd like a refund.",
+      "Para iadesi istiyorum.",
+      "/ˈriːfʌnd/"
+    ],
+    [
+      "replacement",
+      "yerine verilen ürün",
+      "Is there a replacement?",
+      "Yerine verilecek başka bir ürün var mı?",
+      "/rɪˈpleɪsmənt/"
+    ]
+  ],
+  "practice": {
+    "question": "The lamp is new, but it ___ work.",
+    "options": [
+      "don't",
+      "doesn't",
+      "isn't"
+    ],
+    "correct": 1,
+    "explanation": "It tekil özne olduğundan geniş zaman olumsuzunda doesn't + yalın fiil kullanılır."
+  },
+  "extra": [
+    {
+      "question": "‘I'd like to return this radio.’ (Türkçesi)",
+      "options": [
+        "Bu radyoyu tamir ettim.",
+        "Bu radyoyu satın almak istiyorum.",
+        "Bu radyoyu iade etmek istiyorum."
+      ],
+      "correct": 2,
+      "explanation": "I'd like to + yalın fiil nazik bir istektir; return burada iade etmek demektir."
+    },
+    {
+      "question": "Can I have a ___, please? (Fiş istiyorum.)",
+      "options": [
+        "receipt",
+        "repair",
+        "price"
+      ],
+      "correct": 0,
+      "explanation": "Receipt ödeme yapıldığını gösteren fiş veya makbuzdur. P harfi okunmaz."
+    },
+    {
+      "question": "She ___ the clock yesterday.",
+      "options": [
+        "buy",
+        "buys",
+        "bought"
+      ],
+      "correct": 2,
+      "explanation": "Yesterday geçmiş zamandır; buy fiilinin geçmiş biçimi bought olur."
+    },
+    {
+      "question": "Is there a problem ___ the charger?",
+      "options": [
+        "with",
+        "on",
+        "at"
+      ],
+      "correct": 0,
+      "explanation": "A problem with something bir şeyle ilgili sorun anlamına gelir."
+    },
+    {
+      "question": "The screen ___ broken.",
+      "options": [
+        "are",
+        "is",
+        "does"
+      ],
+      "correct": 1,
+      "explanation": "Screen tekil isimdir; broken sıfatıyla be fiilinin is biçimi kullanılır."
+    },
+    {
+      "question": "‘Do you have the receipt?’ (Fiş yanımda.)",
+      "options": [
+        "Yes, here it is.",
+        "Yes, I am.",
+        "No, it's not a shop."
+      ],
+      "correct": 0,
+      "explanation": "Here it is, tekil bir nesneyi karşı tarafa gösterirken veya verirken kullanılır."
+    },
+    {
+      "question": "I'd like ___ exchange these shoes.",
+      "options": [
+        "for",
+        "to",
+        "at"
+      ],
+      "correct": 1,
+      "explanation": "Would like sonrasında eylem gelirse to + yalın fiil kullanılır."
+    },
+    {
+      "question": "‘Can I get my money back?’ ne ister?",
+      "options": [
+        "Daha büyük beden",
+        "Yeni bir fiş",
+        "Ödediği paranın iadesi"
+      ],
+      "correct": 2,
+      "explanation": "Get my money back ödediğim parayı geri almak demektir."
+    },
+    {
+      "question": "These headphones ___ work. (Çalışmıyor.)",
+      "options": [
+        "don't",
+        "doesn't",
+        "aren't"
+      ],
+      "correct": 0,
+      "explanation": "Headphones çoğuldur; they ile don't + work kullanılır."
+    },
+    {
+      "question": "Bir ürünün ne zaman satın alındığını sor.",
+      "options": [
+        "Where is the shop?",
+        "When did you buy it?",
+        "How much is this bag?"
+      ],
+      "correct": 1,
+      "explanation": "When zaman sorar; did sonrasında buy yalın kalır."
+    },
+    {
+      "question": "‘I bought it last Friday.’ cümlesinde it nedir?",
+      "options": [
+        "Geçen cuma",
+        "Satıcı",
+        "Daha önce sözü edilen tekil ürün"
+      ],
+      "correct": 2,
+      "explanation": "It, bağlamdaki tekil nesnenin yerine geçen nesne zamiridir."
+    },
+    {
+      "question": "Could you ___ the lamp, please?",
+      "options": [
+        "checks",
+        "to check",
+        "check"
+      ],
+      "correct": 2,
+      "explanation": "Could you ile nazik rica kurulur; ardından yalın fiil gelir."
+    },
+    {
+      "question": "‘I'd like a replacement.’ (Anlamı)",
+      "options": [
+        "Yerine başka bir ürün istiyorum.",
+        "Ürünü evde bıraktım.",
+        "Yeni bir mağaza arıyorum."
+      ],
+      "correct": 0,
+      "explanation": "Replacement, bozuk veya kayıp bir şeyin yerine verilen üründür."
+    },
+    {
+      "question": "The shop is closed. I'll come ___ tomorrow.",
+      "options": [
+        "with",
+        "back",
+        "under"
+      ],
+      "correct": 1,
+      "explanation": "Come back geri gelmek anlamına gelir; tomorrow önüne zaman edatı gerekmez."
+    }
+  ],
+  "task": "Bir mağazada çalışmayan bir saati iade etmek istediğini düşün. Ne zaman aldığını, sorunun ne olduğunu, ne istediğini ve fişinin yanında olduğunu dört İngilizce cümleyle söyle. Sonra satıcı rolüne geçip iki soru sor. Receipt sözcüğünde ikinci heceyi vurgula; p harfini söyleme. Diyaloğu önce yavaş, sonra normal hızda sesli oku."
 }
 });
 
@@ -13005,6 +13240,65 @@ const books=[
       ],
       "correct": 1,
       "explanation": "Adam, Ben ve Walter durağa yürürken şemsiyeyi tutar."
+    }
+  ]
+},
+{
+  "id": "chapter-59",
+  "title": "The Lamp by the Window",
+  "titleTr": "Pencerenin Yanındaki Lamba",
+  "paragraphs": [
+    [
+      "On Saturday morning, Ada finds a dark corner in the library. The children want to read there, but the light from the window is weak. Rose brings a new lamp from a shop near her home. She bought it on Friday. May puts the lamp on a small desk, and Ben turns it on. Nothing happens. Adam checks the plug, but the lamp does not work. Rose takes a receipt from her coat pocket. “I can take it back to the shop,” she says. May asks to go with her. She wants to learn how to talk about a broken object in English. Ada gives her a little card with two useful sentences on it.",
+      "Cumartesi sabahı Ada kütüphanede karanlık bir köşe bulur. Çocuklar orada okumak ister ama pencereden gelen ışık zayıftır. Rose evinin yakınındaki bir mağazadan yeni bir lamba getirir. Onu cuma günü satın almıştır. May lambayı küçük bir masaya koyar ve Ben onu açar. Hiçbir şey olmaz. Adam fişi kontrol eder ama lamba çalışmaz. Rose paltosunun cebinden bir alışveriş fişi çıkarır. “Onu mağazaya geri götürebilirim,” der. May onunla gitmek ister. Bozuk bir nesne hakkında İngilizce nasıl konuşacağını öğrenmek ister. Ada ona üzerinde iki yararlı cümle bulunan küçük bir kart verir."
+    ],
+    [
+      "At the shop, Rose explains that the lamp does not work. The clerk asks for the receipt. Rose gives it to him, and May reads one sentence from her card: “Could we have a replacement, please?” The clerk checks the lamp and brings another one from a shelf. He turns it on, and a warm light fills the little space near the counter. Rose thanks him. Back at the library, Ben and Adam put the replacement on the desk by the window. May opens a storybook and sits beside Ben. Now they can read in the corner even when the sky is grey. Ada puts the little card into a box of useful English phrases. May smiles. Her morning at the shop is a lesson she can use again.",
+      "Mağazada Rose lambanın çalışmadığını açıklar. Satıcı alışveriş fişini ister. Rose fişi ona verir ve May kartındaki bir cümleyi okur: “Yerine başka bir ürün alabilir miyiz, lütfen?” Satıcı lambayı kontrol eder ve raftan bir tane daha getirir. Onu açar ve tezgâhın yakınındaki küçük alanı sıcak bir ışık doldurur. Rose ona teşekkür eder. Kütüphaneye döndüklerinde Ben ve Adam yeni lambayı pencerenin yanındaki masaya koyar. May bir hikâye kitabı açar ve Ben'in yanına oturur. Artık gökyüzü gri olduğunda bile köşede kitap okuyabilirler. Ada küçük kartı yararlı İngilizce ifadelerin bulunduğu bir kutuya koyar. May gülümser. Mağazada geçirdiği sabah, yeniden kullanabileceği bir derstir."
+    ]
+  ],
+  "words": [
+    [
+      "corner",
+      "köşe"
+    ],
+    [
+      "plug",
+      "elektrik fişi"
+    ],
+    [
+      "receipt",
+      "alışveriş fişi"
+    ],
+    [
+      "replacement",
+      "yerine verilen ürün"
+    ],
+    [
+      "counter",
+      "tezgâh"
+    ]
+  ],
+  "question": {
+    "prompt": "Why does Rose take the lamp back to the shop?",
+    "options": [
+      "The lamp is too large.",
+      "The lamp does not work.",
+      "The library has no desk."
+    ],
+    "answer": 1,
+    "why": "Rose lambayı mağazaya geri götürür, çünkü lamba çalışmamaktadır."
+  },
+  "extra": [
+    {
+      "question": "What does Ada put into the box at the end?",
+      "options": [
+        "The receipt.",
+        "The broken lamp.",
+        "The little card."
+      ],
+      "correct": 2,
+      "explanation": "Ada yararlı İngilizce ifadelerin bulunduğu kutuya May'in küçük kartını koyar."
     }
   ]
 }
