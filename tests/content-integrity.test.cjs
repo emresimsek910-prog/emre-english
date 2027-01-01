@@ -562,3 +562,16 @@ const lampReader=globalThis.EEReader,lampPairs=lampReader.legacyBookPairs(lampCh
 assert.deepEqual(JSON.parse(JSON.stringify(lampPairs.map(row=>row.map(lampReader.decode)))),JSON.parse(JSON.stringify(lampChapter.paragraphs)));
 assert.deepEqual(Array.from(lampPairs,row=>lampReader.analyze(row).groups.size),[2,2]);
 assert.equal([...lampReader.renderPairs(lampPairs).matchAll(/data-ee-pair=/g)].length,8);
+
+const lostLesson=details["A1-65"],lostQs=[lostLesson.practice,...lostLesson.extra];
+assert.equal(lostQs.length,15);
+assert.equal(new Set(lostQs.map(q=>q.question)).size,15);
+assert.deepEqual([0,1,2].map(i=>lostQs.filter(q=>q.correct===i).length),[5,5,5]);
+assert.equal(lostLesson.dialogue.length,6);
+assert.equal(lostLesson.vocabulary.length,6);
+const scarfChapter=blueDoor.chapters.find(ch=>ch.id==="chapter-60");
+assert.ok(scarfChapter&&scarfChapter.extra.length===1);
+const scarfReader=globalThis.EEReader,scarfPairs=scarfReader.legacyBookPairs(scarfChapter);
+assert.deepEqual(JSON.parse(JSON.stringify(scarfPairs.map(row=>row.map(scarfReader.decode)))),JSON.parse(JSON.stringify(scarfChapter.paragraphs)));
+assert.deepEqual(Array.from(scarfPairs,row=>scarfReader.analyze(row).groups.size),[2,2]);
+assert.equal([...scarfReader.renderPairs(scarfPairs).matchAll(/data-ee-pair=/g)].length,8);
