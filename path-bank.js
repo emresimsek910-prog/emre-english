@@ -4316,3 +4316,184 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2027-01-01.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-39",
+  "title": "Kayıp eşyanı bul",
+  "goal": "Kaybettiğin eşyayı, yerini ve görünüşünü tarif et; mine ve yours ile sahipliğini belirt.",
+  "example": [
+    "I lost my wallet on the bus. It's small and brown.",
+    "Cüzdanımı otobüste kaybettim. Küçük ve kahverengi."
+  ],
+  "lessons": [
+    65
+  ],
+  "exercises": [
+    {
+      "question": "Kayıp eşya görevlisine bir anahtar kaybettiğini söyle.",
+      "options": [
+        "I lost a key.",
+        "I bought a key tomorrow.",
+        "I am a key."
+      ],
+      "correct": 0,
+      "explanation": "I lost a key, bir anahtar kaybettim demektir.",
+      "kind": "choose"
+    },
+    {
+      "question": "Where did you ___ your coat?",
+      "options": [
+        "lost",
+        "losing",
+        "lose"
+      ],
+      "correct": 2,
+      "explanation": "Did ile geçmiş zaman sorusunda ana fiil lose olarak kalır.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘I found it under a seat.’ (Türkçesi)",
+      "options": [
+        "Onu koltuğun üstüne koydum.",
+        "Onu bir koltuğun altında buldum.",
+        "Onu bir koltuğa sattım."
+      ],
+      "correct": 1,
+      "explanation": "Found, find fiilinin geçmiş biçimidir; under a seat bir koltuğun altında demektir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "‘What colour is your wallet?’ (Kahverengi.)",
+      "options": [
+        "At the station.",
+        "It is brown.",
+        "It is mine yesterday."
+      ],
+      "correct": 1,
+      "explanation": "Renk sorusuna be + renk ile cevap verilir.",
+      "kind": "reply"
+    },
+    {
+      "question": "This is not ___ notebook. (Benim defterim değil.)",
+      "options": [
+        "my",
+        "mine",
+        "me"
+      ],
+      "correct": 0,
+      "explanation": "Notebook isminden önce iyelik belirleyicisi my gerekir.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘I can't find my ticket.’ ne anlatır?",
+      "options": [
+        "Bilet satıyor.",
+        "Bileti satın alıyor.",
+        "Biletini bulamıyor."
+      ],
+      "correct": 2,
+      "explanation": "Can't find, bulamamak anlamına gelir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "Bir çantanın kırmızı askısı olduğunu söyle.",
+      "options": [
+        "It is a red bus.",
+        "It has a red strap.",
+        "It lost a red strap yesterday."
+      ],
+      "correct": 1,
+      "explanation": "Has a red strap, kırmızı bir askısı var demektir.",
+      "kind": "choose"
+    },
+    {
+      "question": "‘Is this your phone?’ (Hayır, benim değil.)",
+      "options": [
+        "No, it isn't mine.",
+        "No, I am not.",
+        "Yes, it is mine."
+      ],
+      "correct": 0,
+      "explanation": "Mine, my phone yerine geçer; isn't mine bana ait değil demektir.",
+      "kind": "reply"
+    },
+    {
+      "question": "He ___ his hat last night.",
+      "options": [
+        "lose",
+        "loses",
+        "lost"
+      ],
+      "correct": 2,
+      "explanation": "Last night bitmiş geçmiş zamanı belirtir; lose → lost.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘The name is inside the bag.’ (Türkçesi)",
+      "options": [
+        "Ad çantanın içinde.",
+        "Çanta adın yanında.",
+        "Çantanın adı dışarıda."
+      ],
+      "correct": 0,
+      "explanation": "Inside bir nesnenin içini belirtir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "Can you ___ this number if you find my bag?",
+      "options": [
+        "called",
+        "call",
+        "calling"
+      ],
+      "correct": 1,
+      "explanation": "Can you sonrasında fiil yalın hâlde kalır; call birini telefonla aramaktır.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘When did you lose it?’ (Bu sabah.)",
+      "options": [
+        "On the table.",
+        "It is blue.",
+        "This morning."
+      ],
+      "correct": 2,
+      "explanation": "When zamanı sorar; this morning bu sabah demektir.",
+      "kind": "reply"
+    },
+    {
+      "question": "Kayıp eşyanın ayırt edici özelliğini soran cümle hangisi?",
+      "options": [
+        "What does it look like?",
+        "How much do you earn?",
+        "What do you eat?"
+      ],
+      "correct": 0,
+      "explanation": "What does it look like? görünüşü sormak için kullanılır.",
+      "kind": "choose"
+    },
+    {
+      "question": "Your hat is here, and ___ is at home. (Benimki evde.)",
+      "options": [
+        "my",
+        "mine",
+        "me"
+      ],
+      "correct": 1,
+      "explanation": "Mine tek başına my hat yerine geçebilir.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘Please check the tag.’ (Anlamı)",
+      "options": [
+        "Kapıyı açın.",
+        "Eşyayı satın alın.",
+        "Lütfen etiketi kontrol edin."
+      ],
+      "correct": 2,
+      "explanation": "Check kontrol etmek; tag etiket demektir.",
+      "kind": "meaning"
+    }
+  ]
+});
