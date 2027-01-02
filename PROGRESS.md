@@ -1,19 +1,25 @@
 # EMRE ENGLISH — PROGRESS
-Son kaynak denetimi: 2027-01-01 (Türkiye)
+Son kaynak denetimi: 2027-01-02 (Türkiye)
 Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 
 ## Doğrulanmış içerik envanteri (bu dal)
 | Seviye | Gerçek ders | Hedef ders | Başlatılmış özgün kitap | Hedef kitap | Gerçek kitap bölümü | Hedef bölüm | Bağımsız kısa okuma |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| A1 | 66 | 100 | 3 | 20 | 66 | 2000 | 3 |
+| A1 | 67 | 100 | 3 | 20 | 67 | 2000 | 3 |
 | A2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | B2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C1 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
 | C2 | 5 | 100 | 1 | 20 | 3 | 2000 | 3 |
-| **TOPLAM** | **91** | **600** | **8** | **120** | **81** | **12.000** | **18** |
+| **TOPLAM** | **92** | **600** | **8** | **120** | **82** | **12.000** | **18** |
 
 > Bağımsız kısa okuma metinleri kitap/bölüm sayılarına dahil değildir. Eski 18 kısa dil bilgisi notu ve seviyeye özel üçer soruluk kısa tekrar korunur; yeni sınavlar ayrıca sayılır. Gerçek içerik yerine otomatik üretilen tekrarlar, boş şablonlar, sahte bölüm numaraları sayılmaz.
+
+## A1 içerik ve öğrenme yolu paketi — 2027-01-02
+- A1-66: izin isteme/verme, Can I / May I / Is it OK if I, borrow/lend; 6 iki dilli diyalog, 6 IPA, 15 açıklamalı ders sorusu ve üretim görevi.
+- Mavi Kapılı Kütüphane 61: 263 İngilizce kelime (boşluk bazlı), tam çeviri, 5 kelime, 2 okuma sorusu ve 4 ifade eşleşmesi; 61/100 bölüm.
+- A1-path-40: 15 ayrı soru; 55 ünite ve 352 mini soru. PWA v42, okuyucu v24, yol bankası v39.
+- PR #33 CI (53097625798) başarılı. Yeni 30 sorunun biçim, benzersizlik, cevap dağılımı ve 4 eşleşmenin metinde bulunması ön kontrolden geçti. Yeni CI ve fiziksel cihaz testi henüz doğrulanmadı. Ana dal değiştirilmedi.
 
 ## A1 içerik ve öğrenme yolu paketi — 2027-01-01
 - A1-65: kayıp eşya bürosunda iletişim; lose/lost, find/found, my/mine ve your/yours; 6 iki dilli diyalog, 6 IPA kelime ve 15 açıklamalı ders sorusu.
@@ -276,8 +282,8 @@ Durum: **DEVAM EDİYOR — TAMAMLANMADI**
 5. Uygulama **tamamlandı** ancak bütün hedefler testlerden geçtiğinde denir.
 
 ## Devam noktası
-- A1-66 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
-- Mavi Kapılı Kütüphane'nin 61. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
+- A1-67 ile devam et; mevcut kimlikleri koru. Sayısal hedefler üst sınır değildir.
+- Mavi Kapılı Kütüphane'nin 62. bölümünden devam et; 100 bölümlük kitaplar ayrı sayılır.
 - A1'i kapsamlı biçimde genişlet; mevcut A2–C2 içeriklerini koru. PR #2 ve #3'ü onaysız birleştirme.
 
 

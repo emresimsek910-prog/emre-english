@@ -4497,3 +4497,184 @@ globalThis.EE_PATH_BANK.A1.push({
     }
   ]
 });
+
+// Original A1 unit, 2027-01-02.
+globalThis.EE_PATH_BANK.A1.push({
+  "id": "A1-path-40",
+  "title": "İzin iste ve kurallara uy",
+  "goal": "Can I, May I ve Is it OK if I ile izin iste; can ve can't ile cevap ver.",
+  "example": [
+    "May I take a photo? — Sorry, you can't take photos here.",
+    "Fotoğraf çekebilir miyim? — Üzgünüm, burada fotoğraf çekemezsiniz."
+  ],
+  "lessons": [
+    66
+  ],
+  "exercises": [
+    {
+      "question": "Bir sınıfa girmeden önce nazikçe izin iste.",
+      "options": [
+        "May I come in, please?",
+        "I came in yesterday.",
+        "You come here every day."
+      ],
+      "correct": 0,
+      "explanation": "May I come in? içeri girme izni istemenin nazik bir yoludur.",
+      "kind": "choose"
+    },
+    {
+      "question": "Can I ___ this seat for a minute?",
+      "options": [
+        "used",
+        "using",
+        "use"
+      ],
+      "correct": 2,
+      "explanation": "Can I sonrasında use yalın fiili gelir.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘You can leave your coat there.’ (Türkçesi)",
+      "options": [
+        "Montunu orada aramalısın.",
+        "Montunu oraya bırakabilirsin.",
+        "Montunu orada satamazsın."
+      ],
+      "correct": 1,
+      "explanation": "You can leave ... bir şeyi bırakmak için izin verir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "May I sit next to you? — (Tabii, buyur.)",
+      "options": [
+        "Sure, go ahead.",
+        "No, I am sitting yesterday.",
+        "It is five minutes."
+      ],
+      "correct": 0,
+      "explanation": "Sure, go ahead izin veren doğal bir cevaptır.",
+      "kind": "reply"
+    },
+    {
+      "question": "May I ___ a photo of the painting?",
+      "options": [
+        "takes",
+        "take",
+        "to take"
+      ],
+      "correct": 1,
+      "explanation": "May I + take kullanılır; to veya -s eklenmez.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘Sorry, recording is not allowed.’ ne demektir?",
+      "options": [
+        "Kayıt ücretsizdir.",
+        "Kayıt başlıyor.",
+        "Üzgünüm, kayıt yapmaya izin yok."
+      ],
+      "correct": 2,
+      "explanation": "Not allowed bir eylemin izinli olmadığını belirtir.",
+      "kind": "meaning"
+    },
+    {
+      "question": "Bir arkadaşından silgisini ödünç almak için izin iste.",
+      "options": [
+        "Can I sell your eraser?",
+        "Can I borrow your eraser?",
+        "Do I have a new eraser?"
+      ],
+      "correct": 1,
+      "explanation": "Borrow ödünç almaktır; Can I borrow ... izin ister.",
+      "kind": "choose"
+    },
+    {
+      "question": "Can I turn on the light? — (Evet, elbette.)",
+      "options": [
+        "Yes, of course.",
+        "No, it is a chair.",
+        "I turned off tomorrow."
+      ],
+      "correct": 0,
+      "explanation": "Of course, burada elbette anlamında izin verir.",
+      "kind": "reply"
+    },
+    {
+      "question": "You ___ use this door. It's closed to visitors.",
+      "options": [
+        "can",
+        "are",
+        "can't"
+      ],
+      "correct": 2,
+      "explanation": "Ziyaretçilere kapalı olduğundan can't izin verilmediğini belirtir.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘Is it OK if I wait outside?’ (Türkçesi)",
+      "options": [
+        "Dışarıda beklemem uygun mu?",
+        "Dışarıda kim bekliyor?",
+        "Dışarıda bekledim mi?"
+      ],
+      "correct": 0,
+      "explanation": "Is it OK if I ... bir eylemin uygun olup olmadığını sorar.",
+      "kind": "meaning"
+    },
+    {
+      "question": "Can you ___ me your dictionary for a minute?",
+      "options": [
+        "borrow",
+        "lend",
+        "lending"
+      ],
+      "correct": 1,
+      "explanation": "Lend me, bana ödünç ver demektir; can sonrası yalın fiil gerekir.",
+      "kind": "complete"
+    },
+    {
+      "question": "Can I eat my sandwich here? — (Hayır, burada yemek yasak.)",
+      "options": [
+        "Yes, the sandwich is mine.",
+        "I eat every day.",
+        "Sorry, you can't eat here."
+      ],
+      "correct": 2,
+      "explanation": "Sorry ile başlayan cevap nazikçe izin verilmediğini söyler.",
+      "kind": "reply"
+    },
+    {
+      "question": "Kütüphanede sesini alçaltmasını iste.",
+      "options": [
+        "Please speak quietly.",
+        "Please buy a ticket.",
+        "Please stand on the chair."
+      ],
+      "correct": 0,
+      "explanation": "Speak quietly, sessiz veya alçak sesle konuşmak demektir.",
+      "kind": "choose"
+    },
+    {
+      "question": "Is it OK if I ___ the door?",
+      "options": [
+        "opened yesterday",
+        "close",
+        "closing"
+      ],
+      "correct": 1,
+      "explanation": "If I sonrasında burada geniş zamanın yalın biçimi close kullanılır.",
+      "kind": "complete"
+    },
+    {
+      "question": "‘Ask before you take a photo.’ (Anlamı)",
+      "options": [
+        "Fotoğrafı sonra sil.",
+        "Fotoğrafı hemen gönder.",
+        "Fotoğraf çekmeden önce sor."
+      ],
+      "correct": 2,
+      "explanation": "Before, önce anlamında iki eylemin sırasını gösterir.",
+      "kind": "meaning"
+    }
+  ]
+});

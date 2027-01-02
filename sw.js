@@ -1,8 +1,8 @@
 // Bump this version when publishing shell/content changes.
 const SCOPE=self.registration.scope;
 const CACHE_PREFIX="emre-english-shell:"+SCOPE+":";
-const CACHE=CACHE_PREFIX+"v41";
-const assets=["./index.html","./reader.js?v=23","./path-bank.js?v=38","./pathway.js?v=12","./exam-bank.js?v=8","./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png"].map(path=>new URL(path,SCOPE).href);
+const CACHE=CACHE_PREFIX+"v42";
+const assets=["./index.html","./reader.js?v=24","./path-bank.js?v=39","./pathway.js?v=12","./exam-bank.js?v=8","./manifest.webmanifest","./icon-180.png","./icon-192.png","./icon-512.png"].map(path=>new URL(path,SCOPE).href);
 const shell=assets[0];
 
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(assets))));
